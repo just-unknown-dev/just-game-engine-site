@@ -66,5 +66,8 @@ abstract final class Links {
   static const forum = '$engineRepo/discussions';
 
   static const discord = 'https://discord.gg/NtexTJ9S77';
+
+  /// The engine's YouTube channel (the release trailer).
+  static const youtube = 'https://www.youtube.com/@JustGameEngine';
   static const company = 'https://justunknown.com';
 }

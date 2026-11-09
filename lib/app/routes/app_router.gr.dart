@@ -123,6 +123,22 @@ class HomeRoute extends PageRouteInfo<void> {
 }
 
 /// generated route for
+/// [NotFoundView]
+class NotFoundRoute extends PageRouteInfo<void> {
+  const NotFoundRoute({List<PageRouteInfo>? children})
+    : super(NotFoundRoute.name, initialChildren: children);
+
+  static const String name = 'NotFoundRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const NotFoundView();
+    },
+  );
+}
+
+/// generated route for
 /// [RoadmapView]
 class RoadmapRoute extends PageRouteInfo<void> {
   const RoadmapRoute({List<PageRouteInfo>? children})

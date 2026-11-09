@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../constants/site.dart';
+import '../constants/site_pages.dart';
 import '../theme/app_palette.dart';
 import '../theme/app_type.dart';
 import '../utils/open_link.dart';
@@ -11,40 +11,6 @@ import 'logo.dart';
 /// The footer at the bottom of every page.
 class AppFooter extends StatelessWidget {
   const AppFooter({super.key});
-
-  static const _columns = [
-    (
-      'Toolkit',
-      [
-        ('Features', '/features'),
-        ('Editor', '/editor'),
-        ('CLI', '/cli'),
-        ('Documentation', '/docs/introduction'),
-        ('Roadmap', '/roadmap'),
-      ],
-    ),
-    (
-      'Resources',
-      [
-        ('API reference', Links.apiReference),
-        ('Migrating from 1.x', '/docs/migration'),
-        ('Changelog', Links.engineChangelog),
-        ('Live examples', Links.examples),
-        ('llms.txt for AI tools', Links.llms),
-        ('Packages on pub.dev', Links.publisher),
-      ],
-    ),
-    (
-      'Community',
-      [
-        ('Forum', Links.forum),
-        ('GitHub', Links.org),
-        ('Discord', Links.discord),
-        ('Report an issue', Links.engineIssues),
-        ('justunknown.com', Links.company),
-      ],
-    ),
-  ];
 
   @override
   Widget build(BuildContext context) {
@@ -60,36 +26,31 @@ class AppFooter extends StatelessWidget {
           children: [
             const LogoTiles(tileSize: 13, gap: 2),
             const SizedBox(width: 12),
-            Text('Just Game Engine', style: t.wordmark),
+            Text(SitePages.name, style: t.wordmark),
           ],
         ),
         const SizedBox(height: 16),
         ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 300),
-          child: Text(
-            'A Flutter game engine that thinks in systems. '
-            'Engine, editor and CLI, open source.',
-            style: t.bodySmall,
-          ),
+          child: Text(SitePages.tagline, style: t.bodySmall),
         ),
         const SizedBox(height: 14),
         Text(
-          'engine ${Versions.engine} · editor ${Versions.editor} · '
-          'just ${Versions.coreCli}',
+          SiteNav.versions,
           style: t.caption.copyWith(fontFamily: t.code.fontFamily),
         ),
       ],
     );
 
     final columns = [
-      for (final (title, links) in _columns)
+      for (final (title, links) in SiteNav.footer)
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(title, style: t.label.copyWith(fontSize: 14)),
             const SizedBox(height: 14),
-            for (final (label, url) in links)
-              _FooterLink(label: label, url: url),
+            for (final link in links)
+              _FooterLink(label: link.label, url: link.href),
           ],
         ),
     ];
@@ -126,8 +87,7 @@ class AppFooter extends StatelessWidget {
               Divider(color: p.border),
               const SizedBox(height: 20),
               Text(
-                '© ${DateTime.now().year} Just Unknown. Just Game Engine and the '
-                'just_* packages are BSD-3-Clause licensed.',
+                '© ${DateTime.now().year} ${SitePages.copyright}',
                 style: t.caption,
               ),
             ],

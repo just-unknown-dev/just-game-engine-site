@@ -1,6 +1,6 @@
-import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:flutter/material.dart';
 
+import '../services/analytics.dart';
 import '../theme/app_palette.dart';
 
 const _tiles = [
@@ -80,12 +80,7 @@ class _BouncyTileState extends State<_BouncyTile> {
 
   Future<void> _tap() async {
     setState(() => _scale = 0.78);
-    try {
-      FirebaseAnalytics.instance.logEvent(
-        name: 'game_studio_icon_tapped',
-        parameters: {'icon_name': widget.name},
-      );
-    } catch (_) {}
+    Analytics.log('game_studio_icon_tapped', {'icon_name': widget.name});
     await Future<void>.delayed(const Duration(milliseconds: 120));
     if (mounted) setState(() => _scale = 0.92);
   }

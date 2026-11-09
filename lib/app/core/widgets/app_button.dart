@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../constants/site_pages.dart';
 import '../theme/app_palette.dart';
 import '../theme/app_type.dart';
 import '../utils/open_link.dart';
@@ -40,6 +41,18 @@ class AppButton extends StatelessWidget {
   final IconData? icon;
   final IconData? trailingIcon;
   final bool compact;
+
+  /// A button for each of [links]: the primary one filled, with
+  /// [primaryIcon] after its label, the rest outlined.
+  static List<Widget> forLinks(
+    List<SiteLink> links, {
+    IconData? primaryIcon,
+  }) => [
+    for (final l in links)
+      l.primary
+          ? AppButton(label: l.label, url: l.href, trailingIcon: primaryIcon)
+          : AppButton.secondary(label: l.label, url: l.href),
+  ];
 
   @override
   Widget build(BuildContext context) {

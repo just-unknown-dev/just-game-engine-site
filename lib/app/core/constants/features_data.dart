@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'site_icon.dart';
 
 /// One area of the engine, as the Features page and the home page show it.
 class FeatureArea {
@@ -15,7 +15,7 @@ class FeatureArea {
   /// Also the id of its docs page (`/docs/<id>`).
   final String id;
   final String name;
-  final IconData icon;
+  final SiteIcon icon;
   final String category;
   final String summary;
   final List<String> highlights;
@@ -43,7 +43,7 @@ abstract final class FeaturesData {
     FeatureArea(
       id: 'ecs',
       name: 'ECS world',
-      icon: Icons.hub_outlined,
+      icon: SiteIcon.hub,
       category: FeatureCategory.core,
       summary:
           'Entities, components and systems in a World, with archetype '
@@ -59,7 +59,7 @@ abstract final class FeaturesData {
     FeatureArea(
       id: 'engine',
       name: 'Engine lifecycle',
-      icon: Icons.power_settings_new_rounded,
+      icon: SiteIcon.power,
       category: FeatureCategory.core,
       summary:
           'Engines you create, initialize, start and dispose. Standard '
@@ -75,7 +75,7 @@ abstract final class FeaturesData {
     FeatureArea(
       id: 'scenes',
       name: 'Scenes',
-      icon: Icons.account_tree_outlined,
+      icon: SiteIcon.accountTree,
       category: FeatureCategory.core,
       summary:
           'Levels are JSON scenes loaded at runtime: the same files the '
@@ -92,7 +92,7 @@ abstract final class FeaturesData {
     FeatureArea(
       id: 'rendering',
       name: 'Rendering & layers',
-      icon: Icons.layers_outlined,
+      icon: SiteIcon.layers,
       category: FeatureCategory.graphics,
       summary:
           'Self-drawing shapes, layers for draw order, batching, view '
@@ -109,7 +109,7 @@ abstract final class FeaturesData {
     FeatureArea(
       id: 'sprites',
       name: 'Sprites & animation',
-      icon: Icons.movie_filter_outlined,
+      icon: SiteIcon.movieFilter,
       category: FeatureCategory.graphics,
       summary:
           'Sprites, clips from atlases, and animator state machines with '
@@ -124,7 +124,7 @@ abstract final class FeaturesData {
     FeatureArea(
       id: 'timelines',
       name: 'Timelines',
-      icon: Icons.view_timeline_outlined,
+      icon: SiteIcon.viewTimeline,
       category: FeatureCategory.graphics,
       summary:
           'Keyframe any saved component field, and sequence sprite clips, '
@@ -139,7 +139,7 @@ abstract final class FeaturesData {
     FeatureArea(
       id: 'cameras',
       name: 'Virtual cameras',
-      icon: Icons.videocam_outlined,
+      icon: SiteIcon.videocam,
       category: FeatureCategory.graphics,
       summary:
           'Shots with priorities and blends, framing, confiners, noise, '
@@ -154,7 +154,7 @@ abstract final class FeaturesData {
     FeatureArea(
       id: 'particles',
       name: 'Particles & effects',
-      icon: Icons.auto_awesome_outlined,
+      icon: SiteIcon.autoAwesome,
       category: FeatureCategory.graphics,
       summary:
           'Particle emitters with presets, deterministic tick-based '
@@ -168,7 +168,7 @@ abstract final class FeaturesData {
     FeatureArea(
       id: 'graphics-3d',
       name: '3D graphics',
-      icon: Icons.view_in_ar_outlined,
+      icon: SiteIcon.viewInAr,
       category: FeatureCategory.graphics,
       optIn: true,
       summary:
@@ -185,7 +185,7 @@ abstract final class FeaturesData {
     FeatureArea(
       id: 'physics-2d',
       name: '2D physics',
-      icon: Icons.sports_basketball_outlined,
+      icon: SiteIcon.sportsBasketball,
       category: FeatureCategory.gameplay,
       summary:
           'Box2D v3 through FFI with a pure-Dart engine on the web: bodies, '
@@ -201,7 +201,7 @@ abstract final class FeaturesData {
     FeatureArea(
       id: 'physics-3d',
       name: '3D physics',
-      icon: Icons.category_outlined,
+      icon: SiteIcon.category,
       category: FeatureCategory.gameplay,
       optIn: true,
       summary:
@@ -216,7 +216,7 @@ abstract final class FeaturesData {
     FeatureArea(
       id: 'input',
       name: 'Input',
-      icon: Icons.sports_esports_outlined,
+      icon: SiteIcon.sportsEsports,
       category: FeatureCategory.gameplay,
       summary:
           'Named actions over keyboard, mouse, gamepads and touch, with '
@@ -231,7 +231,7 @@ abstract final class FeaturesData {
     FeatureArea(
       id: 'level-maps',
       name: 'Level maps',
-      icon: Icons.grid_on_rounded,
+      icon: SiteIcon.gridOn,
       category: FeatureCategory.gameplay,
       summary:
           'Tile maps on four grid types, Tiled import and export, tile '
@@ -246,7 +246,7 @@ abstract final class FeaturesData {
     FeatureArea(
       id: 'tags-spawners',
       name: 'Tags & spawners',
-      icon: Icons.sell_outlined,
+      icon: SiteIcon.sell,
       category: FeatureCategory.gameplay,
       summary:
           'Indexed tags, entity targets by name or tag, and spawn points '
@@ -261,7 +261,7 @@ abstract final class FeaturesData {
     FeatureArea(
       id: 'audio',
       name: 'Audio',
-      icon: Icons.graphic_eq_rounded,
+      icon: SiteIcon.graphicEq,
       category: FeatureCategory.audioContent,
       summary:
           'Channels, buses, effects, streams and 3D sound with distance '
@@ -275,7 +275,7 @@ abstract final class FeaturesData {
     FeatureArea(
       id: 'assets',
       name: 'Assets & storage',
-      icon: Icons.inventory_2_outlined,
+      icon: SiteIcon.inventory,
       category: FeatureCategory.audioContent,
       summary:
           'An asset manager and a cache, with the engine keeping its data '
@@ -289,7 +289,7 @@ abstract final class FeaturesData {
     FeatureArea(
       id: 'localization',
       name: 'Localization',
-      icon: Icons.translate_rounded,
+      icon: SiteIcon.translate,
       category: FeatureCategory.audioContent,
       summary:
           'Translations with namespaces, fallbacks, plurals and selects, '
@@ -303,7 +303,7 @@ abstract final class FeaturesData {
     FeatureArea(
       id: 'dialogue',
       name: 'Dialogue & subtitles',
-      icon: Icons.forum_outlined,
+      icon: SiteIcon.forum,
       category: FeatureCategory.audioContent,
       summary:
           'Yarn Spinner 2.x scripts and timed subtitles, with ready-made '
@@ -318,7 +318,7 @@ abstract final class FeaturesData {
     FeatureArea(
       id: 'game-widget',
       name: 'Flutter integration',
-      icon: Icons.flutter_dash,
+      icon: SiteIcon.flutterDash,
       category: FeatureCategory.tooling,
       summary:
           'The game draws inside GameWidget, with real Flutter widgets '
@@ -332,7 +332,7 @@ abstract final class FeaturesData {
     FeatureArea(
       id: 'debugging',
       name: 'Debugging & stats',
-      icon: Icons.speed_rounded,
+      icon: SiteIcon.speed,
       category: FeatureCategory.tooling,
       summary:
           'Stats for the engine, world, physics and renderer, cheap enough '

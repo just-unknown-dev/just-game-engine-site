@@ -1,12 +1,12 @@
 import 'dart:math' as math;
 
 import 'package:auto_route/auto_route.dart';
-import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../core/constants/docs/docs_index.dart';
 import '../../../core/constants/site.dart';
+import '../../../core/services/analytics.dart';
 import '../../../core/theme/app_palette.dart';
 import '../../../core/theme/app_type.dart';
 import '../../../core/utils/responsive.dart';
@@ -63,12 +63,7 @@ class _DocsViewState extends State<DocsView> {
   }
 
   void _logView(String id) {
-    try {
-      FirebaseAnalytics.instance.logEvent(
-        name: 'screen_view',
-        parameters: {'screen_name': 'docs', 'section': id},
-      );
-    } catch (_) {}
+    Analytics.screen('docs', {'section': id});
   }
 
   @override

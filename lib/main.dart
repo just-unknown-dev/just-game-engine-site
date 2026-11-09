@@ -1,11 +1,14 @@
+import 'dart:async';
+
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 // ignore: depend_on_referenced_packages
 import 'package:flutter_web_plugins/url_strategy.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:just_game_engine_site/app/core/seo/head_sync.dart';
+import 'package:just_game_engine_site/app/core/services/analytics.dart';
 import 'package:just_game_engine_site/app/core/services/remote_config_service.dart';
-import 'package:just_game_engine_site/app/core/theme/app_palette.dart';
 import 'package:just_game_engine_site/app/core/theme/app_theme.dart';
 import 'package:just_game_engine_site/app/core/theme/theme_cubit.dart';
 import 'package:just_game_engine_site/app/routes/app_router.dart';
@@ -14,97 +17,81 @@ import 'firebase_options.dart';
 
 final _appRouter = AppRouter();
 
-Future<void> main() async {
-  WidgetsFlutterBinding.ensureInitialized();
+/// The longest the first frame waits for the fonts.
+const _fontWait = Duration(seconds: 3);
+
+void main() {
+  final binding = WidgetsFlutterBinding.ensureInitialized();
   usePathUrlStrategy();
 
-  // Fonts are fetched once, up front, while the loader shows.
-  GoogleFonts.config.allowRuntimeFetching = false;
+  // Each page's HTML shows its content until Flutter draws its first frame
+  // (web/index.html), so hold that frame until the fonts are in, rather than
+  // swap from fallback text in front of the visitor.
+  binding.deferFirstFrame();
+  unawaited(
+    _loadFonts()
+        .timeout(_fontWait, onTimeout: () {})
+        .whenComplete(binding.allowFirstFrame),
+  );
 
-  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
-  RemoteConfigService.instance.initialize();
+  // Firebase starts in the background: nothing on screen waits for it.
+  final firebase = Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
+  Analytics.startWith(firebase);
+  unawaited(
+    firebase.then(
+      (_) => RemoteConfigService.instance.initialize(),
+      onError: (Object e) => debugPrint('Firebase failed to start: $e'),
+    ),
+  );
+
+  _appRouter.navigationHistory.addListener(
+    () => syncHead(_appRouter.urlState.path),
+  );
+
   runApp(BlocProvider(create: (_) => ThemeCubit(), child: const MyApp()));
 }
 
-class MyApp extends StatefulWidget {
-  const MyApp({super.key});
-
-  @override
-  State<MyApp> createState() => _MyAppState();
+/// Every family and weight the site uses. They are bundled
+/// (`assets/fonts/`, the files google_fonts would download), so they come
+/// from this site and never from fonts.gstatic.com.
+Future<void> _loadFonts() async {
+  GoogleFonts.config.allowRuntimeFetching = false;
+  try {
+    await GoogleFonts.pendingFonts([
+      GoogleFonts.majorMonoDisplay(),
+      GoogleFonts.spaceGrotesk(fontWeight: FontWeight.w500),
+      GoogleFonts.spaceGrotesk(fontWeight: FontWeight.w600),
+      GoogleFonts.spaceGrotesk(fontWeight: FontWeight.w700),
+      GoogleFonts.inter(),
+      GoogleFonts.inter(fontWeight: FontWeight.w500),
+      GoogleFonts.inter(fontWeight: FontWeight.w600),
+      GoogleFonts.inter(fontWeight: FontWeight.w700),
+      GoogleFonts.firaCode(),
+    ]);
+  } catch (e) {
+    // A font that fails to load falls back to the system font.
+    debugPrint('Font load failed: $e');
+  }
 }
 
-class _MyAppState extends State<MyApp> {
-  bool _isReady = false;
-
-  @override
-  void initState() {
-    super.initState();
-    _loadFonts();
-  }
-
-  /// Every family and weight the site uses, so text doesn't swap fonts
-  /// after the first frame.
-  Future<void> _loadFonts() async {
-    GoogleFonts.config.allowRuntimeFetching = true;
-    try {
-      await GoogleFonts.pendingFonts([
-        GoogleFonts.majorMonoDisplay(),
-        GoogleFonts.spaceGrotesk(fontWeight: FontWeight.w500),
-        GoogleFonts.spaceGrotesk(fontWeight: FontWeight.w600),
-        GoogleFonts.spaceGrotesk(fontWeight: FontWeight.w700),
-        GoogleFonts.inter(),
-        GoogleFonts.inter(fontWeight: FontWeight.w500),
-        GoogleFonts.inter(fontWeight: FontWeight.w600),
-        GoogleFonts.inter(fontWeight: FontWeight.w700),
-        GoogleFonts.firaCode(),
-      ]);
-    } catch (e) {
-      // A font that fails to load falls back to the system font.
-      debugPrint('Font preload failed: $e');
-    }
-    GoogleFonts.config.allowRuntimeFetching = false;
-    if (mounted) setState(() => _isReady = true);
-  }
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     final mode = context.watch<ThemeCubit>().state;
     return MaterialApp.router(
-      title: 'Just Game Engine',
+      // The page's own title: MaterialApp writes it to the tab on every
+      // build (a theme change too), and syncHead on every navigation.
+      onGenerateTitle: (_) => headFor(_appRouter.urlState.path).title,
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
       themeMode: mode,
       themeAnimationDuration: const Duration(milliseconds: 220),
       routerConfig: _appRouter.config(),
-      builder: (context, child) {
-        if (!_isReady) return const _AppLoader();
-        return child ?? const SizedBox.shrink();
-      },
-    );
-  }
-}
-
-/// Shown while fonts load; matches the HTML loader in web/index.html.
-class _AppLoader extends StatelessWidget {
-  const _AppLoader();
-
-  @override
-  Widget build(BuildContext context) {
-    final p = context.palette;
-    return ColoredBox(
-      color: p.bg,
-      child: Center(
-        child: SizedBox(
-          width: 44,
-          height: 44,
-          child: CircularProgressIndicator(
-            strokeWidth: 3,
-            color: p.accent,
-            backgroundColor: p.accent.withValues(alpha: 0.12),
-          ),
-        ),
-      ),
     );
   }
 }

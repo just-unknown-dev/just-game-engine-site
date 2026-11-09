@@ -1,10 +1,11 @@
 import 'package:auto_route/auto_route.dart';
-import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../core/constants/roadmap_data.dart';
 import '../../../core/constants/site.dart';
+import '../../../core/constants/site_pages.dart';
+import '../../../core/services/analytics.dart';
 import '../../../core/theme/app_palette.dart';
 import '../../../core/theme/app_type.dart';
 import '../../../core/utils/responsive.dart';
@@ -12,6 +13,7 @@ import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/app_scaffold.dart';
 import '../../../core/widgets/cards.dart';
 import '../../../core/widgets/layout.dart';
+import '../../../core/widgets/site_icons.dart';
 import '../cubit/roadmap_cubit.dart';
 import '../cubit/roadmap_state.dart';
 
@@ -27,12 +29,7 @@ class _RoadmapViewState extends State<RoadmapView> {
   @override
   void initState() {
     super.initState();
-    try {
-      FirebaseAnalytics.instance.logEvent(
-        name: 'screen_view',
-        parameters: {'screen_name': 'roadmap'},
-      );
-    } catch (_) {}
+    Analytics.screen('roadmap');
   }
 
   @override
@@ -63,13 +60,10 @@ class _Header extends StatelessWidget {
         top: compact ? 48 : 80,
         bottom: 8,
         maxWidth: _timelineWidth,
-        child: const SectionHeading(
-          eyebrow: 'Roadmap',
-          title: 'Where Just Game Engine is going.',
-          subtitle:
-              'Built from the changelogs of the engine, editor and CLI. '
-              'Shipped items carry their release dates; the rest is work in '
-              'progress or planned next.',
+        child: SectionHeading(
+          eyebrow: SitePages.roadmap.eyebrow,
+          title: SitePages.roadmap.heading,
+          subtitle: SitePages.roadmap.lede,
           large: true,
         ),
       ),
@@ -229,7 +223,7 @@ class _TimelineRow extends StatelessWidget {
                     Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Icon(item.icon, size: 20, color: color),
+                        Icon(item.icon.data, size: 20, color: color),
                         const SizedBox(width: 12),
                         Expanded(child: Text(item.title, style: t.h4)),
                         const SizedBox(width: 12),

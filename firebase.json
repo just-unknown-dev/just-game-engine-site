@@ -13,15 +13,170 @@
   },
   "hosting": {
     "public": "build/web",
+    "cleanUrls": true,
+    "trailingSlash": false,
     "ignore": [
       "firebase.json",
       "**/.*",
       "**/node_modules/**"
     ],
-    "rewrites": [
+    "redirects": [
       {
-        "source": "**",
-        "destination": "/index.html"
+        "regex": "^/docs$",
+        "destination": "/docs/introduction",
+        "type": 301
+      },
+      {
+        "regex": "^/examples$",
+        "destination": "/",
+        "type": 301
+      },
+      {
+        "regex": "^/docs/getting-started$",
+        "destination": "/docs/quick-start",
+        "type": 301
+      },
+      {
+        "regex": "^/docs/core$",
+        "destination": "/docs/engine",
+        "type": 301
+      },
+      {
+        "regex": "^/docs/math$",
+        "destination": "/docs/engine",
+        "type": 301
+      },
+      {
+        "regex": "^/docs/memory$",
+        "destination": "/docs/assets",
+        "type": 301
+      },
+      {
+        "regex": "^/docs/parallax$",
+        "destination": "/docs/rendering",
+        "type": 301
+      },
+      {
+        "regex": "^/docs/sprite-atlas$",
+        "destination": "/docs/sprites",
+        "type": 301
+      },
+      {
+        "regex": "^/docs/animation$",
+        "destination": "/docs/sprites",
+        "type": 301
+      },
+      {
+        "regex": "^/docs/post-processing$",
+        "destination": "/docs/particles",
+        "type": 301
+      },
+      {
+        "regex": "^/docs/deterministic-effects$",
+        "destination": "/docs/particles",
+        "type": 301
+      },
+      {
+        "regex": "^/docs/physics$",
+        "destination": "/docs/physics-2d",
+        "type": 301
+      },
+      {
+        "regex": "^/docs/raycasting$",
+        "destination": "/docs/physics-2d",
+        "type": 301
+      },
+      {
+        "regex": "^/docs/scene-graph$",
+        "destination": "/docs/scenes",
+        "type": 301
+      },
+      {
+        "regex": "^/docs/narrative$",
+        "destination": "/docs/dialogue",
+        "type": 301
+      },
+      {
+        "regex": "^/docs/tiledmap$",
+        "destination": "/docs/level-maps",
+        "type": 301
+      }
+    ],
+    "headers": [
+      {
+        "regex": ".*",
+        "headers": [
+          {
+            "key": "X-Content-Type-Options",
+            "value": "nosniff"
+          },
+          {
+            "key": "Referrer-Policy",
+            "value": "strict-origin-when-cross-origin"
+          },
+          {
+            "key": "X-Frame-Options",
+            "value": "DENY"
+          },
+          {
+            "key": "Permissions-Policy",
+            "value": "camera=(), microphone=(), geolocation=(), payment=()"
+          }
+        ]
+      },
+      {
+        "regex": "^[^.]*$",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          }
+        ]
+      },
+      {
+        "regex": "\\.(html|js|mjs|wasm|json|bin|symbols)$",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          }
+        ]
+      },
+      {
+        "regex": "^/static/",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=31536000, immutable"
+          }
+        ]
+      },
+      {
+        "regex": "^/assets/assets/fonts/",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=2592000"
+          }
+        ]
+      },
+      {
+        "regex": "^/assets/assets/(screenshots|icons)/",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=86400, stale-while-revalidate=604800"
+          }
+        ]
+      },
+      {
+        "regex": "^/(docs/[a-z0-9-]+\\.md|llms(-full)?\\.txt|sitemap\\.xml|robots\\.txt)$",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=3600"
+          }
+        ]
       }
     ]
   }

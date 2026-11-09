@@ -1,9 +1,10 @@
 import 'package:auto_route/auto_route.dart';
-import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../core/constants/features_data.dart';
+import '../../../core/constants/site_pages.dart';
+import '../../../core/services/analytics.dart';
 import '../../../core/theme/app_palette.dart';
 import '../../../core/theme/app_type.dart';
 import '../../../core/utils/responsive.dart';
@@ -11,6 +12,7 @@ import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/app_scaffold.dart';
 import '../../../core/widgets/cards.dart';
 import '../../../core/widgets/layout.dart';
+import '../../../core/widgets/site_icons.dart';
 import '../cubit/features_cubit.dart';
 import '../cubit/features_state.dart';
 
@@ -26,12 +28,7 @@ class _FeaturesViewState extends State<FeaturesView> {
   @override
   void initState() {
     super.initState();
-    try {
-      FirebaseAnalytics.instance.logEvent(
-        name: 'screen_view',
-        parameters: {'screen_name': 'features'},
-      );
-    } catch (_) {}
+    Analytics.screen('features');
   }
 
   @override
@@ -53,13 +50,10 @@ class _Header extends StatelessWidget {
       child: PageSection(
         top: compact ? 48 : 80,
         bottom: 8,
-        child: const SectionHeading(
-          eyebrow: 'Features',
-          title: 'Every part of Just Game Engine 2.0.',
-          subtitle:
-              'Each area is a set of components and systems in one ECS world. '
-              'Start with the default systems, add the rest as your game needs '
-              'them, and opt into 3D.',
+        child: SectionHeading(
+          eyebrow: SitePages.features.eyebrow,
+          title: SitePages.features.heading,
+          subtitle: SitePages.features.lede,
           large: true,
         ),
       ),
@@ -157,7 +151,7 @@ class _AreaCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              IconBadge(area.icon),
+              IconBadge(area.icon.data),
               const Spacer(),
               if (area.optIn) const Pill(label: 'Opt-in', dot: false),
             ],

@@ -1,6 +1,5 @@
-import 'package:flutter/material.dart';
-
 import 'site.dart';
+import 'site_icon.dart';
 
 enum RoadmapStatus {
   shipped('Shipped'),
@@ -28,7 +27,7 @@ class RoadmapItem {
   final String when;
   final String description;
   final RoadmapStatus status;
-  final IconData icon;
+  final SiteIcon icon;
   final List<String> tags;
 
   /// Where to read more: a changelog, a docs page.
@@ -45,7 +44,7 @@ abstract final class RoadmapData {
       title: '3D renderer: incremental updates',
       when: 'Next',
       status: RoadmapStatus.next,
-      icon: Icons.view_in_ar_outlined,
+      icon: SiteIcon.viewInAr,
       description:
           'Today the 3D scene renderer re-adds every model instance when '
           'it rebuilds: fine at scene load, not for spawning many entities '
@@ -56,7 +55,7 @@ abstract final class RoadmapData {
       title: 'Live sound controls',
       when: 'Next',
       status: RoadmapStatus.next,
-      icon: Icons.graphic_eq_rounded,
+      icon: SiteIcon.graphicEq,
       description:
           'Change the pitch, pan, speed and loop of a sound while it plays; '
           'today they apply when it plays again. Waits on an update to '
@@ -67,7 +66,7 @@ abstract final class RoadmapData {
       title: 'Native queries for bodies with mask 0',
       when: 'Next',
       status: RoadmapStatus.next,
-      icon: Icons.manage_search_rounded,
+      icon: SiteIcon.manageSearch,
       description:
           'On native Box2D, queries skip bodies whose collision mask is 0; '
           'the pure-Dart backend already finds them. Waits on an update to '
@@ -79,7 +78,7 @@ abstract final class RoadmapData {
       title: 'Just Game Engine 2.0',
       when: 'Nov 7, 2026',
       status: RoadmapStatus.shipped,
-      icon: Icons.rocket_launch_outlined,
+      icon: SiteIcon.rocketLaunch,
       description:
           'The first stable 2.0. Every component and system is named by one '
           'rule (RigidBody2DComponent, Physics2DSystem), the APIs deprecated '
@@ -94,7 +93,7 @@ abstract final class RoadmapData {
       title: 'Level editor 0.1',
       when: 'Nov 2026',
       status: RoadmapStatus.shipped,
-      icon: Icons.design_services_outlined,
+      icon: SiteIcon.designServices,
       description:
           'just_game_engine_editor 0.1.0, the first release past dev, in '
           'Beta: the Asset Store built in, input action pickers in the '
@@ -107,7 +106,7 @@ abstract final class RoadmapData {
       title: 'just CLI 0.2',
       when: 'Nov 2026',
       status: RoadmapStatus.shipped,
-      icon: Icons.terminal_rounded,
+      icon: SiteIcon.terminal,
       description:
           'Projects pin their exact Flutter (just sdk, just flutter, just '
           'dart), just game mcp serves the engine\'s guides and API to AI '
@@ -120,7 +119,7 @@ abstract final class RoadmapData {
       title: 'Examples for 2.0',
       when: 'Nov 2026',
       status: RoadmapStatus.shipped,
-      icon: Icons.play_circle_outline_rounded,
+      icon: SiteIcon.playCircle,
       description:
           'The live examples site runs on 2.0: the engine feature by '
           'feature, in the browser.',
@@ -131,7 +130,7 @@ abstract final class RoadmapData {
       title: 'Just Game Engine 2.0 (dev.2 and dev.3)',
       when: 'Oct 2026',
       status: RoadmapStatus.shipped,
-      icon: Icons.layers_outlined,
+      icon: SiteIcon.layers,
       description:
           'Prefab files for every scene, 3D materials, 2D materials, '
           '2D lights and shadows, and screen materials (dev.2); animators '
@@ -144,7 +143,7 @@ abstract final class RoadmapData {
       title: 'just CLI 0.1',
       when: 'Oct 2026',
       status: RoadmapStatus.shipped,
-      icon: Icons.terminal_rounded,
+      icon: SiteIcon.terminal,
       description:
           'just_core_cli and its game plugin, just_game_engine_cli: create, '
           'run and build games, manage scenes, check that releases hold no '
@@ -156,7 +155,7 @@ abstract final class RoadmapData {
       title: 'Level editor 0.1 (dev)',
       when: 'Oct 2026',
       status: RoadmapStatus.shipped,
-      icon: Icons.design_services_outlined,
+      icon: SiteIcon.designServices,
       description:
           'just_game_engine_editor: a level editor that runs inside your '
           'game in debug builds. 2D and 3D scenes, Level Designer, '
@@ -168,7 +167,7 @@ abstract final class RoadmapData {
       title: 'Just Game Engine 2.0 (dev)',
       when: 'Oct 15, 2026',
       status: RoadmapStatus.shipped,
-      icon: Icons.auto_awesome_outlined,
+      icon: SiteIcon.autoAwesome,
       description:
           'A breaking release: engines you create and dispose, opt-in 3D '
           'graphics and Jolt 3D physics, Box2D v3 2D physics, virtual '
@@ -181,7 +180,7 @@ abstract final class RoadmapData {
       title: 'Just Game Engine 1.6',
       when: 'May 30, 2026',
       status: RoadmapStatus.shipped,
-      icon: Icons.emoji_events_outlined,
+      icon: SiteIcon.emojiEvents,
       description:
           'A developer terminal, game services (achievements, sign-in, '
           'leaderboards, currency, inventory, ads), subtitles and '
@@ -193,7 +192,7 @@ abstract final class RoadmapData {
       title: 'Just Game Engine 1.5',
       when: 'Apr 4, 2026',
       status: RoadmapStatus.shipped,
-      icon: Icons.movie_filter_outlined,
+      icon: SiteIcon.movieFilter,
       description:
           'Post-processing shaders, sprite atlases, deterministic effects, '
           'localization and Yarn Spinner dialogue; audio on '
@@ -205,7 +204,7 @@ abstract final class RoadmapData {
       title: 'Just Game Engine 1.4',
       when: 'Mar 21, 2026',
       status: RoadmapStatus.shipped,
-      icon: Icons.speed_rounded,
+      icon: SiteIcon.speed,
       description:
           'An architecture and performance overhaul, parallax backgrounds '
           'and a virtual joystick widget.',
@@ -215,7 +214,7 @@ abstract final class RoadmapData {
       title: 'Just Game Engine 1.1 – 1.3',
       when: 'Mar 2026',
       status: RoadmapStatus.shipped,
-      icon: Icons.grid_on_rounded,
+      icon: SiteIcon.gridOn,
       description:
           'Rigid-body physics with impulse resolution (1.1), raycasting, '
           'ray tracing and audio components (1.2), and Tiled maps in the '
@@ -226,7 +225,7 @@ abstract final class RoadmapData {
       title: 'Just Game Engine 1.0',
       when: 'Feb 16, 2026',
       status: RoadmapStatus.shipped,
-      icon: Icons.flag_outlined,
+      icon: SiteIcon.flag,
       description:
           'The first release: the game loop, rendering, sprites, animation, '
           'particles, physics, ECS, input, assets and audio.',

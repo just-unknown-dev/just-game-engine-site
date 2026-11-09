@@ -46,3 +46,8 @@ app.*.map.json
 
 # Environment variables
 .env
+
+# Local packages (just_web_shell), kept out of this repository, and the
+# overrides that point pubspec.yaml at them
+/packages/
+pubspec_overrides.yaml

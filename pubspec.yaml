@@ -29,6 +29,12 @@ dependencies:
   # Web APIs (localStorage for the theme choice)
   web: ^1.1.1
 
+  # Fast first load and SEO: the static pages around the Flutter build
+  # (lib/site_builder, tool/build.dart) and <head> updates in the app.
+  # For development, the gitignored pubspec_overrides.yaml points this at
+  # the working copy in packages/just_web_shell.
+  just_web_shell: ^0.1.0
+
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -42,5 +48,6 @@ flutter:
   uses-material-design: true
 
   assets:
+    - assets/fonts/
     - assets/icons/
     - assets/screenshots/

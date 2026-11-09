@@ -1,8 +1,9 @@
 import 'package:auto_route/auto_route.dart';
-import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:flutter/material.dart';
 
 import '../../../core/constants/site.dart';
+import '../../../core/constants/site_pages.dart';
+import '../../../core/services/analytics.dart';
 import '../../../core/theme/app_palette.dart';
 import '../../../core/theme/app_type.dart';
 import '../../../core/utils/responsive.dart';
@@ -25,12 +26,7 @@ class _EditorViewState extends State<EditorView> {
   @override
   void initState() {
     super.initState();
-    try {
-      FirebaseAnalytics.instance.logEvent(
-        name: 'screen_view',
-        parameters: {'screen_name': 'editor'},
-      );
-    } catch (_) {}
+    Analytics.screen('editor');
   }
 
   @override
@@ -148,41 +144,22 @@ class _Hero extends StatelessWidget {
           start: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Pill(
-                label:
-                    'just_game_engine_editor ${Versions.editor}  ·  '
-                    '${Versions.editorStage}',
-              ),
+              Pill(label: SitePages.editor.badge!),
               const SizedBox(height: 22),
-              Text('A level editor that runs inside your game.', style: t.h1),
+              Text(SitePages.editor.heading, style: t.h1),
               const SizedBox(height: 18),
-              Text(
-                'Start your game\'s editor entry point in a debug build, and '
-                'the running game becomes the scene you edit. Scenes, levels, '
-                'physics, cameras, timelines, materials and play-testing share '
-                'one undo stack, and a release build holds none of it.',
-                style: t.lead,
-              ),
+              Text(SitePages.editor.lede, style: t.lead),
               const SizedBox(height: 30),
-              const Wrap(
+              Wrap(
                 spacing: 12,
                 runSpacing: 12,
-                children: [
-                  AppButton(
-                    label: 'Set it up',
-                    url: '/docs/editor',
-                    trailingIcon: Icons.arrow_forward_rounded,
-                  ),
-                  AppButton.secondary(label: 'GitHub', url: Links.editorRepo),
-                  AppButton.secondary(label: 'pub.dev', url: Links.editorPub),
-                ],
+                children: AppButton.forLinks(
+                  SitePages.editor.actions,
+                  primaryIcon: Icons.arrow_forward_rounded,
+                ),
               ),
               const SizedBox(height: 24),
-              Text(
-                'Made for just_game_engine ${Versions.engine}  ·  Edits on '
-                'Windows, macOS and Linux  ·  Press F1 to show or hide',
-                style: t.caption,
-              ),
+              Text(SitePages.editor.note!, style: t.caption),
             ],
           ),
           end: ScreenshotFrame(shot: _shots.first.$2, glow: true),

@@ -2,12 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:just_game_engine_site/app/core/constants/docs/docs_index.dart';
+import 'package:just_game_engine_site/app/core/constants/site_pages.dart';
 import 'package:just_game_engine_site/app/core/theme/app_palette.dart';
 import 'package:just_game_engine_site/app/core/theme/app_theme.dart';
 import 'package:just_game_engine_site/app/core/theme/theme_cubit.dart';
 import 'package:just_game_engine_site/app/core/widgets/code_block.dart';
 import 'package:just_game_engine_site/app/core/widgets/code_highlighter.dart';
 import 'package:just_game_engine_site/app/core/widgets/markdown_view.dart';
+import 'package:just_game_engine_site/app/core/widgets/video_embed.dart';
 
 Widget _app(Widget child) => MaterialApp(
   theme: AppTheme.dark,
@@ -140,6 +142,27 @@ void main() {}
     test('slugify makes URL-friendly ids', () {
       expect(slugify('Engine & lifecycle'), 'engine-lifecycle');
       expect(slugify('`GameWidget` options'), 'gamewidget-options');
+    });
+  });
+
+  group('VideoEmbed', () {
+    testWidgets('shows the poster, its length and the chapters', (
+      tester,
+    ) async {
+      tester.view.physicalSize = const Size(1200, 1000);
+      addTearDown(tester.view.resetPhysicalSize);
+      await tester.pumpWidget(_app(const VideoEmbed(video: SitePages.trailer)));
+      expect(find.byType(Image), findsOneWidget);
+      expect(find.byIcon(Icons.play_arrow_rounded), findsOneWidget);
+      expect(find.text('1:30'), findsOneWidget);
+      for (final c in SitePages.trailer.chapters) {
+        expect(find.text(c.title), findsOneWidget);
+      }
+      expect(find.text('Watch on YouTube'), findsOneWidget);
+      expect(
+        find.bySemanticsLabel(RegExp('^Play the video: ')),
+        findsOneWidget,
+      );
     });
   });
 

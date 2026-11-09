@@ -1,8 +1,9 @@
 import 'package:auto_route/auto_route.dart';
-import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:flutter/material.dart';
 
 import '../../../core/constants/site.dart';
+import '../../../core/constants/site_pages.dart';
+import '../../../core/services/analytics.dart';
 import '../../../core/theme/app_palette.dart';
 import '../../../core/theme/app_type.dart';
 import '../../../core/utils/responsive.dart';
@@ -25,12 +26,7 @@ class _CliViewState extends State<CliView> {
   @override
   void initState() {
     super.initState();
-    try {
-      FirebaseAnalytics.instance.logEvent(
-        name: 'screen_view',
-        parameters: {'screen_name': 'cli'},
-      );
-    } catch (_) {}
+    Analytics.screen('cli');
   }
 
   @override
@@ -67,50 +63,24 @@ class _Hero extends StatelessWidget {
           start: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Pill(
-                label:
-                    'just_core_cli ${Versions.coreCli}  ·  '
-                    'just_game_engine_cli ${Versions.gameCli}',
-              ),
+              Pill(label: SitePages.cli.badge!),
               const SizedBox(height: 22),
-              Text(
-                'Create, run and ship games from one command line.',
-                style: t.h1,
-              ),
+              Text(SitePages.cli.heading, style: t.h1),
               const SizedBox(height: 18),
-              Text(
-                'just is the Just ecosystem\'s command-line tool. Its game '
-                'plugin brings what the engine needs: run the game and its '
-                'editor on the Flutter the project pins, build releases that '
-                'provably hold no editor, manage scenes, keep packages and '
-                'saved files current, and serve the engine\'s docs to your '
-                'AI assistant.',
-                style: t.lead,
-              ),
+              Text(SitePages.cli.lede, style: t.lead),
               const SizedBox(height: 28),
-              const CommandLine('dart pub global activate just_core_cli'),
+              CommandLine(SitePages.cli.command!),
               const SizedBox(height: 22),
-              const Wrap(
+              Wrap(
                 spacing: 12,
                 runSpacing: 12,
-                children: [
-                  AppButton(
-                    label: 'CLI guide',
-                    url: '/docs/cli',
-                    trailingIcon: Icons.arrow_forward_rounded,
-                  ),
-                  AppButton.secondary(label: 'GitHub', url: Links.gameCliRepo),
-                  AppButton.secondary(label: 'pub.dev', url: Links.gameCliPub),
-                ],
+                children: AppButton.forLinks(
+                  SitePages.cli.actions,
+                  primaryIcon: Icons.arrow_forward_rounded,
+                ),
               ),
               const SizedBox(height: 22),
-              Text(
-                'Prefer a binary? Download just and ju for Windows, macOS or '
-                'Linux from the just_core_cli releases, or let its '
-                'install.sh or install.ps1 do it. ju is the same tool, for '
-                'machines where just is another program.',
-                style: t.caption,
-              ),
+              Text(SitePages.cli.note!, style: t.caption),
             ],
           ),
           end: const _Terminal(),

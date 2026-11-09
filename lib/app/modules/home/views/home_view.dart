@@ -1,10 +1,11 @@
 import 'package:auto_route/auto_route.dart';
-import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../../core/constants/features_data.dart';
 import '../../../core/constants/site.dart';
+import '../../../core/constants/site_pages.dart';
+import '../../../core/services/analytics.dart';
 import '../../../core/theme/app_palette.dart';
 import '../../../core/theme/app_type.dart';
 import '../../../core/utils/open_link.dart';
@@ -17,6 +18,8 @@ import '../../../core/widgets/code_block.dart';
 import '../../../core/widgets/layout.dart';
 import '../../../core/widgets/logo.dart';
 import '../../../core/widgets/screenshot.dart';
+import '../../../core/widgets/site_icons.dart';
+import '../../../core/widgets/video_embed.dart';
 import 'widgets/animated_background.dart';
 
 @RoutePage()
@@ -33,12 +36,7 @@ class _HomeViewState extends State<HomeView> {
   @override
   void initState() {
     super.initState();
-    try {
-      FirebaseAnalytics.instance.logEvent(
-        name: 'screen_view',
-        parameters: {'screen_name': 'home'},
-      );
-    } catch (_) {}
+    Analytics.screen('home');
   }
 
   void _showWhatsNew() {
@@ -57,6 +55,7 @@ class _HomeViewState extends State<HomeView> {
       children: [
         _Hero(onWhatsNew: _showWhatsNew),
         const _Stats(),
+        const _Trailer(),
         const _Showcase(),
         const _Toolkit(),
         _WhatsNew(key: _whatsNewKey),
@@ -90,13 +89,13 @@ class _Hero extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         Pill(
-          label: 'New: Just Game Engine 2.0 is stable',
+          label: SitePages.home.badge!,
           trailing: Icons.arrow_downward_rounded,
           onTap: onWhatsNew,
         ),
         const SizedBox(height: 26),
         Text(
-          'Just Game Engine',
+          SitePages.home.eyebrow!,
           style: GoogleFonts.majorMonoDisplay(
             fontSize: compact ? 18 : 22,
             color: p.accentText,
@@ -104,33 +103,20 @@ class _Hero extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 14),
-        Text('A Flutter game engine that thinks in systems.', style: t.display),
+        Text(SitePages.home.heading, style: t.display),
         const SizedBox(height: 22),
         ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 600),
-          child: Text(
-            'Entities, components and systems on a fixed-step core. Build in '
-            '2D, turn on 3D graphics and physics when you need them, and edit '
-            'your levels inside the running game.',
-            style: t.lead,
-          ),
+          child: Text(SitePages.home.lede, style: t.lead),
         ),
         const SizedBox(height: 34),
-        const Wrap(
+        Wrap(
           spacing: 12,
           runSpacing: 12,
-          children: [
-            AppButton(label: 'Get started', url: '/docs/installation'),
-            AppButton.secondary(label: 'Tour the editor', url: '/editor'),
-            AppButton.secondary(label: 'GitHub', url: Links.engineRepo),
-          ],
+          children: AppButton.forLinks(SitePages.home.actions),
         ),
         const SizedBox(height: 28),
-        Text(
-          'Flutter ${Versions.flutterSeries} (${Versions.flutter}+)  ·  '
-          'Android, iOS, Windows, macOS, Linux and the web  ·  BSD-3',
-          style: t.caption,
-        ),
+        Text(SitePages.home.note!, style: t.caption),
       ],
     );
 
@@ -179,6 +165,33 @@ class _Stats extends StatelessWidget {
           StatTile(value: '6', label: 'Platforms via Flutter'),
           StatTile(value: '2D + 3D', label: '3D graphics and physics opt-in'),
           StatTile(value: 'BSD-3', label: 'Open-source license'),
+        ],
+      ),
+    );
+  }
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Trailer
+// ─────────────────────────────────────────────────────────────────────────────
+
+class _Trailer extends StatelessWidget {
+  const _Trailer();
+
+  @override
+  Widget build(BuildContext context) {
+    const heading = SitePages.homeTrailer;
+    return PageSection(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          SectionHeading(
+            eyebrow: heading.eyebrow,
+            title: heading.title,
+            subtitle: heading.subtitle,
+          ),
+          const SizedBox(height: 40),
+          const VideoEmbed(video: SitePages.trailer),
         ],
       ),
     );
@@ -588,19 +601,17 @@ class _Subsystems extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const SectionHeading(
-            eyebrow: 'Subsystems',
-            title: 'Everything a game needs, nothing bolted on.',
-            subtitle:
-                'Each part is a set of components and systems in the same '
-                'world, so they work together without glue code.',
+          SectionHeading(
+            eyebrow: SitePages.homeSubsystems.eyebrow,
+            title: SitePages.homeSubsystems.title,
+            subtitle: SitePages.homeSubsystems.subtitle,
           ),
           const SizedBox(height: 40),
           CardGrid(
             children: [
               for (final area in FeaturesData.home)
                 FeatureCard(
-                  icon: area.icon,
+                  icon: area.icon.data,
                   title: area.name,
                   body: area.summary,
                   url: area.docsPath,
