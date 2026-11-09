@@ -1,7 +1,11 @@
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:just_game_engine_site/app/core/constants/docs/docs_index.dart';
+import 'package:just_game_engine_site/app/core/constants/docs/docs_keywords.dart';
 import 'package:just_game_engine_site/app/core/constants/features_data.dart';
 import 'package:just_game_engine_site/app/core/constants/roadmap_data.dart';
+import 'package:just_game_engine_site/app/core/constants/site.dart';
 
 /// Site routes outside the docs that a page may link to.
 const _siteRoutes = {'/', '/features', '/editor', '/cli', '/roadmap'};
@@ -76,6 +80,29 @@ void main() {
       expect(DocsIndex.next(ids.first)?.id, ids[1]);
     });
 
+    test('the pages were synced for the engine version the site shows', () {
+      expect(
+        docsEngineVersion,
+        Versions.engine,
+        reason:
+            'Run `dart run tool/sync_docs.dart` after a new engine release.',
+      );
+    });
+
+    test('every page is served as Markdown and listed in llms.txt', () {
+      final llms = File('web/llms.txt').readAsStringSync();
+      for (final id in ids) {
+        expect(File('web/docs/$id.md').existsSync(), isTrue, reason: id);
+        expect(llms, contains('/docs/$id.md)'), reason: id);
+      }
+    });
+
+    test('keywords belong to pages that exist', () {
+      for (final id in docKeywords.keys) {
+        expect(ids, contains(id), reason: 'docKeywords has "$id"');
+      }
+    });
+
     test('search ranks title matches first', () {
       final results = DocsIndex.search('physics');
       expect(results, isNotEmpty);
@@ -103,10 +130,10 @@ void main() {
   });
 
   group('RoadmapData', () {
-    test('every status has items', () {
-      for (final s in RoadmapStatus.values) {
-        expect(RoadmapData.items.any((i) => i.status == s), isTrue);
-      }
+    test('has shipped items and items to come', () {
+      final statuses = {for (final i in RoadmapData.items) i.status};
+      expect(statuses, contains(RoadmapStatus.shipped));
+      expect(statuses.any((s) => s != RoadmapStatus.shipped), isTrue);
     });
 
     test('internal links point at real pages', () {

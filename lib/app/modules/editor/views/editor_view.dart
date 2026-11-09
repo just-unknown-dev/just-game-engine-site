@@ -148,7 +148,11 @@ class _Hero extends StatelessWidget {
           start: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Pill(label: 'just_game_engine_editor ${Versions.editor}'),
+              const Pill(
+                label:
+                    'just_game_engine_editor ${Versions.editor}  ·  '
+                    '${Versions.editorStage}',
+              ),
               const SizedBox(height: 22),
               Text('A level editor that runs inside your game.', style: t.h1),
               const SizedBox(height: 18),
@@ -175,7 +179,8 @@ class _Hero extends StatelessWidget {
               ),
               const SizedBox(height: 24),
               Text(
-                'Edits on Windows, macOS and Linux  ·  Press F1 to show or hide',
+                'Made for just_game_engine ${Versions.engine}  ·  Edits on '
+                'Windows, macOS and Linux  ·  Press F1 to show or hide',
                 style: t.caption,
               ),
             ],
@@ -213,7 +218,8 @@ class _GalleryState extends State<_Gallery> {
             title: 'Everything in one window.',
             subtitle:
                 'The levels are the templates\' showcase scenes; the extra '
-                'toolbar buttons come from modules the templates install.',
+                'toolbar buttons come from the Asset Store and the modules '
+                'the templates install.',
           ),
           const SizedBox(height: 32),
           Wrap(
@@ -266,13 +272,15 @@ class _Features extends StatelessWidget {
       Icons.view_in_ar_outlined,
       '2D and 3D scenes',
       'Orbit-and-fly views, a 3D gizmo, picking by ray and placement on '
-          'surfaces. Your game\'s own renderer draws the scene.',
+          'surfaces. Models are imported, cooked and pictured in the Assets '
+          'dock, and your game\'s own renderer draws the scene.',
     ),
     (
       Icons.data_object_rounded,
       'Scenes are JSON',
       'Saved in assets/scenes/ with the play order in scenes.json. The game '
-          'loads the same files, and autosave keeps backups.',
+          'loads the same files; autosave keeps backups and offers to recover '
+          'unsaved changes.',
     ),
     (
       Icons.play_circle_outline_rounded,
@@ -290,7 +298,8 @@ class _Features extends StatelessWidget {
       Icons.tune_rounded,
       'Inspector',
       'Built from each component\'s runtime definition: an editor for every '
-          'field type, with colour, tag and entity pickers.',
+          'field type, with colour, tag and entity pickers, and the input '
+          'actions of the project\'s .input.json files.',
     ),
     (
       Icons.sports_basketball_outlined,
@@ -332,7 +341,7 @@ class _Features extends StatelessWidget {
       Icons.bolt_rounded,
       'Hot reload and modules',
       'Hot reload brings registries, modules and component definitions up to '
-          'the code. Games and kits extend it with EditorModule.',
+          'the code. Games, kits and plugins extend it with EditorModule.',
     ),
   ];
 
@@ -453,7 +462,11 @@ Future<void> _runEditor() async {
           step(
             1,
             'Add it as a dev dependency',
-            'Only the editor entry point imports it, so it never ships.',
+            'Only the editor entry point imports it, so it never ships. Each '
+                'editor release is made for one engine release: '
+                '${Versions.editor} is for just_game_engine ${Versions.engine}, '
+                'on Flutter ${Versions.flutterSeries} (${Versions.flutter} or '
+                'newer).',
             const CommandLine('flutter pub add --dev just_game_engine_editor'),
           ),
           const SizedBox(height: 32),
@@ -470,7 +483,10 @@ Future<void> _runEditor() async {
             3,
             'Run it from the project folder',
             'The editor reads and saves the project\'s files, so start it from '
-                'the project root. Press F1 to show or hide it.',
+                'the project root. Press F1 to show or hide it. In a project '
+                'made with just, the editor says when it runs on another '
+                'Flutter than the one the project pins: run just sdk install, '
+                'then just game run --editor.',
             const CommandLine('flutter run -t lib/main_editor.dart -d windows'),
           ),
           const SizedBox(height: 36),
@@ -528,10 +544,13 @@ class _NeverShips extends StatelessWidget {
               'The game\'s entry point, lib/main.dart, never imports the '
                   'editor.',
               'The editor entry point branches on kDebugMode, so the compiler '
-                  'drops the editor outside debug builds.',
+                  'drops the editor outside debug builds. just doctor checks '
+                  'that main keeps this shape.',
               'Editor packages are dev dependencies, so Windows and Linux '
                   'release builds leave out the native plugins only they '
                   'bring.',
+              'just game check walks the game\'s imports, and fails if one '
+                  'reaches the editor or if it could not look everywhere.',
               'just game build <platform> builds, then checks the build holds '
                   'no editor.',
             ]),
@@ -561,7 +580,9 @@ class _Shortcuts extends StatelessWidget {
     (['Q', 'W', 'E', 'R'], 'All, Move, Scale, Rotate'),
     (['Ctrl', 'S'], 'Save the scene'),
     (['Ctrl', 'Z'], 'Undo'),
+    (['Ctrl', 'Y'], 'Redo'),
     (['Ctrl', ','], 'Settings'),
+    (['Ctrl', 'Shift', 'G'], 'Open the Asset Store'),
   ];
 
   @override
@@ -696,8 +717,11 @@ class _PluginsAndKits extends StatelessWidget {
             eyebrow: 'Extend it',
             title: 'Plugins and kits from the Asset Store.',
             subtitle:
-                'Press Ctrl+Shift+G in the editor to browse, install, update '
-                'and remove items, or use the same store from a terminal.',
+                'The Asset Store is part of the editor. Open it with the shop '
+                'button under the transform tools, Ctrl+Shift+G, or Get assets '
+                'from the store in the Assets dock, to browse, install, update '
+                'and remove plugins, kits, art and sound. The same store runs '
+                'from a terminal.',
           ),
           const SizedBox(height: 36),
           CardGrid(
@@ -736,6 +760,16 @@ class _PluginsAndKits extends StatelessWidget {
                 'just remove just_sprite_editor   # just store uninstall\n'
                 'just store list',
           ),
+          const SizedBox(height: 18),
+          Text(
+            'The store puts plugins and kits in plugins/{category}/{name}/ and '
+            'art and sound in packages/{category}/{name}/, adds them to '
+            'pubspec.yaml, and rewrites the generated lists of editor modules '
+            'and engine extensions. Each change is previewed first, and files '
+            'you changed by hand are kept aside. Hot restart (R) the editor '
+            'after installing code.',
+            style: t.bodySmall,
+          ),
           const SizedBox(height: 28),
           _PlatformNote(),
         ],
@@ -763,11 +797,14 @@ class _PlatformNote extends StatelessWidget {
           const SizedBox(width: 12),
           Expanded(
             child: Text(
-              'Editing runs in debug builds on Windows, macOS and Linux, '
-              'started from the project folder. On a phone, a tablet or the '
-              'web the game runs without the editor. On macOS, set '
+              'Editing runs in debug builds on a desktop, started from the '
+              'project folder: verified on Windows, while macOS and Linux are '
+              'untested so far. On a phone, a tablet or the web the game runs '
+              'without the editor. On macOS, set '
               'com.apple.security.app-sandbox to false in '
-              'DebugProfile.entitlements so the editor can write the project.',
+              'DebugProfile.entitlements so the editor can write the project; '
+              'the Asset Store also needs com.apple.security.network.client '
+              'there, which just create adds.',
               style: t.bodySmall.copyWith(
                 color: p.textPrimary.withValues(alpha: 0.85),
               ),

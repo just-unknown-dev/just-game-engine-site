@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:just_game_engine_site/app/core/constants/docs/docs_index.dart';
 import 'package:just_game_engine_site/app/core/theme/app_palette.dart';
 import 'package:just_game_engine_site/app/core/theme/app_theme.dart';
 import 'package:just_game_engine_site/app/core/theme/theme_cubit.dart';
@@ -114,6 +115,26 @@ void main() {}
         find.textContaining('two continued', findRichText: true),
         findsOneWidget,
       );
+    });
+
+    // The pages come from the engine's guides, so check that each one
+    // renders, and that its code fences and tables come out as such.
+    testWidgets('renders every docs page', (tester) async {
+      tester.view.physicalSize = const Size(1200, 800);
+      addTearDown(tester.view.resetPhysicalSize);
+      for (final page in DocsIndex.pages) {
+        await tester.pumpWidget(_app(MarkdownView(page.body)));
+        expect(tester.takeException(), isNull, reason: page.id);
+        final fences = RegExp(
+          r'^```',
+          multiLine: true,
+        ).allMatches(page.body).length;
+        expect(
+          find.byType(CodeBlock),
+          findsNWidgets(fences ~/ 2),
+          reason: page.id,
+        );
+      }
     });
 
     test('slugify makes URL-friendly ids', () {

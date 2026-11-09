@@ -6,11 +6,12 @@ Official website for [Just Game Engine](https://github.com/just-unknown-dev/just
 
 ## Features
 
-- **Home** (`/`): the 2.0 preview, showcase screenshots, the toolkit, what's new, subsystems and getting started
+- **Home** (`/`): Just Game Engine 2.0, showcase screenshots, the toolkit, what's new, subsystems and getting started
 - **Features** (`/features`): every engine area, filterable by category
-- **Editor** (`/editor`): tour, features, setup and shortcuts for `just_game_engine_editor`
-- **CLI** (`/cli`): the `just` commands, how they keep a project safe, flags and exit codes
-- **Docs** (`/docs/<page>`): 29 guide pages written for 2.0, with search and an "On this page" outline
+- **Editor** (`/editor`): tour, features, setup and shortcuts for `just_game_engine_editor` 0.1
+- **CLI** (`/cli`): the `just` commands (0.2), how they keep a project safe, flags and exit codes
+- **Docs** (`/docs/<page>`): the engine's 30 guides for 2.0.0, with search and an "On this page" outline
+- **Docs for AI tools**: `/llms.txt`, `/llms-full.txt` and each guide as Markdown at `/docs/<page>.md`
 - **Roadmap** (`/roadmap`): shipped, in-progress and next work, built from the changelogs
 - Light and dark themes; the choice is saved per visitor
 
@@ -26,7 +27,7 @@ Official website for [Just Game Engine](https://github.com/just-unknown-dev/just
 
 ### Prerequisites
 
-- Flutter SDK 3.11.0+
+- Flutter with Dart 3.11 or newer (the site is built with Flutter 3.47.9)
 - Firebase CLI
 
 ### Setup
@@ -71,7 +72,7 @@ lib/
 └── app/
     ├── core/
     │   ├── constants/      # Site content: versions and links, features, roadmap
-    │   │   └── docs/       # One file per docs group, plus the index
+    │   │   └── docs/       # Pages synced from the engine's guides, keywords, index
     │   ├── services/       # Remote config
     │   ├── theme/          # Palettes (light/dark), text styles, theme cubit
     │   ├── utils/          # Responsive helpers, link opening
@@ -89,14 +90,20 @@ lib/
 ## Updating content
 
 - **Versions and links**: `lib/app/core/constants/site.dart`. Every page reads them from there.
-- **Docs**: `lib/app/core/constants/docs/`. Each page is a `DocPage` whose body uses the small Markdown subset documented in `doc_models.dart`. Add a page to its group's list; `docs_index.dart` orders the groups, and `test/app/core/constants/docs_index_test.dart` checks that every internal link points at a real page.
+- **Docs**: the pages are the engine's own guides (`doc/guides/` in the `just_game_engine` package), so edit them there. After a new engine release, set `Versions.engine` and run:
+  ```bash
+  dart pub cache add just_game_engine --version <version>   # if not cached yet
+  dart run tool/sync_docs.dart
+  ```
+  It writes `lib/app/core/constants/docs/docs_pages.g.dart`, `web/docs/<page>.md`, `web/llms.txt` and `web/llms-full.txt` (`--from <folder>` reads a checkout instead). A guide the package lists but doesn't ship keeps its copy in `web/docs/`; the site's own edits to a guide are `_siteEdits` in the tool. Search keywords are in `docs_keywords.dart`. The tests check internal links, that every page renders, and that the docs match `Versions.engine`.
 - **Features and roadmap**: `features_data.dart` and `roadmap_data.dart` in the same folder.
-- **Screenshots**: `assets/screenshots/`, as WebP (about 1600 px wide).
+- **Screenshots**: `assets/screenshots/`, as WebP: the packages' 1920×1080 PNGs resized to 1600×900, quality 82.
 - **Routes**: after changing `lib/app/routes/app_router.dart`, run `dart run build_runner build --delete-conflicting-outputs`.
 
 ## Links
 
 - [Just Game Engine (pub.dev)](https://pub.dev/packages/just_game_engine)
 - [GitHub](https://github.com/just-unknown-dev/just-game-engine)
-- [Discord](https://discord.gg/VXFxVj4Y)
+- [Forum (GitHub Discussions)](https://github.com/just-unknown-dev/just-game-engine/discussions): the nav bar and footer link here
+- [Discord](https://discord.gg/NtexTJ9S77)
 - [justunknown.com](https://justunknown.com)

@@ -90,7 +90,7 @@ class _Hero extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         Pill(
-          label: 'New: Just Game Engine 2.0 dev preview',
+          label: 'New: Just Game Engine 2.0 is stable',
           trailing: Icons.arrow_downward_rounded,
           onTap: onWhatsNew,
         ),
@@ -127,8 +127,8 @@ class _Hero extends StatelessWidget {
         ),
         const SizedBox(height: 28),
         Text(
-          'Flutter ${Versions.flutter}+  ·  Android, iOS, Windows, macOS, '
-          'Linux and the web  ·  BSD-3',
+          'Flutter ${Versions.flutterSeries} (${Versions.flutter}+)  ·  '
+          'Android, iOS, Windows, macOS, Linux and the web  ·  BSD-3',
           style: t.caption,
         ),
       ],
@@ -175,7 +175,7 @@ class _Stats extends StatelessWidget {
         minItemWidth: 200,
         spacing: 16,
         children: [
-          StatTile(value: '1,874', label: 'Passing engine tests'),
+          StatTile(value: '2,500+', label: 'Passing engine tests'),
           StatTile(value: '6', label: 'Platforms via Flutter'),
           StatTile(value: '2D + 3D', label: '3D graphics and physics opt-in'),
           StatTile(value: 'BSD-3', label: 'Open-source license'),
@@ -192,27 +192,34 @@ class _Stats extends StatelessWidget {
 class _Showcase extends StatelessWidget {
   const _Showcase();
 
+  /// The engine README's pictures, in its order: two rows of 2D and 3D,
+  /// then the material garden.
   static const shots = [
     Shot(
-      'assets/screenshots/jge_3d_third_person.webp',
-      'A 3D third-person level: PBR materials, shadows, point lights, sky '
-          'and fog.',
+      'assets/screenshots/jge_2d_platformer_day.webp',
+      'A 2D bamboo forest level: tile map, parallax backdrops, a ninja '
+          'sprite and a patrolling oni.',
     ),
     Shot(
-      'assets/screenshots/jge_2d_platformer_day.webp',
-      'A 2D platformer level: tile map, gradient shapes, physics bodies and '
-          'a sprite player.',
+      'assets/screenshots/jge_3d_third_person.webp',
+      'A 3D third-person hero in a training arena: PBR materials, shadows, '
+          'point lights, sky and fog.',
     ),
     Shot(
       'assets/screenshots/jge_2d_platformer_night.webp',
-      'The same 2D level at night, with particle effects.',
+      'A 2D moonlit castle with 2D lights, materials and particles.',
     ),
     Shot(
-      'assets/screenshots/jge_3d_materials.webp',
-      '3D shapes with PBR materials: gold, chrome, glass, emissive, copper, '
-          'jade, ruby and a faceted gem.',
+      'assets/screenshots/jge_3d_arena.webp',
+      'The 3D training arena from above.',
     ),
   ];
+
+  static const garden = Shot(
+    'assets/screenshots/jge_3d_materials.webp',
+    '3D shapes with PBR materials: gold, chrome, glass, emissive, copper, '
+        'jade, ruby and a faceted gem.',
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -225,7 +232,8 @@ class _Showcase extends StatelessWidget {
             title: 'Levels made in the editor, run by the engine.',
             subtitle:
                 'The showcase scenes from the project templates: saved by the '
-                'editor as JSON, then loaded and played by the engine.',
+                'editor as JSON, then loaded and played by the engine. The '
+                'night level adds its particles in code.',
           ),
           const SizedBox(height: 40),
           CardGrid(
@@ -237,6 +245,8 @@ class _Showcase extends StatelessWidget {
                 ScreenshotFrame(shot: shot, showCaption: true),
             ],
           ),
+          const SizedBox(height: 24),
+          const ScreenshotFrame(shot: garden, showCaption: true),
         ],
       ),
     );
@@ -396,16 +406,30 @@ class _WhatsNew extends StatelessWidget {
     (
       Icons.category_outlined,
       '3D physics on Jolt',
-      'RigidBody3D, Collider3D and CharacterBody3D, with the same names and '
-          'events as 2D.',
+      'RigidBody3DComponent, Collider3DComponent and CharacterBody3DComponent, '
+          'mirroring the 2D components and events.',
       '/docs/physics-3d',
     ),
     (
       Icons.sports_basketball_outlined,
       'New 2D physics',
-      'Box2D v3 through FFI, a pure-Dart engine on the web, and a native '
-          'CharacterBody2D.',
+      'Box2D v3 through FFI, a pure-Dart engine on the web, a native '
+          'CharacterBody2DComponent, and joints with anchors on both.',
       '/docs/physics-2d',
+    ),
+    (
+      Icons.inventory_2_outlined,
+      'Prefab files',
+      'Place a prefab in any scene, keep its changes as overrides, nest '
+          'prefabs, and spawn them while the game runs.',
+      '/docs/scenes',
+    ),
+    (
+      Icons.light_mode_outlined,
+      '2D materials and lights',
+      'Water, lava, outlines, glow and dissolve from 2D material files; '
+          'point and spot lights with normal maps and soft shadows.',
+      '/editor',
     ),
     (
       Icons.videocam_outlined,
@@ -449,8 +473,9 @@ class _WhatsNew extends StatelessWidget {
             eyebrow: 'New in 2.0',
             title: 'A rebuilt engine, with 3D when you want it.',
             subtitle:
-                '2.0 is a breaking release, out first as a dev preview. The '
-                'highlights:',
+                '2.0.0 is the first stable 2.0: a breaking release, with '
+                'every component and system named by one rule. Scenes saved '
+                'by any earlier version still load. The highlights:',
           ),
           const SizedBox(height: 36),
           Container(
@@ -492,8 +517,8 @@ class _WhatsNew extends StatelessWidget {
                     Padding(
                       padding: const EdgeInsets.only(left: 4),
                       child: Text(
-                        'Need stable today? ${Versions.engineStable} is the '
-                        'latest 1.x release.',
+                        'Still on 1.x? ${Versions.engineLegacy} is the last '
+                        '1.x release.',
                         style: t.caption,
                       ),
                     ),
@@ -617,14 +642,14 @@ Future<void> main() async {
   engine.world
     ..createEntityWithComponents([
       TransformComponent(position: Vector3(0, 200, 0)),
-      RectangleComponent(width: 600, height: 24),
-      Collider2D(shape: ColliderShape2D.matchShape),
+      Rectangle2DComponent(width: 600, height: 24),
+      Collider2DComponent(shape: Collider2DShape.matchShape),
     ], name: 'Floor')
     ..createEntityWithComponents([
       TransformComponent(position: Vector3(0, -150, 0)),
-      CircleComponent(radius: 24),
-      RigidBody2D(),
-      Collider2D(shape: ColliderShape2D.matchShape),
+      Circle2DComponent(radius: 24),
+      RigidBody2DComponent(),
+      Collider2DComponent(shape: Collider2DShape.matchShape),
     ], name: 'Ball');
 
   engine.start();
@@ -668,8 +693,9 @@ Future<void> main() async {
               children: [
                 step(
                   'A new game, with the CLI',
-                  'Installs the just tool, creates a game from the template, '
-                      'and runs it with the editor.',
+                  'Installs the just tool, creates a game from the template '
+                      'on the Flutter the engine is made for, and runs it '
+                      'with the editor.',
                   const CodeBlock(
                     language: 'bash',
                     title: 'terminal',
@@ -683,8 +709,9 @@ Future<void> main() async {
                 const SizedBox(height: 32),
                 step(
                   'In an existing Flutter app',
-                  'Add the 2.0 preview. Pin the dev version: a plain ^2.0.0 '
-                      'does not pick up dev releases.',
+                  'Add the engine, and hold Flutter to ${Versions.flutterSeries} '
+                      'in your pubspec: each engine release is made for one '
+                      'Flutter minor series.',
                   const CommandLine(
                     'flutter pub add "just_game_engine:${Versions.engineConstraint}"',
                   ),
@@ -726,7 +753,8 @@ class _Resources extends StatelessWidget {
     (
       Icons.menu_book_outlined,
       'Documentation',
-      'Guides for every subsystem, written for 2.0.',
+      'Guides for every subsystem, written for ${Versions.engine}, and '
+          'served to AI tools as llms.txt.',
       '/docs/introduction',
     ),
     (
@@ -744,7 +772,7 @@ class _Resources extends StatelessWidget {
     (
       Icons.play_circle_outline_rounded,
       'Live examples',
-      'Runnable demos in the browser, still written for 1.x.',
+      'Runnable demos in the browser, feature by feature, for 2.0.',
       Links.examples,
     ),
     (

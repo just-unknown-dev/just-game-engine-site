@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'site.dart';
+
 enum RoadmapStatus {
   shipped('Shipped'),
   inProgress('In progress'),
@@ -33,24 +35,12 @@ class RoadmapItem {
   final String? url;
 }
 
-/// Built from the engine, editor and CLI changelogs. Newest first in each
-/// group.
+/// Built from the engine, editor and CLI changelogs, and the engine's known
+/// limitations (MIGRATION.md) and ARCHITECTURE.md "Not yet". Newest first in
+/// each group. A status with no items is not shown.
 abstract final class RoadmapData {
   static const items = <RoadmapItem>[
     // ── Next ─────────────────────────────────────────────────────
-    RoadmapItem(
-      title: '3.0: deprecated APIs removed',
-      when: 'Later',
-      status: RoadmapStatus.next,
-      icon: Icons.cleaning_services_outlined,
-      description:
-          'The APIs deprecated in 2.0 go: Engine.getSystem, the legacy '
-          'renderable path, Engine.parallax and ParallaxSystem, '
-          'onRenderBackground/onRenderOverlay, TagComponent.tag, '
-          'HierarchySystem and Entity.generation.',
-      tags: ['Engine', 'Breaking'],
-      url: '/docs/migration',
-    ),
     RoadmapItem(
       title: '3D renderer: incremental updates',
       when: 'Next',
@@ -63,52 +53,93 @@ abstract final class RoadmapData {
       tags: ['3D', 'Timelines'],
     ),
     RoadmapItem(
-      title: 'Live audio controls',
+      title: 'Live sound controls',
       when: 'Next',
       status: RoadmapStatus.next,
       icon: Icons.graphic_eq_rounded,
       description:
-          'Change the pitch, pan, speed and loop of a sound while it plays, '
-          'and apply channel volume to streams. Waits on an update to '
+          'Change the pitch, pan, speed and loop of a sound while it plays; '
+          'today they apply when it plays again. Waits on an update to '
           'just_audio_engine.',
       tags: ['Audio'],
     ),
     RoadmapItem(
-      title: 'Joint anchors and jointed bodies',
+      title: 'Native queries for bodies with mask 0',
       when: 'Next',
       status: RoadmapStatus.next,
-      icon: Icons.link_rounded,
+      icon: Icons.manage_search_rounded,
       description:
-          'Pass joint anchors to the physics engine, stop the pure-Dart '
-          'backend pushing jointed bodies apart, and let native queries see '
-          'bodies with mask 0. Waits on an update to just_physics_engine.',
+          'On native Box2D, queries skip bodies whose collision mask is 0; '
+          'the pure-Dart backend already finds them. Waits on an update to '
+          'just_physics_engine.',
       tags: ['Physics'],
     ),
-    // ── In progress ──────────────────────────────────────────────
+    // ── Shipped ──────────────────────────────────────────────────
     RoadmapItem(
-      title: 'Just Game Engine 2.0 stable',
-      when: 'Now',
-      status: RoadmapStatus.inProgress,
+      title: 'Just Game Engine 2.0',
+      when: 'Nov 7, 2026',
+      status: RoadmapStatus.shipped,
       icon: Icons.rocket_launch_outlined,
       description:
-          'The 2.0 dev series continues (2.0.0-dev.2 is on pub.dev) '
-          'towards a stable release. Until then, 1.6.1 is the latest '
-          'stable version.',
+          'The first stable 2.0. Every component and system is named by one '
+          'rule (RigidBody2DComponent, Physics2DSystem), the APIs deprecated '
+          'in the dev releases are gone, 2D joints take their anchors on '
+          'both physics backends, streams follow their channel\'s volume, '
+          'and the guides ship with the package. Scenes from any earlier '
+          'version still load (scene format 11).',
       tags: ['Engine', 'Release'],
       url: '/docs/migration',
     ),
     RoadmapItem(
+      title: 'Level editor 0.1',
+      when: 'Nov 2026',
+      status: RoadmapStatus.shipped,
+      icon: Icons.design_services_outlined,
+      description:
+          'just_game_engine_editor 0.1.0, the first release past dev, in '
+          'Beta: the Asset Store built in, input action pickers in the '
+          'inspector, a warning when it runs on another Flutter than the '
+          'project pins, and safer saving, autosave and play-testing.',
+      tags: ['Editor', 'Release'],
+      url: '/editor',
+    ),
+    RoadmapItem(
+      title: 'just CLI 0.2',
+      when: 'Nov 2026',
+      status: RoadmapStatus.shipped,
+      icon: Icons.terminal_rounded,
+      description:
+          'Projects pin their exact Flutter (just sdk, just flutter, just '
+          'dart), just game mcp serves the engine\'s guides and API to AI '
+          'assistants, output is in colour at a terminal, and the 2026.11 '
+          'game set brings engine 2.0.0.',
+      tags: ['CLI'],
+      url: '/cli',
+    ),
+    RoadmapItem(
       title: 'Examples for 2.0',
-      when: 'Now',
-      status: RoadmapStatus.inProgress,
+      when: 'Nov 2026',
+      status: RoadmapStatus.shipped,
       icon: Icons.play_circle_outline_rounded,
       description:
-          'The live examples are still written for 1.x. Meanwhile, the '
-          'engine repository\'s example and the templates\' showcase scenes '
-          'show 2.0.',
+          'The live examples site runs on 2.0: the engine feature by '
+          'feature, in the browser.',
       tags: ['Examples', 'Docs'],
+      url: Links.examples,
     ),
-    // ── Shipped ──────────────────────────────────────────────────
+    RoadmapItem(
+      title: 'Just Game Engine 2.0 (dev.2 and dev.3)',
+      when: 'Oct 2026',
+      status: RoadmapStatus.shipped,
+      icon: Icons.layers_outlined,
+      description:
+          'Prefab files for every scene, 3D materials, 2D materials, '
+          '2D lights and shadows, and screen materials (dev.2); animators '
+          'and timelines that no longer write into the scene they play '
+          '(dev.3).',
+      tags: ['Engine'],
+      url: Links.engineChangelog,
+    ),
     RoadmapItem(
       title: 'just CLI 0.1',
       when: 'Oct 2026',

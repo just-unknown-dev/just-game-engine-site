@@ -86,9 +86,12 @@ class _Timeline extends StatelessWidget {
     final t = context.type;
     return BlocBuilder<RoadmapCubit, RoadmapState>(
       builder: (context, state) {
+        // A status with no items has no filter and no section.
+        final used = {for (final item in RoadmapData.items) item.status};
         final filters = [
           RoadmapState.all,
-          for (final s in RoadmapStatus.values) s.label,
+          for (final s in RoadmapStatus.values)
+            if (used.contains(s)) s.label,
         ];
         final statuses =
             [
@@ -97,8 +100,9 @@ class _Timeline extends StatelessWidget {
               RoadmapStatus.shipped,
             ].where(
               (s) =>
-                  state.filterStatus == RoadmapState.all ||
-                  s.label == state.filterStatus,
+                  used.contains(s) &&
+                  (state.filterStatus == RoadmapState.all ||
+                      s.label == state.filterStatus),
             );
 
         return PageSection(

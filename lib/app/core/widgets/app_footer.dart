@@ -29,13 +29,15 @@ class AppFooter extends StatelessWidget {
         ('API reference', Links.apiReference),
         ('Migrating from 1.x', '/docs/migration'),
         ('Changelog', Links.engineChangelog),
-        ('Live examples (1.x)', Links.examples),
+        ('Live examples', Links.examples),
+        ('llms.txt for AI tools', Links.llms),
         ('Packages on pub.dev', Links.publisher),
       ],
     ),
     (
       'Community',
       [
+        ('Forum', Links.forum),
         ('GitHub', Links.org),
         ('Discord', Links.discord),
         ('Report an issue', Links.engineIssues),
@@ -72,7 +74,8 @@ class AppFooter extends StatelessWidget {
         ),
         const SizedBox(height: 14),
         Text(
-          'v${Versions.engine} · stable ${Versions.engineStable}',
+          'engine ${Versions.engine} · editor ${Versions.editor} · '
+          'just ${Versions.coreCli}',
           style: t.caption.copyWith(fontFamily: t.code.fontFamily),
         ),
       ],

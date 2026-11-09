@@ -1,23 +1,43 @@
-/// Versions shown across the site. Update these when a package is released.
+/// Versions shown across the site. Update these when a package is released,
+/// and run `dart run tool/sync_docs.dart` for a new engine version.
 abstract final class Versions {
-  /// The 2.0 preview the site leads with.
-  static const engine = '2.0.0-dev.2';
+  /// The engine release the site and its docs are written for.
+  static const engine = '2.0.0';
 
-  /// The latest stable 1.x release, for people not ready to migrate.
-  static const engineStable = '1.6.1';
+  /// The last 1.x release, for games not yet migrated.
+  static const engineLegacy = '1.6.1';
 
-  static const editor = '0.1.0-dev.1';
-  static const gameCli = '0.1.2';
-  static const coreCli = '0.1.1';
+  /// The editor's stage, as it shows on its own start card.
+  static const editor = '0.1.0';
+  static const editorStage = 'Beta';
 
-  /// The oldest Flutter the engine supports.
+  static const gameCli = '0.2.1';
+  static const coreCli = '0.2.0';
+
+  /// The oldest Flutter the engine supports. Each engine release is made for
+  /// one Flutter minor series, since 3D draws with Flutter GPU.
   static const flutter = '3.47.1';
+  static const flutterSeries = '3.47';
+
+  /// The exact Flutter the `just` CLI pins a new game to (and tested on).
+  static const flutterPinned = '3.47.9';
+
+  /// The range a game's pubspec holds Flutter to.
+  static const flutterRange = '>=3.47.1 <3.48.0';
 
   static const engineConstraint = '^$engine';
+  static const editorConstraint = '^$editor';
 }
 
 /// Every external link in one place.
 abstract final class Links {
+  /// This site.
+  static const site = 'https://engine.justunknown.com';
+
+  /// The docs for AI tools, written by `tool/sync_docs.dart` into `web/`.
+  /// A full URL, so it opens the file rather than a route of the app.
+  static const llms = '$site/llms.txt';
+
   static const org = 'https://github.com/just-unknown-dev';
 
   static const engineRepo = '$org/just-game-engine';
@@ -39,9 +59,12 @@ abstract final class Links {
   static const apiReference =
       'https://pub.dev/documentation/just_game_engine/latest/';
 
-  /// The live examples, still written for 1.x.
+  /// The live examples, feature by feature, written for 2.0.
   static const examples = 'https://examples.engine.justunknown.com/';
 
-  static const discord = 'https://discord.gg/VXFxVj4Y';
+  /// The community forum: GitHub Discussions on the engine repository.
+  static const forum = '$engineRepo/discussions';
+
+  static const discord = 'https://discord.gg/NtexTJ9S77';
   static const company = 'https://justunknown.com';
 }

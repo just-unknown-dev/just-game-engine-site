@@ -641,7 +641,7 @@ class _ArticleHeader extends StatelessWidget {
         Text(page.summary, style: t.lead),
         if (page.id == DocsIndex.defaultId || page.id == 'installation') ...[
           const SizedBox(height: 20),
-          const Pill(label: 'Written for ${Versions.engine}'),
+          const Pill(label: 'Written for $docsEngineVersion'),
         ],
       ],
     );

@@ -1,4 +1,9 @@
+import 'docs_keywords.dart';
+
 /// One page of the in-site documentation, shown at `/docs/<id>`.
+///
+/// The pages are generated from the engine's guides by
+/// `tool/sync_docs.dart` (see `docs_pages.g.dart`).
 ///
 /// [body] is written in the small Markdown subset that `MarkdownView`
 /// renders:
@@ -24,7 +29,6 @@ class DocPage {
     required this.group,
     required this.summary,
     required this.body,
-    this.keywords = const [],
   });
 
   /// URL slug: the page lives at `/docs/<id>`.
@@ -42,8 +46,9 @@ class DocPage {
   /// The page content, in the Markdown subset described above.
   final String body;
 
-  /// Extra search terms, such as the class names the page covers.
-  final List<String> keywords;
+  /// Extra search terms, such as the class names the page covers, from
+  /// [docKeywords].
+  List<String> get keywords => docKeywords[id] ?? const [];
 }
 
 /// Sidebar groups, in display order.

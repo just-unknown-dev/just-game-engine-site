@@ -15,6 +15,8 @@ class NavItem {
   const NavItem(this.label, this.route, {this.match, required this.icon});
 
   final String label;
+
+  /// A site path, or a full URL for a page elsewhere (opens in a new tab).
   final String route;
 
   /// Path prefix that marks the item active; defaults to [route].
@@ -45,6 +47,7 @@ class AppNavBar extends StatelessWidget {
       icon: Icons.menu_book_outlined,
     ),
     NavItem('Roadmap', '/roadmap', icon: Icons.timeline_rounded),
+    NavItem('Forum', Links.forum, icon: Icons.forum_outlined),
   ];
 
   @override
@@ -145,11 +148,12 @@ class _NavLinkState extends State<_NavLink> {
   Widget build(BuildContext context) {
     final p = context.palette;
     final lit = widget.active || _hover;
+    final color = lit ? p.textPrimary : p.textSecondary;
     return Semantics(
       link: true,
       selected: widget.active,
       child: InkWell(
-        onTap: () => context.router.navigatePath(widget.item.route),
+        onTap: () => openLink(context, widget.item.route),
         onHover: (h) => setState(() => _hover = h),
         borderRadius: BorderRadius.circular(8),
         hoverColor: Colors.transparent,
@@ -158,12 +162,21 @@ class _NavLinkState extends State<_NavLink> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text(
-                widget.item.label,
-                style: context.type.nav.copyWith(
-                  color: lit ? p.textPrimary : p.textSecondary,
-                  fontWeight: widget.active ? FontWeight.w600 : null,
-                ),
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    widget.item.label,
+                    style: context.type.nav.copyWith(
+                      color: color,
+                      fontWeight: widget.active ? FontWeight.w600 : null,
+                    ),
+                  ),
+                  if (isExternal(widget.item.route)) ...[
+                    const SizedBox(width: 4),
+                    Icon(Icons.north_east_rounded, size: 13, color: color),
+                  ],
+                ],
               ),
               const SizedBox(height: 5),
               AnimatedContainer(

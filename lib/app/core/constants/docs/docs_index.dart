@@ -1,27 +1,14 @@
 import 'doc_models.dart';
-import 'docs_audio_content.dart';
-import 'docs_core.dart';
-import 'docs_flutter.dart';
-import 'docs_gameplay.dart';
-import 'docs_getting_started.dart';
-import 'docs_graphics.dart';
-import 'docs_tools.dart';
+import 'docs_pages.g.dart';
 
 export 'doc_models.dart';
+export 'docs_pages.g.dart' show docsEngineVersion;
 
 /// Every docs page, in sidebar order, with lookup, search and paging.
 abstract final class DocsIndex {
   static const defaultId = 'introduction';
 
-  static final List<DocPage> pages = [
-    ...gettingStartedDocs,
-    ...toolsDocs,
-    ...coreDocs,
-    ...graphicsDocs,
-    ...gameplayDocs,
-    ...audioContentDocs,
-    ...flutterDocs,
-  ];
+  static const List<DocPage> pages = docPages;
 
   /// Section ids from the 1.x docs, so old links still land somewhere useful.
   static const aliases = {

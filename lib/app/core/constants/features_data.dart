@@ -82,8 +82,9 @@ abstract final class FeaturesData {
           'editor saves.',
       highlights: [
         'SceneLoader and a scenes.json play order',
+        'Prefab files with overrides, nesting and run-time spawning',
         'ComponentDefinition describes each component once',
-        'Older scene files migrate as they load',
+        'Scenes from any earlier version migrate as they load',
         'Your own components through engine extensions',
       ],
     ),
@@ -100,6 +101,7 @@ abstract final class FeaturesData {
         'Rectangle, circle, capsule, polygon and line shapes',
         'Gradients and paint styles',
         'LayerComponent sets the draw order',
+        '2D materials, lights and soft shadows',
         'Parallax backgrounds',
         'Render statistics every frame',
       ],
@@ -115,7 +117,7 @@ abstract final class FeaturesData {
       highlights: [
         'TexturePacker and Aseprite atlases',
         'SpriteBatch draws a whole atlas in one call',
-        'AnimatorGraph state machines driven by parameters',
+        'Animator graphs: state machines driven by parameters',
         'Shared easing functions',
       ],
     ),
@@ -189,9 +191,10 @@ abstract final class FeaturesData {
           'Box2D v3 through FFI with a pure-Dart engine on the web: bodies, '
           'colliders, characters, joints and queries.',
       highlights: [
-        'RigidBody2D and Collider2D, or a collider alone',
-        'CharacterBody2D for slopes, steps and platforms',
-        'Raycasts, circle casts and overlaps',
+        'RigidBody2DComponent and Collider2DComponent, or a collider alone',
+        'CharacterBody2DComponent for slopes, steps and platforms',
+        'Joints with anchors, on both backends',
+        'Raycasts, circle casts, overlaps and bouncing rays',
         'Collision and sensor events in the ECS',
       ],
     ),
@@ -205,7 +208,7 @@ abstract final class FeaturesData {
           'Jolt Physics with the same names, fields and events as 2D, '
           'turned on when a game asks for it.',
       highlights: [
-        'RigidBody3D, Collider3D and CharacterBody3D',
+        'RigidBody3DComponent, Collider3DComponent, CharacterBody3DComponent',
         'Box, sphere, capsule, cylinder, hull, mesh and height field',
         'Six joint types',
       ],
@@ -321,7 +324,7 @@ abstract final class FeaturesData {
           'The game draws inside GameWidget, with real Flutter widgets '
           'layered over it.',
       highlights: [
-        'FPS counter, ECS debugger and developer terminal',
+        'FPS badge, debug overlay and developer terminal',
         'Overlays and widget layers with focus',
         'Ready-made widgets in widgets.dart',
       ],

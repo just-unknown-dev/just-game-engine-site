@@ -81,8 +81,10 @@ class _Hero extends StatelessWidget {
               Text(
                 'just is the Just ecosystem\'s command-line tool. Its game '
                 'plugin brings what the engine needs: run the game and its '
-                'editor, build releases that provably hold no editor, manage '
-                'scenes, and keep packages and saved files current.',
+                'editor on the Flutter the project pins, build releases that '
+                'provably hold no editor, manage scenes, keep packages and '
+                'saved files current, and serve the engine\'s docs to your '
+                'AI assistant.',
                 style: t.lead,
               ),
               const SizedBox(height: 28),
@@ -104,8 +106,9 @@ class _Hero extends StatelessWidget {
               const SizedBox(height: 22),
               Text(
                 'Prefer a binary? Download just and ju for Windows, macOS or '
-                'Linux from the just_core_cli releases. ju is the same tool, '
-                'for machines where just is another program.',
+                'Linux from the just_core_cli releases, or let its '
+                'install.sh or install.ps1 do it. ju is the same tool, for '
+                'machines where just is another program.',
                 style: t.caption,
               ),
             ],
@@ -122,7 +125,7 @@ class _Terminal extends StatelessWidget {
   const _Terminal();
 
   static const lines = [
-    '# a new game from the template',
+    '# a new game, on the Flutter it pins',
     'just create my_game',
     'cd my_game',
     '# the game, with the level editor',
@@ -237,6 +240,19 @@ class _Commands extends StatelessWidget {
           'just help game run         # a command\'s own help',
     ),
     (
+      Icons.push_pin_outlined,
+      'Flutter, pinned',
+      'A game names the exact Flutter it is built with in just.json '
+          '(${Versions.flutterPinned} for engine ${Versions.engine}). just '
+          'finds it on your machine, or installs it once you say so.',
+      'just sdk install           # the version just.json pins\n'
+          'just sdk list              # installed, and others found\n'
+          'just sdk path              # its folder, for editors\n'
+          'just sdk remove <version>  # one that just installed\n'
+          'just flutter analyze       # the project\'s Flutter\n'
+          'just dart format .         # and its Dart',
+    ),
+    (
       Icons.play_arrow_rounded,
       'Run and build',
       'Run the game with or without the editor, and build releases that are '
@@ -262,9 +278,22 @@ class _Commands extends StatelessWidget {
       'Check the project, move the engine\'s packages to a tested set, and '
           'rewrite old saved files.',
       'just game check            # no editor; formats readable\n'
-          'just game doctor           # SDK floors, versions, links\n'
+          'just game doctor           # Flutter range, versions, links\n'
           'just game upgrade --check  # what would move\n'
           'just game migrate          # rewrite old saved files',
+    ),
+    (
+      Icons.smart_toy_outlined,
+      'AI assistants',
+      'An MCP server with the engine\'s guides and API at the versions your '
+          'game resolved, so an assistant stops guessing 1.x or Flame APIs. '
+          'New games come with AGENTS.md, CLAUDE.md, .mcp.json and '
+          '.vscode/mcp.json, which start it.',
+      'just game mcp   # your assistant starts it\n'
+          '# its tools only read:\n'
+          '#   search_docs  read_doc  get_api\n'
+          '#   project_info  list_scenes\n'
+          '#   validate_scenes  check_game',
     ),
   ];
 
@@ -327,26 +356,31 @@ class _HowItWorks extends StatelessWidget {
     (
       Icons.undo_rounded,
       'All or nothing',
-      'Every change is journalled and backed up first. A failure puts every '
-          'byte back, and a crash is rolled back on the next run.',
+      'Every change is journalled and backed up first, in .just_changes/, '
+          'where flutter clean can\'t reach it. A failure puts every byte '
+          'back, and a crash is rolled back on the next run.',
     ),
     (
       Icons.push_pin_outlined,
-      'Projects pin their own just',
+      'Projects pin their tools',
       'A global just hands over to the version in the project\'s dev '
-          'dependencies, so a whole team runs the same tool.',
+          'dependencies when it comes from a trusted source, and runs the '
+          'exact Flutter in just.json. A whole team builds with the same '
+          'tools.',
     ),
     (
       Icons.layers_outlined,
       'Versions travel in sets',
-      'GameSet holds the engine\'s packages, the editors, and the Flutter and '
-          'Dart they need. just upgrade moves them together.',
+      'The 2026.11 game set holds the engine ${Versions.engine} packages, '
+          'the editor and the Flutter range they are tested on. just upgrade '
+          'moves them, and the Flutter pin, together.',
     ),
     (
       Icons.verified_outlined,
       'Releases are checked',
       'just game build builds, then checks the build holds no editor, and no '
-          '3D physics in a 2D game.',
+          '3D physics in a 2D game. A check that could not look everywhere '
+          'fails instead of passing.',
     ),
     (
       Icons.restore_from_trash_outlined,
@@ -356,9 +390,10 @@ class _HowItWorks extends StatelessWidget {
     ),
     (
       Icons.description_outlined,
-      'Pubspecs keep every other byte',
-      'A tool edits only its own marked block of pubspec.yaml, leaving '
-          'comments, order and line endings as they were.',
+      'Files keep every other byte',
+      'A tool edits only its own marked block of pubspec.yaml, and a '
+          'rewritten scene keeps its line endings, so a diff shows only the '
+          'change.',
     ),
   ];
 
@@ -392,15 +427,32 @@ class _FlagsAndExitCodes extends StatelessWidget {
 
   static const flags = [
     ('--json', 'One JSON document on stdout; messages go to stderr.'),
-    ('--yes', 'Go ahead without asking, for scripts and CI.'),
-    ('--verbose', 'Say more about what is happening.'),
+    (
+      '--yes',
+      'Go ahead without asking, for scripts and CI. It never allows a '
+          'plugin that is not trusted.',
+    ),
+    (
+      '--verbose',
+      'Say more, and show what the programs a step runs print as they go.',
+    ),
+    ('--no-color', 'Plain text, even at a terminal. NO_COLOR does the same.'),
     ('--project <folder>', 'Run on another project folder.'),
   ];
 
   static const codes = [
     ('0', 'Done, or nothing to do.'),
-    ('1', 'Failed. A change that fails is rolled back first.'),
+    (
+      '1',
+      'Failed, or a question was declined. A change that fails is rolled '
+          'back first.',
+    ),
     ('2', 'Called wrongly: unknown command, missing argument, bad option.'),
+    (
+      'other',
+      'A plugin\'s command, or a run handed to the project\'s own just, '
+          'exits with that process\'s code.',
+    ),
   ];
 
   @override
@@ -459,7 +511,9 @@ class _FlagsAndExitCodes extends StatelessWidget {
             title: 'Made for CI as much as for people.',
             subtitle:
                 'Every command takes the same flags and exits with the same '
-                'codes. game run hands the terminal to flutter run and exits '
+                'codes. At a terminal, steps tick, show their time and mark '
+                'results in colour; piped or with --json, the output is plain '
+                'text. game run hands the terminal to flutter run and exits '
                 'with its code.',
           ),
           const SizedBox(height: 36),
@@ -488,6 +542,7 @@ class _Library extends StatelessWidget {
 void main() {
   final project = JustProject('.');
   final rules = project.releaseRules(); // the editor's packages + each store item's
+  // Throws ReleaseImportsUnchecked when the walk could not look everywhere.
   final reachable = project.editorReachableFrom('lib/main.dart', rules: rules);
   if (reachable.isNotEmpty) throw StateError('The editor would ship: \$reachable');
 }''';
@@ -511,7 +566,8 @@ void main() {
               'just_game_engine_cli is also a Dart library: the release '
               'rules, format checks and version sets the commands use, for '
               'your own tests and tools. The text-based checks run on every '
-              'platform, the web included.',
+              'platform, the web included. To add commands of your own, '
+              'write a plugin on just_core_cli.',
               style: t.lead,
             ),
             const SizedBox(height: 24),
