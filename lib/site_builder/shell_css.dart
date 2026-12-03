@@ -64,6 +64,13 @@ h3{font-size:19px;font-weight:600;line-height:1.3;letter-spacing:-.2px}
 .s-chapters{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:18px 0 0;padding:0}
 .s-chapters a{display:inline-block;padding:7px 14px;border:1px solid var(--border);border-radius:999px;background:var(--surface);text-decoration:none;font-size:13.5px;line-height:1.3;color:var(--text-primary)}
 .s-chapters b{color:var(--accent-text);font-weight:600;margin-right:8px}
+.s-games{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:24px;margin-top:40px}
+.s-card.s-game{padding:16px 16px 24px}
+.s-game-shot{position:relative;display:block;margin:0 0 20px;border-radius:12px;overflow:hidden;border:1px solid var(--border);background:#000}
+.s-game-shot img{display:block;width:100%;height:auto}
+.s-game-text{padding:0 8px}
+.s-game-text .s-eyebrow{margin:0 0 8px}
+.s-controls b{color:var(--text-primary);font-weight:600;margin-right:6px}
 .s-section{padding:48px 0}
 @media(min-width:900px){.s-section{padding:72px 0}}
 .s-section+.s-section{padding-top:0}

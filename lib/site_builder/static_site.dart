@@ -166,6 +166,7 @@ final class EngineSite {
         embedUrl: v.embedUrl,
         width: v.thumbnail.width,
         height: v.thumbnail.height,
+        familyFriendly: true,
         clips: [
           for (final (i, c) in v.chapters.indexed)
             VideoClip(
@@ -185,7 +186,6 @@ final class EngineSite {
     css: shellCss(fontFaces: fonts.css),
     links: fonts.preloads,
     files: fonts.files,
-    buildDate: buildDate,
     notFound: _page(SitePages.notFound, PageHtml.notFound()),
     pages: [
       _page(

@@ -15,6 +15,7 @@ import '../../../core/widgets/app_nav_bar.dart';
 import '../../../core/widgets/app_scaffold.dart';
 import '../../../core/widgets/cards.dart';
 import '../../../core/widgets/code_block.dart';
+import '../../../core/widgets/game_showcase.dart';
 import '../../../core/widgets/layout.dart';
 import '../../../core/widgets/logo.dart';
 import '../../../core/widgets/screenshot.dart';
@@ -56,6 +57,7 @@ class _HomeViewState extends State<HomeView> {
         _Hero(onWhatsNew: _showWhatsNew),
         const _Stats(),
         const _Trailer(),
+        const _Games(),
         const _Showcase(),
         const _Toolkit(),
         _WhatsNew(key: _whatsNewKey),
@@ -192,6 +194,33 @@ class _Trailer extends StatelessWidget {
           ),
           const SizedBox(height: 40),
           const VideoEmbed(video: SitePages.trailer),
+        ],
+      ),
+    );
+  }
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Games made with the engine
+// ─────────────────────────────────────────────────────────────────────────────
+
+class _Games extends StatelessWidget {
+  const _Games();
+
+  @override
+  Widget build(BuildContext context) {
+    const heading = SitePages.homeGames;
+    return PageSection(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          SectionHeading(
+            eyebrow: heading.eyebrow,
+            title: heading.title,
+            subtitle: heading.subtitle,
+          ),
+          const SizedBox(height: 40),
+          const GameShowcase(games: SitePages.games),
         ],
       ),
     );

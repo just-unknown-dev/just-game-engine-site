@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:just_game_engine_site/app/core/constants/docs/docs_index.dart';
@@ -8,8 +9,10 @@ import 'package:just_game_engine_site/app/core/theme/app_theme.dart';
 import 'package:just_game_engine_site/app/core/theme/theme_cubit.dart';
 import 'package:just_game_engine_site/app/core/widgets/code_block.dart';
 import 'package:just_game_engine_site/app/core/widgets/code_highlighter.dart';
+import 'package:just_game_engine_site/app/core/widgets/game_showcase.dart';
 import 'package:just_game_engine_site/app/core/widgets/markdown_view.dart';
 import 'package:just_game_engine_site/app/core/widgets/video_embed.dart';
+import 'package:just_game_engine_site/app/routes/app_router.dart';
 
 Widget _app(Widget child) => MaterialApp(
   theme: AppTheme.dark,
@@ -17,8 +20,23 @@ Widget _app(Widget child) => MaterialApp(
 );
 
 void main() {
-  // Tests have no network: render with the fallback font.
-  setUpAll(() => GoogleFonts.config.allowRuntimeFetching = false);
+  // Tests have no network, so fonts come from assets/fonts. Load every face
+  // up front, as main.dart does: a font that finishes loading during a test
+  // schedules a relayout after its tree is gone, which fails the test.
+  setUpAll(() async {
+    GoogleFonts.config.allowRuntimeFetching = false;
+    await GoogleFonts.pendingFonts([
+      GoogleFonts.majorMonoDisplay(),
+      GoogleFonts.spaceGrotesk(fontWeight: FontWeight.w500),
+      GoogleFonts.spaceGrotesk(fontWeight: FontWeight.w600),
+      GoogleFonts.spaceGrotesk(fontWeight: FontWeight.w700),
+      GoogleFonts.inter(),
+      GoogleFonts.inter(fontWeight: FontWeight.w500),
+      GoogleFonts.inter(fontWeight: FontWeight.w600),
+      GoogleFonts.inter(fontWeight: FontWeight.w700),
+      GoogleFonts.firaCode(),
+    ]);
+  });
 
   group('CodeBlock', () {
     testWidgets('renders the code and a copy button', (tester) async {
@@ -163,6 +181,78 @@ void main() {}
         find.bySemanticsLabel(RegExp('^Play the video: ')),
         findsOneWidget,
       );
+    });
+  });
+
+  group('GameShowcase', () {
+    testWidgets('shows a tab per game, and the picked one on the stage', (
+      tester,
+    ) async {
+      tester.view.physicalSize = const Size(1200, 1600);
+      addTearDown(tester.view.resetPhysicalSize);
+      await tester.pumpWidget(_app(const GameShowcase(games: SitePages.games)));
+      final [first, second, ...] = SitePages.games;
+
+      // A tab for each game, with its genre.
+      for (final g in SitePages.games) {
+        expect(find.text(g.genre), findsOneWidget, reason: g.id);
+      }
+      // The first game is on the stage. Off the web, it plays in a new tab.
+      expect(find.text('${first.tagline} ${first.description}'), findsOne);
+      expect(find.text(first.controls), findsOneWidget);
+      expect(
+        find.bySemanticsLabel('Play ${first.name} in a new tab'),
+        findsOneWidget,
+      );
+      expect(find.text('Open in a new tab'), findsOneWidget);
+
+      await tester.tap(find.text(second.name));
+      await tester.pumpAndSettle();
+      expect(find.text('${second.tagline} ${second.description}'), findsOne);
+      expect(find.text(second.controls), findsOneWidget);
+      expect(
+        find.bySemanticsLabel('Play ${second.name} in a new tab'),
+        findsOneWidget,
+      );
+      for (final tag in second.tags) {
+        expect(find.text(tag), findsOneWidget, reason: tag);
+      }
+    });
+  });
+
+  group('EditorView', () {
+    // Sections build as they scroll in, so scroll down to the shortcuts:
+    // an error painting a key cap (which hides its label) fails the test.
+    testWidgets('draws the shortcut key caps', (tester) async {
+      tester.view.physicalSize = const Size(1280, 900);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      final router = AppRouter();
+      await tester.pumpWidget(
+        BlocProvider(
+          create: (_) => ThemeCubit(),
+          child: MaterialApp.router(
+            theme: AppTheme.dark,
+            routerConfig: router.config(),
+          ),
+        ),
+      );
+      await router.navigatePath('/editor');
+      await tester.pump(const Duration(milliseconds: 500));
+      await tester.scrollUntilVisible(
+        find.text('The keys to learn first.'),
+        400,
+        scrollable: find
+            .descendant(
+              of: find.byType(CustomScrollView),
+              matching: find.byType(Scrollable),
+            )
+            .first,
+      );
+      await tester.pump();
+      expect(find.text('Restart the play-test'), findsOneWidget);
+      expect(find.text('Shift'), findsWidgets);
+      expect(find.text('F10'), findsOneWidget);
     });
   });
 

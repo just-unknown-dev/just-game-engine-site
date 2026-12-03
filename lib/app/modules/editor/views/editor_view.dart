@@ -619,15 +619,16 @@ class _KeyCap extends StatelessWidget {
       constraints: const BoxConstraints(minWidth: 30),
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
       alignment: Alignment.center,
+      // A rounded border must be one colour (Flutter throws while painting
+      // otherwise, and the label never draws), so the keycap's darker bottom
+      // ledge is a hard shadow rather than a bottom BorderSide.
       decoration: BoxDecoration(
         color: p.surfaceAlt,
         borderRadius: BorderRadius.circular(6),
-        border: Border(
-          top: BorderSide(color: p.border),
-          left: BorderSide(color: p.border),
-          right: BorderSide(color: p.border),
-          bottom: BorderSide(color: p.borderStrong, width: 2),
-        ),
+        border: Border.all(color: p.border),
+        boxShadow: [
+          BoxShadow(color: p.borderStrong, offset: const Offset(0, 2)),
+        ],
       ),
       child: Text(
         label,

@@ -1,4 +1,4 @@
-import 'package:just_web_shell/head.dart';
+import 'package:just_web_shell/just_web_shell.dart';
 
 import '../constants/site_pages.dart';
 

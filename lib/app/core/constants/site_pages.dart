@@ -88,6 +88,52 @@ final class SiteVideo {
   String get isoDuration => 'PT${seconds ~/ 60}M${seconds % 60}S';
 }
 
+/// A game made with the engine that plays in the browser: what the page
+/// shows before it plays (its [poster] and [icon], served by this site)
+/// and where it runs.
+final class SiteGame {
+  const SiteGame({
+    required this.id,
+    required this.name,
+    required this.url,
+    required this.genre,
+    required this.tagline,
+    required this.description,
+    required this.controls,
+    required this.tags,
+    required this.poster,
+    required this.icon,
+  });
+
+  /// A short key, for analytics.
+  final String id;
+  final String name;
+
+  /// Where the game runs, full screen.
+  final String url;
+
+  /// What kind of game it is, in a few words.
+  final String genre;
+
+  /// One sentence on what the player does.
+  final String tagline;
+
+  /// A few more sentences on what is in it.
+  final String description;
+
+  /// The keyboard and mouse controls, in one line.
+  final String controls;
+
+  /// Short facts: genre words, players, the input it takes.
+  final List<String> tags;
+
+  /// A 16:9 picture of the game being played.
+  final SiteImage poster;
+
+  /// The game's square pixel-art icon (an asset key).
+  final String icon;
+}
+
 /// A page's `<head>` and opening words. The page's Flutter view draws its
 /// hero from these, the router titles the tab with [title], and the static
 /// page builder (`lib/site_builder/`) writes the same words into the HTML a
@@ -244,6 +290,92 @@ abstract final class SitePages {
     subtitle:
         'Every engine shot was captured in the engine itself, frame by '
         'frame, and the editor shots are the real editor.',
+  );
+
+  /// The games on the home page, playable in place.
+  static const games = [
+    SiteGame(
+      id: 'dustline',
+      name: 'Dustline',
+      url: 'https://dustline.play.justunknown.com/',
+      genre: 'Twin-stick roguelite shooter',
+      tagline:
+          'Shoot your way down three floors of locked rooms with a drone at '
+          'your shoulder.',
+      description:
+          'Crack chests, swap guns, spend scrap at the Skull Merchant and '
+          'take down the Electrocutioner. Up to four players on one screen: '
+          'more join from a gamepad.',
+      controls:
+          'WASD to move, the mouse to aim and fire, Space to dash, E to use, '
+          'Q to swap guns.',
+      tags: ['Top-down', 'Roguelite', '1 to 4 players', 'Gamepad'],
+      poster: SiteImage(
+        'assets/screenshots/game_dustline.webp',
+        'Dustline: the hero faces the Electrocutioner and its lightning on '
+            'floor 3, Static Fields.',
+        width: 1920,
+        height: 1080,
+      ),
+      icon: 'assets/icons/game_dustline.png',
+    ),
+    SiteGame(
+      id: 'hovercourier',
+      name: 'Hover Courier',
+      url: 'https://hovercourier.play.justunknown.com/',
+      genre: 'Arcade delivery racer',
+      tagline:
+          'Ride a hover-bike across a snowy town and deliver parcels against '
+          'the clock.',
+      description:
+          'Drift through the streets of Rimeford to fill the boost tank, '
+          'take the frozen river as a shortcut, and run twelve set routes or '
+          'an endless rush shift.',
+      controls: 'WASD to steer, Space to drift, Shift to boost, Esc to pause.',
+      tags: ['Top-down', 'Arcade', '12 routes', 'Gamepad'],
+      poster: SiteImage(
+        'assets/screenshots/game_hovercourier.webp',
+        'Hover Courier: the courier\'s hover-bike picks up a parcel of '
+            'tomatoes in the snowy streets of Rimeford during Rush Hour.',
+        width: 1920,
+        height: 1080,
+      ),
+      icon: 'assets/icons/game_hovercourier.png',
+    ),
+    SiteGame(
+      id: 'outpost',
+      name: 'Outpost',
+      url: 'https://outpost.play.justunknown.com/',
+      genre: 'Isometric colony builder',
+      tagline:
+          'Build a robot-run outpost by day. Hold off giant bug raids for '
+          'twelve nights.',
+      description:
+          'Robots salvage a wrecked colony ship, farm and build, while '
+          'settlers crew the towers and the diner. The raids grow every '
+          'night, and the twelfth brings the Brood Queen.',
+      controls:
+          'Drag or WASD to look around, the wheel to zoom, click to place, '
+          '1 to 7 to pick a building, Space to stop time.',
+      tags: ['Isometric', 'Colony builder', '12 nights', 'Gamepad'],
+      poster: SiteImage(
+        'assets/screenshots/game_outpost.webp',
+        'Outpost at dusk: lit buildings and lookout towers on a dusty '
+            'plateau, with robots, settlers and the build bar below.',
+        width: 1920,
+        height: 1080,
+      ),
+      icon: 'assets/icons/game_outpost.png',
+    ),
+  ];
+
+  /// The home page's games section.
+  static const homeGames = SectionCopy(
+    eyebrow: 'Made with Just Game Engine',
+    title: 'Games you can play right here.',
+    subtitle:
+        'Sample games built on the engine, with pixel art from Penusbmic\'s '
+        'STRANDED packs. Pick one and press play: it runs in your browser.',
   );
 
   /// The home page's list of engine areas.

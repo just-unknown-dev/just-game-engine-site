@@ -188,9 +188,49 @@ abstract final class PageHtml {
     return b.toString();
   }
 
+  /// [games], each its poster and words, linking to where it plays (the app
+  /// plays them in place).
+  static String games(List<SiteGame> games) {
+    final b = StringBuffer('<div class="s-games">');
+    for (final g in games) {
+      final p = g.poster;
+      final url = escapeHtml(g.url);
+      final attrs = linkAttributes(g.url);
+      b
+        ..write('<article class="s-card s-game">')
+        ..write(
+          '<a class="s-game-shot" href="$url"$attrs '
+          'aria-label="${escapeHtml('Play ${g.name} in your browser')}">'
+          '<img src="${escapeHtml(p.url)}" alt="${escapeHtml(p.alt)}" '
+          'width="${p.width}" height="${p.height}" loading="lazy">'
+          '<span class="s-play" aria-hidden="true"></span></a>',
+        )
+        ..write('<div class="s-game-text">')
+        ..write('<p class="s-eyebrow">${escapeHtml(g.genre)}</p>')
+        ..write('<h3>${escapeHtml(g.name)}</h3>')
+        ..write('<p>${escapeHtml('${g.tagline} ${g.description}')}</p>')
+        ..write(
+          '<ul class="s-tags">'
+          '${g.tags.map((t) => '<li>${escapeHtml(t)}</li>').join()}</ul>',
+        )
+        ..write(
+          '<p class="s-controls"><b>Controls</b> '
+          '${escapeHtml(g.controls)}</p>',
+        )
+        ..write(
+          '<a class="s-more" href="$url"$attrs>'
+          '${escapeHtml('Play ${g.name}')}</a>',
+        )
+        ..write('</div></article>');
+    }
+    b.write('</div>');
+    return b.toString();
+  }
+
   static String home() =>
       hero(SitePages.home, display: true, wordmark: true, logo: true) +
       section(SitePages.homeTrailer, video(SitePages.trailer)) +
+      section(SitePages.homeGames, games(SitePages.games)) +
       section(
         SitePages.homeSubsystems,
         '<div class="s-grid">'

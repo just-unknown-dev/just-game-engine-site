@@ -189,6 +189,44 @@ void main() {
       expect(html, contains('"duration": "PT1M30S"'));
       expect(html, contains('"@type": "Clip"'));
     });
+
+    test('the home page shows each game, linking to where it plays', () {
+      final html = files['index.html']!;
+      expect(html, contains(SitePages.homeGames.title));
+      for (final game in SitePages.games) {
+        expect(html, contains('href="${game.url}"'), reason: game.id);
+        expect(html, contains(game.poster.url), reason: game.id);
+        expect(html, contains('<h3>${game.name}</h3>'), reason: game.id);
+      }
+    });
+  });
+
+  group('the games', () {
+    test('their posters and icons are assets of the app', () {
+      final pubspec = File('pubspec.yaml').readAsStringSync();
+      for (final game in SitePages.games) {
+        for (final asset in [game.poster.asset, game.icon]) {
+          final file = File(asset);
+          expect(file.existsSync(), isTrue, reason: asset);
+          expect(
+            pubspec,
+            contains('- ${file.parent.path.replaceAll(r'\', '/')}/'),
+            reason: asset,
+          );
+        }
+      }
+    });
+
+    test('each has its own id and an https address of its own', () {
+      final ids = <String>{};
+      for (final game in SitePages.games) {
+        expect(ids.add(game.id), isTrue, reason: game.id);
+        final url = Uri.parse(game.url);
+        expect(url.scheme, 'https', reason: game.id);
+        expect(url.host, endsWith('.play.justunknown.com'), reason: game.id);
+        expect(game.tags, isNotEmpty, reason: game.id);
+      }
+    });
   });
 
   group('the trailer', () {
