@@ -3,12 +3,12 @@
 /// step), named after its fields.
 abstract final class ShellPalette {
   static const dark = <String, int>{
-    'bg': 0xFF080B17,
-    'bgElevated': 0xFF0E1224,
-    'surface': 0xFF121729,
-    'surfaceAlt': 0xFF192036,
-    'border': 0xFF232B42,
-    'borderStrong': 0xFF343E5C,
+    'bg': 0xFF000000,
+    'bgElevated': 0xFF0A0A0A,
+    'surface': 0xFF121212,
+    'surfaceAlt': 0xFF1C1C1C,
+    'border': 0xFF262626,
+    'borderStrong': 0xFF3A3A3A,
     'textPrimary': 0xFFEEF0F7,
     'textSecondary': 0xFFA6ACC2,
     'textMuted': 0xFF727A96,
@@ -18,9 +18,9 @@ abstract final class ShellPalette {
     'success': 0xFF4ADE80,
     'warning': 0xFFFBBF24,
     'info': 0xFF7AB8FF,
-    'codeBg': 0xFF0B0F1D,
-    'codeHeader': 0xFF111628,
-    'codeBorder': 0xFF232B42,
+    'codeBg': 0xFF0B0B0B,
+    'codeHeader': 0xFF141414,
+    'codeBorder': 0xFF262626,
     'codeText': 0xFFE4E7F2,
     'codeMuted': 0xFF6C7491,
   };
@@ -57,7 +57,7 @@ abstract final class ShellPalette {
       'rgba(${(argb >> 16) & 0xFF},${(argb >> 8) & 0xFF},${argb & 0xFF},'
       '$alpha)';
 
-  /// [colors] as CSS custom properties: `--bg:#080B17;…`.
+  /// [colors] as CSS custom properties: `--bg:#000000;…`.
   static String vars(Map<String, int> colors) => [
     for (final MapEntry(:key, :value) in colors.entries)
       '--${_kebab(key)}:${hex(value)}',
