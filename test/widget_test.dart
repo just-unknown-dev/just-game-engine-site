@@ -273,6 +273,32 @@ void main() {}
     });
   });
 
+  group('HomeView', () {
+    // What's new is screens below the hero, further than the page builds
+    // ahead of the view, so the badge has to reach a section not yet built.
+    testWidgets('the hero badge scrolls to what is new', (tester) async {
+      await _openPage(tester, '/');
+      final heading = find.text(
+        'Characters that come alive, worlds that go on.',
+      );
+      expect(heading, findsNothing, reason: 'not built yet');
+
+      await tester.tap(find.text(SitePages.home.badge!));
+      // The background animates for ever, so pump rather than settle.
+      for (var i = 0; i < 30; i++) {
+        await tester.pump(const Duration(milliseconds: 50));
+      }
+      expect(heading, findsOneWidget);
+      final top = tester.getTopLeft(heading).dy;
+      expect(top, inInclusiveRange(0, 450), reason: 'near the top');
+      expect(
+        find.text(SitePages.home.badge!),
+        findsNothing,
+        reason: 'once there, only sections near the view stay built',
+      );
+    });
+  });
+
   group('Page scrolling', () {
     Future<void> scroll(
       WidgetTester tester,

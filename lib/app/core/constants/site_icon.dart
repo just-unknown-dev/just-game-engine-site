@@ -3,11 +3,14 @@
 /// them; `SiteIconData` (core/widgets/site_icons.dart) maps each to its
 /// Material icon.
 enum SiteIcon {
+  accessibility,
   accountTree,
   autoAwesome,
   category,
   designServices,
+  directionsRun,
   emojiEvents,
+  emojiPeople,
   flag,
   flutterDash,
   forum,

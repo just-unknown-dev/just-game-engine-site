@@ -7,11 +7,14 @@ export '../constants/site_icon.dart';
 /// The Material icon of each [SiteIcon].
 extension SiteIconData on SiteIcon {
   IconData get data => switch (this) {
+    SiteIcon.accessibility => Icons.accessibility_new_rounded,
     SiteIcon.accountTree => Icons.account_tree_outlined,
     SiteIcon.autoAwesome => Icons.auto_awesome_outlined,
     SiteIcon.category => Icons.category_outlined,
     SiteIcon.designServices => Icons.design_services_outlined,
+    SiteIcon.directionsRun => Icons.directions_run_rounded,
     SiteIcon.emojiEvents => Icons.emoji_events_outlined,
+    SiteIcon.emojiPeople => Icons.emoji_people_rounded,
     SiteIcon.flag => Icons.flag_outlined,
     SiteIcon.flutterDash => Icons.flutter_dash,
     SiteIcon.forum => Icons.forum_outlined,

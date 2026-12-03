@@ -8,7 +8,7 @@ The Just Game Engine editor is a level editor that runs inside your game while y
 
 ## Install
 
-The editor is a dev dependency: only your editor entry point imports it, so it never ships, and a release build also leaves out the native plugins only the editor brings. Add it from the project folder with `flutter pub add --dev just_game_engine_editor`, which puts it under `dev_dependencies`. Each editor release is made for one engine release: use the one made for `just_game_engine` 2.0.0, with Flutter 3.47 (3.47.1 or newer; see "Flutter versions" in [Installation](/docs/installation)). In a project made with `just`, the editor says when it runs on another Flutter than the one the project pins, and how to fix it.
+The editor is a dev dependency: only your editor entry point imports it, so it never ships, and a release build also leaves out the native plugins only the editor brings. Add it from the project folder with `flutter pub add --dev just_game_engine_editor`, which puts it under `dev_dependencies`. Each editor release is made for one engine release: use the one made for `just_game_engine` 2.1.0, with Flutter 3.47 (3.47.1 or newer; see "Flutter versions" in [Installation](/docs/installation)). In a project made with `just`, the editor says when it runs on another Flutter than the one the project pins, and how to fix it.
 
 ## The editor entry point
 

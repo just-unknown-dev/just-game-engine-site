@@ -262,8 +262,8 @@ class _Features extends StatelessWidget {
     (
       Icons.play_circle_outline_rounded,
       'Play-testing in place',
-      'Play, Pause, Step, Restart and speed, a game-camera preview, and the '
-          'level put back exactly as authored on Stop.',
+      'Play, Pause, Step, Restart and speed, a game-camera preview, even '
+          'frame pacing, and the level put back exactly as authored on Stop.',
     ),
     (
       Icons.grid_on_rounded,
@@ -295,6 +295,27 @@ class _Features extends StatelessWidget {
       'Materials',
       '2D and 3D materials edited in a window with a live preview, presets '
           'and variants.',
+    ),
+    (
+      Icons.auto_awesome_outlined,
+      'Particle effects',
+      'Emitters, curves and gradients, trails and mesh particles, played '
+          'live by the engine as you edit. Presets from muzzle flash to '
+          'debris.',
+    ),
+    (
+      Icons.format_paint_outlined,
+      'Decals',
+      'Bullet holes, scorch marks and road paint made with a live preview, '
+          'then stamped onto a 3D level with K: a click for one, a drag for '
+          'a row.',
+    ),
+    (
+      Icons.layers_outlined,
+      'Levels of detail',
+      'Set a model\'s levels of detail by preset or by hand. With '
+          'just_lod_kit installed, Generate LODs builds each level and '
+          'previews it.',
     ),
     (
       Icons.view_timeline_outlined,
@@ -698,8 +719,9 @@ class _PluginsAndKits extends StatelessWidget {
                 'The Asset Store is part of the editor. Open it with the shop '
                 'button under the transform tools, Ctrl+Shift+G, or Get assets '
                 'from the store in the Assets dock, to browse, install, update '
-                'and remove plugins, kits, art and sound. The same store runs '
-                'from a terminal.',
+                'and remove plugins, kits, art and sound. It offers only the '
+                'versions made for your project\'s engine and editor, and the '
+                'same store runs from a terminal.',
           ),
           const SizedBox(height: 36),
           CardGrid(
@@ -712,7 +734,12 @@ class _PluginsAndKits extends StatelessWidget {
                 'Tools for the editor only: a window, a dock, an asset '
                     'editor. Nothing of it ships.',
                 'dev_dependencies',
-                ['just_sprite_editor', 'just_input_editor'],
+                [
+                  'just_sprite_editor',
+                  'just_input_editor',
+                  'just_animator_editor',
+                  'just_rig_editor',
+                ],
               ),
               kind(
                 Icons.inventory_2_outlined,
@@ -725,6 +752,8 @@ class _PluginsAndKits extends StatelessWidget {
                   'just_platformer_kit',
                   'just_third_person_kit',
                   'just_world_builder_kit',
+                  'just_lod_kit',
+                  'just_streaming_kit',
                 ],
               ),
             ],
@@ -745,7 +774,8 @@ class _PluginsAndKits extends StatelessWidget {
             'pubspec.yaml, and rewrites the generated lists of editor modules '
             'and engine extensions. Each change is previewed first, and files '
             'you changed by hand are kept aside. Hot restart (R) the editor '
-            'after installing code.',
+            'after installing code. When an upgrade leaves an installed '
+            'plugin behind, the Problems dock says so.',
             style: t.bodySmall,
           ),
           const SizedBox(height: 28),

@@ -57,8 +57,9 @@ abstract final class RoadmapData {
       status: RoadmapStatus.next,
       icon: SiteIcon.graphicEq,
       description:
-          'Change the pitch, pan, speed and loop of a sound while it plays; '
-          'today they apply when it plays again. Waits on an update to '
+          'Since 2.1, a sound effect\'s pitch and speed change while it '
+          'plays (engine.sfx.setPitch and setSpeed). Its pan and loop still '
+          'apply when it plays again: that waits on an update to '
           'just_audio_engine.',
       tags: ['Audio'],
     ),
@@ -74,6 +75,50 @@ abstract final class RoadmapData {
       tags: ['Physics'],
     ),
     // ── Shipped ──────────────────────────────────────────────────
+    RoadmapItem(
+      title: 'Just Game Engine 2.1',
+      when: 'Nov 29, 2026',
+      status: RoadmapStatus.shipped,
+      icon: SiteIcon.directionsRun,
+      description:
+          'The animator gains layers, sub-state machines, conduits, state '
+          'events and behaviours, actions (montages) and root motion. 3D '
+          'skeletons get retargeting, IK, spring bones, face shapes and '
+          'ragdolls, and 2D skeletons arrive. 3D worlds get levels of '
+          'detail, HLOD, streaming, a floating origin, occlusion culling, '
+          'decals, particle effects and wheeled vehicles. 2.0 scenes load '
+          'as they are.',
+      tags: ['Engine', 'Release'],
+      url: Links.engineChangelog,
+    ),
+    RoadmapItem(
+      title: 'Level editor 0.2',
+      when: 'Nov 2026',
+      status: RoadmapStatus.shipped,
+      icon: SiteIcon.designServices,
+      description:
+          'just_game_engine_editor 0.2.0, for engine 2.1: particle effect '
+          'and decal windows with live 3D previews, Stamp decal (K) in the '
+          '3D designer, levels of detail for models, play-tests with even '
+          'frame pacing, an Asset Store that offers only versions made for '
+          'the project, and quicker selection in big levels.',
+      tags: ['Editor', 'Release'],
+      url: '/editor',
+    ),
+    RoadmapItem(
+      title: 'just CLI 0.3',
+      when: 'Nov 2026',
+      status: RoadmapStatus.shipped,
+      icon: SiteIcon.terminal,
+      description:
+          'The ${Versions.toolSet} tool and game sets bring engine 2.1.0 and '
+          'editor 0.2.0. Store plugins leave the game set, since each now '
+          'names the engine and editor it fits; game check and migrate read '
+          'animator graph format 3; new projects\' VS Code settings use the '
+          'pinned Flutter.',
+      tags: ['CLI'],
+      url: '/cli',
+    ),
     RoadmapItem(
       title: 'Just Game Engine 2.0',
       when: 'Nov 7, 2026',

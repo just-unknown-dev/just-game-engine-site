@@ -341,9 +341,10 @@ class _HowItWorks extends StatelessWidget {
     (
       Icons.layers_outlined,
       'Versions travel in sets',
-      'The 2026.11 game set holds the engine ${Versions.engine} packages, '
-          'the editor and the Flutter range they are tested on. just upgrade '
-          'moves them, and the Flutter pin, together.',
+      'The ${Versions.toolSet} game set holds the engine ${Versions.engine} '
+          'packages, the editor and the Flutter range they are tested on. '
+          'just upgrade moves them, and the Flutter pin, together. Store '
+          'plugins and kits name the engine and editor they fit instead.',
     ),
     (
       Icons.verified_outlined,

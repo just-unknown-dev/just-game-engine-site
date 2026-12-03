@@ -2,7 +2,7 @@
 
 > A game engine for Flutter: 2D, with 3D graphics and physics to opt into; ECS, level maps, sprites and animator graphs, timelines, virtual cameras, particles, audio and input.
 
-These guides are for just_game_engine 2.0.0 (pub.dev). A game depends on `just_game_engine`; its level editor is `just_game_engine_editor` (a dev dependency, never shipped), and the `just` CLI (`just_core_cli` with `just_game_engine_cli`) creates, runs, checks and upgrades games. In a game, `just game mcp` serves these guides and the API of the exact versions the game resolved to an AI assistant over MCP.
+These guides are for just_game_engine 2.1.0 (pub.dev). A game depends on `just_game_engine`; its level editor is `just_game_engine_editor` (a dev dependency, never shipped), and the `just` CLI (`just_core_cli` with `just_game_engine_cli`) creates, runs, checks and upgrades games. In a game, `just game mcp` serves these guides and the API of the exact versions the game resolved to an AI assistant over MCP.
 
 ## Getting started
 
@@ -30,11 +30,13 @@ These guides are for just_game_engine 2.0.0 (pub.dev). A game depends on `just_g
 - [Cameras](https://engine.justunknown.com/docs/cameras.md): Describe shots with virtual cameras and let the camera brain pick, blend, frame, confine and shake them, in 2D and 3D.
 - [Particles, effects & post-processing](https://engine.justunknown.com/docs/particles.md): Particle emitters and presets, deterministic tick-based effects that replay and serialize, and fragment-shader passes over the frame.
 - [3D graphics](https://engine.justunknown.com/docs/graphics-3d.md): Opt in to 3D drawing on Flutter GPU: glTF models, lights, sky, skeletal animation and eleven built-in shapes, in metres with +Y down.
+- [3D skeletons](https://engine.justunknown.com/docs/skeletons-3d.md): Share clips between models with retargeting, play layers through bone masks, and add IK, spring bones, face shapes, sockets and ragdolls to a skinned 3D model.
+- [2D skeletons](https://engine.justunknown.com/docs/skeletons-2d.md): Draw characters made of parts on bones from a .skeleton2d.json, play their clips with the animator, bend parts with meshes, and add IK, springs, hitboxes and ragdolls.
 
 ## Gameplay
 
 - [2D physics](https://engine.justunknown.com/docs/physics-2d.md): Give entities bodies and shapes with RigidBody2DComponent and Collider2DComponent, move them with forces or a CharacterBody2DComponent, and react to collisions, sensors and queries.
-- [3D physics](https://engine.justunknown.com/docs/physics-3d.md): Opt into Jolt-based 3D physics with Physics3D, then use RigidBody3DComponent, Collider3DComponent and CharacterBody3DComponent, which mirror the 2D components.
+- [3D physics](https://engine.justunknown.com/docs/physics-3d.md): Opt into Jolt-based 3D physics with Physics3D, then use RigidBody3DComponent, Collider3DComponent and CharacterBody3DComponent, which mirror the 2D components, and WheeledVehicle3DComponent for cars.
 - [Input](https://engine.justunknown.com/docs/input.md): Read named actions from keyboard, mouse, gamepads and touch through engine.input, with local multiplayer, rebinding and on-screen controls.
 - [Level maps](https://engine.justunknown.com/docs/level-maps.md): Draw tile maps from the scene, a .map.json file or a Tiled .tmx/.tmj with LevelMapComponent, give layers collision, and change tiles while the game runs.
 - [Tags, targets & spawners](https://engine.justunknown.com/docs/tags-spawners.md): Label entities with tags, point at entities by name or tag with EntityTarget, and create players and enemies at spawn points with your own spawners.

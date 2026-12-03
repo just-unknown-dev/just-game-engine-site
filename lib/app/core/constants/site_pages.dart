@@ -236,7 +236,7 @@ abstract final class SitePages {
     path: '/',
     title: 'Just Game Engine · A Flutter game engine',
     description: _description,
-    badge: 'New: Just Game Engine 2.0 is stable',
+    badge: 'New: Just Game Engine 2.1 is out',
     eyebrow: name,
     heading: _heading,
     lede:
@@ -391,11 +391,11 @@ abstract final class SitePages {
     path: '/features',
     title: 'Features · $name',
     description:
-        'Every part of Just Game Engine 2.0: the ECS world, scenes, 2D and '
-        '3D rendering, sprites, particles, 2D and 3D physics, input, audio, '
-        'localization, dialogue and the tools.',
+        'Every part of Just Game Engine 2.1: the ECS world, scenes, 2D and '
+        '3D rendering, sprites, skeletons, particles, 2D and 3D physics, '
+        'input, audio, localization, dialogue and the tools.',
     eyebrow: 'Features',
-    heading: 'Every part of Just Game Engine 2.0.',
+    heading: 'Every part of Just Game Engine 2.1.',
     lede:
         'Each area is a set of components and systems in one ECS world. '
         'Start with the default systems, add the rest as your game needs '
@@ -408,7 +408,8 @@ abstract final class SitePages {
     description:
         'just_game_engine_editor is a level editor that runs inside your '
         'Flutter game: scenes, levels, physics, cameras, timelines, '
-        'materials and play-testing, with none of it in a release build.',
+        'materials, particle effects, decals and play-testing, with none of '
+        'it in a release build.',
     badge:
         'just_game_engine_editor ${Versions.editor}  ·  '
         '${Versions.editorStage}',

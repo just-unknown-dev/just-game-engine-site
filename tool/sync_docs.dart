@@ -35,6 +35,66 @@ const _siteEdits = <(String, String, String)>[
     'was written for 1.x.',
     'shows the engine feature by feature, written for 2.0.',
   ),
+  // 2.1.0 shipped its guides with 2.0.0's version text. These bring it to
+  // the releases that came out with it: engine 2.1.0, editor 0.2.0, CLI 0.3.
+  ('introduction', 'the rest. | `2.0.0` |', 'the rest. | `2.1.0` |'),
+  (
+    'introduction',
+    '`0.1.0`, made for engine 2.0.x',
+    '`0.2.0`, made for engine 2.1.x',
+  ),
+  ('introduction', 'upgrades them. | `0.2.x` |', 'upgrades them. | `0.3.x` |'),
+  (
+    'introduction',
+    '(/docs/cli). | `0.2.x` |',
+    '(/docs/cli). | `0.3.x` |',
+  ),
+  (
+    'introduction',
+    '2.0.0 is the latest stable release, and these docs are written for it. '
+        '2.0 is a breaking release:',
+    '2.1.0 is the latest stable release, and these docs are written for it. '
+        '2.0 was the breaking release:',
+  ),
+  (
+    'introduction',
+    '2.0.x is made for Flutter 3.47 (3.47.1 or newer). Depend on '
+        '`just_game_engine: ^2.0.0`',
+    '2.1.x is made for Flutter 3.47 (3.47.1 or newer). Depend on '
+        '`just_game_engine: ^2.1.0`',
+  ),
+  (
+    'introduction',
+    '- **Coming from a 2.0 dev release?** Change the constraint to `^2.0.0`',
+    '- **Coming from 2.0.0?** Change the constraint to `^2.1.0`. 2.1 adds to '
+        '2.0, with two changes to know: `SocketComponent` is now '
+        '`Socket3DComponent` (scenes saved with the old name still load), and '
+        '`Engine.initialize` no longer waits for the audio device.\n'
+        '- **Coming from a 2.0 dev release?** Change the constraint to '
+        '`^2.1.0`',
+  ),
+  (
+    'introduction',
+    'the editor is at 0.1, the CLI at 0.2.',
+    'the editor is at 0.2, the CLI at 0.3.',
+  ),
+  (
+    'introduction',
+    'documentation/just_game_engine/2.0.0/',
+    'documentation/just_game_engine/2.1.0/',
+  ),
+  (
+    'installation',
+    '`just_game_engine` 2.0.x and `just_graphics_engine` 0.1.x',
+    '`just_game_engine` 2.1.x and `just_graphics_engine` 0.2.x',
+  ),
+  ('installation', 'just_game_engine: ^2.0.0', 'just_game_engine: ^2.1.0'),
+  (
+    'editor',
+    'made for `just_game_engine` 2.0.0',
+    'made for `just_game_engine` 2.1.0',
+  ),
+  ('services', 'just_game_engine: ^2.0.0', 'just_game_engine: ^2.1.0'),
 ];
 
 void main(List<String> args) {

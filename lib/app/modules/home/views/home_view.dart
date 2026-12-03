@@ -32,6 +32,7 @@ class HomeView extends StatefulWidget {
 }
 
 class _HomeViewState extends State<HomeView> {
+  final _pageKey = GlobalKey<AppScaffoldState>();
   final _whatsNewKey = GlobalKey();
 
   @override
@@ -40,19 +41,12 @@ class _HomeViewState extends State<HomeView> {
     Analytics.screen('home');
   }
 
-  void _showWhatsNew() {
-    final target = _whatsNewKey.currentContext;
-    if (target == null) return;
-    Scrollable.ensureVisible(
-      target,
-      duration: const Duration(milliseconds: 600),
-      curve: Curves.easeInOutCubic,
-    );
-  }
+  void _showWhatsNew() => _pageKey.currentState?.reveal(_whatsNewKey);
 
   @override
   Widget build(BuildContext context) {
     return AppScaffold(
+      key: _pageKey,
       children: [
         _Hero(onWhatsNew: _showWhatsNew),
         const _Stats(),
@@ -424,7 +418,7 @@ class _ToolCard extends StatelessWidget {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// What's new in 2.0
+// What's new in 2.1
 // ─────────────────────────────────────────────────────────────────────────────
 
 class _WhatsNew extends StatelessWidget {
@@ -432,74 +426,74 @@ class _WhatsNew extends StatelessWidget {
 
   static const items = [
     (
-      Icons.power_settings_new_rounded,
-      'Engines you own',
-      'Engine() makes a new engine and await initialize() builds it. No '
-          'singletons; each engine keeps its own registries.',
-      '/docs/engine',
+      Icons.account_tree_outlined,
+      'Animator layers and actions',
+      'Upper layers through bone masks, sub-state machines, conduits, state '
+          'events and behaviours, and actions (montages) on slot layers.',
+      '/docs/sprites',
     ),
     (
-      Icons.view_in_ar_outlined,
-      'Opt-in 3D graphics',
-      'glTF models, PBR materials, lights, sky and fog on Flutter GPU. A 2D '
-          'game ships none of it.',
+      Icons.accessibility_new_rounded,
+      '3D skeletons',
+      'Clips retargeted or mirrored from other models, root motion, IK, '
+          'spring bones, face shapes and ragdolls.',
+      '/docs/skeletons-3d',
+    ),
+    (
+      Icons.emoji_people_rounded,
+      '2D skeletons',
+      'Characters made of parts on bones, drawn in one pass: bending meshes, '
+          'skins, hitboxes, IK and ragdolls.',
+      '/docs/skeletons-2d',
+    ),
+    (
+      Icons.public_rounded,
+      'Big 3D worlds',
+      'Levels of detail, HLOD, occlusion culling and static batching, and '
+          'levels streamed around the player with a floating origin.',
+      Links.engineChangelog,
+    ),
+    (
+      Icons.auto_awesome_outlined,
+      '3D particle effects',
+      'Bursts, shapes, forces and sub-emitters, with trails, lit mesh '
+          'particles, world collision and soft particles.',
+      '/docs/particles',
+    ),
+    (
+      Icons.format_paint_outlined,
+      'Decals',
+      'Bullet holes, scorch marks and paint, laid by game code or kept in a '
+          'scene, lit and shadowed as the surface is.',
       '/docs/graphics-3d',
     ),
     (
-      Icons.category_outlined,
-      '3D physics on Jolt',
-      'RigidBody3DComponent, Collider3DComponent and CharacterBody3DComponent, '
-          'mirroring the 2D components and events.',
+      Icons.directions_car_outlined,
+      'Wheeled vehicles',
+      'Cars, trucks and karts on Jolt: suspension, steering, brakes, an '
+          'engine and a gearbox that shifts by itself.',
       '/docs/physics-3d',
     ),
     (
-      Icons.sports_basketball_outlined,
-      'New 2D physics',
-      'Box2D v3 through FFI, a pure-Dart engine on the web, a native '
-          'CharacterBody2DComponent, and joints with anchors on both.',
-      '/docs/physics-2d',
+      Icons.back_hand_outlined,
+      'First-person hands',
+      'A viewmodel layer draws hands and weapons over the world through a '
+          'lens of their own, so they never sink into a wall.',
+      Links.engineChangelog,
     ),
     (
-      Icons.inventory_2_outlined,
-      'Prefab files',
-      'Place a prefab in any scene, keep its changes as overrides, nest '
-          'prefabs, and spawn them while the game runs.',
-      '/docs/scenes',
+      Icons.speed_rounded,
+      'Even frame pacing',
+      'Turned on, a game whose frames miss a fast display\'s beat draws '
+          'evenly on every few refreshes: a steady 90 a second at 180 Hz.',
+      Links.engineChangelog,
     ),
     (
-      Icons.light_mode_outlined,
-      '2D materials and lights',
-      'Water, lava, outlines, glow and dissolve from 2D material files; '
-          'point and spot lights with normal maps and soft shadows.',
+      Icons.design_services_outlined,
+      'Made in the editor',
+      'Editor 0.2 adds particle effect and decal windows with live '
+          'previews, and stamps decals onto a 3D level.',
       '/editor',
-    ),
-    (
-      Icons.videocam_outlined,
-      'Virtual cameras',
-      'A camera brain with priorities and blends, framing, confiners, noise, '
-          'impulses and dolly paths.',
-      '/docs/cameras',
-    ),
-    (
-      Icons.view_timeline_outlined,
-      'Timelines and animator graphs',
-      'Keyframe any saved field, and drive sprite clips with state machines '
-          'and blend trees.',
-      '/docs/timelines',
-    ),
-    (
-      Icons.sports_esports_outlined,
-      'Action-based input',
-      'Named actions across keyboard, mouse, gamepads and touch, with saved '
-          'rebinding and local multiplayer.',
-      '/docs/input',
-    ),
-    (
-      Icons.grid_on_rounded,
-      'Level maps',
-      'Tiled import and export, four grid types, merged tile collision and '
-          'tile edits while the game runs.',
-      '/docs/level-maps',
     ),
   ];
 
@@ -512,12 +506,12 @@ class _WhatsNew extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const SectionHeading(
-            eyebrow: 'New in 2.0',
-            title: 'A rebuilt engine, with 3D when you want it.',
+            eyebrow: 'New in 2.1',
+            title: 'Characters that come alive, worlds that go on.',
             subtitle:
-                '2.0.0 is the first stable 2.0: a breaking release, with '
-                'every component and system named by one rule. Scenes saved '
-                'by any earlier version still load. The highlights:',
+                '2.1.0 builds on 2.0, and 2.0 scenes load as they are. The '
+                'animator grows layers and actions, skeletons come to 2D and '
+                '3D, and 3D worlds get the tools to go big. The highlights:',
           ),
           const SizedBox(height: 36),
           Container(

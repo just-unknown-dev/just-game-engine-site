@@ -17,14 +17,42 @@ class AppScaffold extends StatefulWidget {
   final ScrollController? controller;
 
   @override
-  State<AppScaffold> createState() => _AppScaffoldState();
+  State<AppScaffold> createState() => AppScaffoldState();
 }
 
-class _AppScaffoldState extends State<AppScaffold> {
+class AppScaffoldState extends State<AppScaffold> {
   SmoothScrollController? _own;
+
+  /// While true, every section is built, not only those near the view.
+  bool _buildAll = false;
 
   ScrollController get _controller =>
       widget.controller ?? (_own ??= SmoothScrollController());
+
+  /// Glides the page until the section [target] keys is at the top.
+  ///
+  /// Sections build only a screen ahead of the view, so one further down
+  /// has no place yet: the page then builds all of them for the glide, and
+  /// goes back to building only what is near once it ends.
+  Future<void> reveal(GlobalKey target) async {
+    if (target.currentContext == null) {
+      setState(() => _buildAll = true);
+      await WidgetsBinding.instance.endOfFrame;
+    }
+    try {
+      final section = target.currentContext;
+      if (!mounted || section == null || !section.mounted) return;
+      await Scrollable.ensureVisible(
+        section,
+        duration: Motion.reduced(context)
+            ? Duration.zero
+            : const Duration(milliseconds: 600),
+        curve: Curves.easeInOutCubic,
+      );
+    } finally {
+      if (mounted && _buildAll) setState(() => _buildAll = false);
+    }
+  }
 
   @override
   void dispose() {
@@ -47,7 +75,9 @@ class _AppScaffoldState extends State<AppScaffold> {
                   controller: controller,
                   // Sections build a screen before they scroll into view,
                   // so their images are in by the time they show.
-                  scrollCacheExtent: const ScrollCacheExtent.viewport(1),
+                  scrollCacheExtent: _buildAll
+                      ? const ScrollCacheExtent.pixels(1e6)
+                      : const ScrollCacheExtent.viewport(1),
                   slivers: [
                     SliverList.list(children: widget.children),
                     const SliverFillRemaining(

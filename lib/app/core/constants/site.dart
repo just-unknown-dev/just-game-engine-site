@@ -2,17 +2,20 @@
 /// and run `dart run tool/sync_docs.dart` for a new engine version.
 abstract final class Versions {
   /// The engine release the site and its docs are written for.
-  static const engine = '2.0.0';
+  static const engine = '2.1.0';
 
   /// The last 1.x release, for games not yet migrated.
   static const engineLegacy = '1.6.1';
 
   /// The editor's stage, as it shows on its own start card.
-  static const editor = '0.1.0';
+  static const editor = '0.2.0';
   static const editorStage = 'Beta';
 
-  static const gameCli = '0.2.1';
-  static const coreCli = '0.2.0';
+  static const gameCli = '0.3.0';
+  static const coreCli = '0.3.0';
+
+  /// The tool set and game set `just` 0.3 installs and upgrades to.
+  static const toolSet = '2026.11.2';
 
   /// The oldest Flutter the engine supports. Each engine release is made for
   /// one Flutter minor series, since 3D draws with Flutter GPU.

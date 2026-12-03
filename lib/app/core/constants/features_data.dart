@@ -36,7 +36,7 @@ abstract final class FeatureCategory {
   static const all = [core, graphics, gameplay, audioContent, tooling];
 }
 
-/// What Just Game Engine 2.0 brings, from its README and changelog.
+/// What Just Game Engine 2.1 brings, from its README, guides and changelog.
 abstract final class FeaturesData {
   static const areas = <FeatureArea>[
     // ── Core ─────────────────────────────────────────────────────
@@ -103,6 +103,7 @@ abstract final class FeaturesData {
         'LayerComponent sets the draw order',
         '2D materials, lights and soft shadows',
         'Parallax backgrounds',
+        'Even frame pacing on fast displays',
         'Render statistics every frame',
       ],
     ),
@@ -112,12 +113,14 @@ abstract final class FeaturesData {
       icon: SiteIcon.movieFilter,
       category: FeatureCategory.graphics,
       summary:
-          'Sprites, clips from atlases, and animator state machines with '
-          'blend trees.',
+          'Sprites, clips from atlases, and animators with layers, '
+          'sub-state machines, blend trees and actions.',
       highlights: [
         'TexturePacker and Aseprite atlases',
         'SpriteBatch draws a whole atlas in one call',
         'Animator graphs: state machines driven by parameters',
+        'Layers, sub-state machines, conduits and state events',
+        'Actions (montages) on slot layers, and override sets',
         'Shared easing functions',
       ],
     ),
@@ -157,10 +160,11 @@ abstract final class FeaturesData {
       icon: SiteIcon.autoAwesome,
       category: FeatureCategory.graphics,
       summary:
-          'Particle emitters with presets, deterministic tick-based '
-          'effects, and fragment-shader post-processing.',
+          'Particle emitters with presets, 3D particle effects, '
+          'deterministic tick-based effects and shader post-processing.',
       highlights: [
         'Presets: explosion, fire, smoke, rain, snow and more',
+        '3D effects with trails, mesh particles and world collision',
         'Effects that serialize for networking and rollback',
         'Full-frame and per-entity shader passes',
       ],
@@ -173,12 +177,46 @@ abstract final class FeaturesData {
       optIn: true,
       summary:
           'glTF models, PBR materials, lights and environments on Flutter '
-          'GPU, turned on when a game asks for them.',
+          'GPU, with levels of detail and streaming for big worlds.',
       highlights: [
-        'glTF and GLB models with skeletal animation',
+        'glTF and GLB models with skeletal animation and root motion',
         'Eleven primitive shapes with materials',
         'Directional, point and spot lights; sky and fog',
+        'Decals, laid by game code or kept in a scene',
+        'Levels of detail, HLOD, occlusion culling and static batching',
+        'Streamed levels, sub-levels and a floating origin',
         'A 2D game ships none of the 3D code',
+      ],
+    ),
+    FeatureArea(
+      id: 'skeletons-3d',
+      name: '3D skeletons',
+      icon: SiteIcon.accessibility,
+      category: FeatureCategory.graphics,
+      optIn: true,
+      summary:
+          'Share clips between models, mask layers to parts of the body, '
+          'and change the pose with IK, springs and ragdolls.',
+      highlights: [
+        'Humanoid rigs, mapped from Mixamo, Unreal, VRoid and more',
+        'Clips retargeted from other models, or mirrored',
+        'Two-bone, chain, look-at and foot-placement IK',
+        'Spring bones, face shapes and ragdolls',
+      ],
+    ),
+    FeatureArea(
+      id: 'skeletons-2d',
+      name: '2D skeletons',
+      icon: SiteIcon.emojiPeople,
+      category: FeatureCategory.graphics,
+      summary:
+          'Characters made of parts on bones, played by the animator, '
+          'with bending meshes, IK and ragdolls.',
+      highlights: [
+        'Parts, slots and skins from a .skeleton2d.json',
+        'The whole character drawn in one pass',
+        'Meshes that bend, and hitboxes',
+        'IK, spring bones and ragdolls from gameplay',
       ],
     ),
     // ── Gameplay ─────────────────────────────────────────────────
@@ -193,7 +231,7 @@ abstract final class FeaturesData {
       highlights: [
         'RigidBody2DComponent and Collider2DComponent, or a collider alone',
         'CharacterBody2DComponent for slopes, steps and platforms',
-        'Joints with anchors, on both backends',
+        'Hinge, wheel, slider and other joints, on both backends',
         'Raycasts, circle casts, overlaps and bouncing rays',
         'Collision and sensor events in the ECS',
       ],
@@ -211,6 +249,7 @@ abstract final class FeaturesData {
         'RigidBody3DComponent, Collider3DComponent, CharacterBody3DComponent',
         'Box, sphere, capsule, cylinder, hull, mesh and height field',
         'Six joint types',
+        'Wheeled vehicles: cars, trucks and karts',
       ],
     ),
     FeatureArea(

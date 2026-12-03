@@ -6,11 +6,11 @@ Official website for [Just Game Engine](https://github.com/just-unknown-dev/just
 
 ## Features
 
-- **Home** (`/`): Just Game Engine 2.0, the release trailer (`SitePages.trailer`: the thumbnail is served by the site, and YouTube's player loads only when played), games made with the engine (`SitePages.games`: Dustline, Hover Courier and Outpost, in one container that loads a game in place only when played, one at a time; a phone opens it in its own tab), showcase screenshots, the toolkit, what's new, subsystems and getting started
+- **Home** (`/`): Just Game Engine 2.1, the 2.0 release trailer (`SitePages.trailer`: the thumbnail is served by the site, and YouTube's player loads only when played), games made with the engine (`SitePages.games`: Dustline, Hover Courier and Outpost, in one container that loads a game in place only when played, one at a time; a phone opens it in its own tab), showcase screenshots, the toolkit, what's new, subsystems and getting started
 - **Features** (`/features`): every engine area, filterable by category
-- **Editor** (`/editor`): tour, features, setup and shortcuts for `just_game_engine_editor` 0.1
-- **CLI** (`/cli`): the `just` commands (0.2), how they keep a project safe, flags and exit codes
-- **Docs** (`/docs/<page>`): the engine's 30 guides for 2.0.0, with search and an "On this page" outline
+- **Editor** (`/editor`): tour, features, setup and shortcuts for `just_game_engine_editor` 0.2
+- **CLI** (`/cli`): the `just` commands (0.3), how they keep a project safe, flags and exit codes
+- **Docs** (`/docs/<page>`): the engine's 32 guides for 2.1.0, with search and an "On this page" outline
 - **Docs for AI tools**: `/llms.txt`, `/llms-full.txt` and each guide as Markdown at `/docs/<page>.md`
 - **Roadmap** (`/roadmap`): shipped, in-progress and next work, built from the changelogs
 - Light and dark themes; the choice is saved per visitor
