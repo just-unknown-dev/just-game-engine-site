@@ -162,25 +162,32 @@ class _NavLinkState extends State<_NavLink> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    widget.item.label,
-                    style: context.type.nav.copyWith(
-                      color: color,
-                      fontWeight: widget.active ? FontWeight.w600 : null,
+              // The colour eases between rest, hover and the open page.
+              TweenAnimationBuilder<Color?>(
+                tween: ColorTween(end: color),
+                duration: const Duration(milliseconds: 160),
+                curve: Curves.easeOut,
+                builder: (context, color, _) => Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      widget.item.label,
+                      style: context.type.nav.copyWith(
+                        color: color,
+                        fontWeight: widget.active ? FontWeight.w600 : null,
+                      ),
                     ),
-                  ),
-                  if (isExternal(widget.item.route)) ...[
-                    const SizedBox(width: 4),
-                    Icon(Icons.north_east_rounded, size: 13, color: color),
+                    if (isExternal(widget.item.route)) ...[
+                      const SizedBox(width: 4),
+                      Icon(Icons.north_east_rounded, size: 13, color: color),
+                    ],
                   ],
-                ],
+                ),
               ),
               const SizedBox(height: 5),
               AnimatedContainer(
                 duration: const Duration(milliseconds: 180),
+                curve: Curves.easeOut,
                 height: 2,
                 width: widget.active ? 18 : (_hover ? 10 : 0),
                 decoration: BoxDecoration(

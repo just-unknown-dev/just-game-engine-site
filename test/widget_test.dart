@@ -1,4 +1,9 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -18,6 +23,37 @@ Widget _app(Widget child) => MaterialApp(
   theme: AppTheme.dark,
   home: Scaffold(body: SingleChildScrollView(child: child)),
 );
+
+/// Runs the whole app in a desktop-sized window and opens [path].
+Future<AppRouter> _openPage(WidgetTester tester, String path) async {
+  tester.view.physicalSize = const Size(1280, 900);
+  tester.view.devicePixelRatio = 1;
+  addTearDown(tester.view.reset);
+  final router = AppRouter();
+  await tester.pumpWidget(
+    BlocProvider(
+      create: (_) => ThemeCubit(),
+      child: MaterialApp.router(
+        theme: AppTheme.dark,
+        routerConfig: router.config(),
+      ),
+    ),
+  );
+  await router.navigatePath(path);
+  await tester.pump(const Duration(milliseconds: 500));
+  return router;
+}
+
+/// The open page's own scroll view (inside AppScaffold).
+final _pageScrollable = find
+    .descendant(
+      of: find.byType(CustomScrollView),
+      matching: find.byType(Scrollable),
+    )
+    .first;
+
+ScrollPosition _pagePosition(WidgetTester tester) =>
+    tester.state<ScrollableState>(_pageScrollable).position;
 
 void main() {
   // Tests have no network, so fonts come from assets/fonts. Load every face
@@ -224,35 +260,120 @@ void main() {}
     // Sections build as they scroll in, so scroll down to the shortcuts:
     // an error painting a key cap (which hides its label) fails the test.
     testWidgets('draws the shortcut key caps', (tester) async {
-      tester.view.physicalSize = const Size(1280, 900);
-      tester.view.devicePixelRatio = 1;
-      addTearDown(tester.view.reset);
-      final router = AppRouter();
-      await tester.pumpWidget(
-        BlocProvider(
-          create: (_) => ThemeCubit(),
-          child: MaterialApp.router(
-            theme: AppTheme.dark,
-            routerConfig: router.config(),
-          ),
-        ),
-      );
-      await router.navigatePath('/editor');
-      await tester.pump(const Duration(milliseconds: 500));
+      await _openPage(tester, '/editor');
       await tester.scrollUntilVisible(
         find.text('The keys to learn first.'),
         400,
-        scrollable: find
-            .descendant(
-              of: find.byType(CustomScrollView),
-              matching: find.byType(Scrollable),
-            )
-            .first,
+        scrollable: _pageScrollable,
       );
       await tester.pump();
       expect(find.text('Restart the play-test'), findsOneWidget);
       expect(find.text('Shift'), findsWidgets);
       expect(find.text('F10'), findsOneWidget);
+    });
+  });
+
+  group('Page scrolling', () {
+    Future<void> scroll(
+      WidgetTester tester,
+      PointerDeviceKind kind,
+      double dy,
+    ) async {
+      final pointer = TestPointer(1, kind)
+        ..hover(tester.getCenter(_pageScrollable));
+      await tester.sendEventToBinding(pointer.scroll(Offset(0, dy)));
+    }
+
+    testWidgets('a mouse-wheel notch glides rather than jumps', (tester) async {
+      await _openPage(tester, '/editor');
+      await scroll(tester, PointerDeviceKind.mouse, 100);
+      expect(_pagePosition(tester).pixels, 0, reason: 'not before a frame');
+
+      await tester.pump();
+      final first = _pagePosition(tester).pixels;
+      expect(first, inExclusiveRange(0, 60), reason: 'on its way');
+
+      // A second notch mid-glide adds to where it is heading.
+      await scroll(tester, PointerDeviceKind.mouse, 100);
+      await tester.pump(const Duration(milliseconds: 16));
+      expect(_pagePosition(tester).pixels, greaterThan(first));
+
+      await tester.pump(const Duration(milliseconds: 600));
+      await tester.pump();
+      expect(_pagePosition(tester).pixels, 200);
+    });
+
+    testWidgets('a trackpad scrolls at once, as before', (tester) async {
+      await _openPage(tester, '/editor');
+      await scroll(tester, PointerDeviceKind.trackpad, 100);
+      expect(_pagePosition(tester).pixels, 100);
+    });
+
+    testWidgets('Page Down scrolls a desktop page with nothing focused', (
+      tester,
+    ) async {
+      // Off mobile, scroll views don't use the route's PrimaryScrollController,
+      // which is what the keys fall back to.
+      debugDefaultTargetPlatformOverride = TargetPlatform.windows;
+      try {
+        await _openPage(tester, '/editor');
+        await tester.sendKeyEvent(LogicalKeyboardKey.pageDown);
+        await tester.pump(); // The scroll's animation starts...
+        await tester.pump(const Duration(milliseconds: 300)); // ...and ends.
+        expect(_pagePosition(tester).pixels, greaterThan(300));
+      } finally {
+        debugDefaultTargetPlatformOverride = null;
+      }
+    });
+  });
+
+  group('Moving around', () {
+    /// Pumps frames until [finder] finds something (navigation takes a few).
+    Future<void> pumpUntilFound(WidgetTester tester, Finder finder) async {
+      for (var i = 0; i < 10 && finder.evaluate().isEmpty; i++) {
+        await tester.pump(const Duration(milliseconds: 16));
+      }
+      expect(finder, findsOneWidget);
+    }
+
+    /// Lets a page transition start and run to its end.
+    Future<void> finishTransition(WidgetTester tester) async {
+      await tester.pump(const Duration(milliseconds: 16));
+      await tester.pump(const Duration(milliseconds: 500));
+    }
+
+    testWidgets('a page rises in over the last, and going back reveals it', (
+      tester,
+    ) async {
+      final router = await _openPage(tester, '/editor');
+      final editor = find.text(SitePages.editor.heading);
+      final cli = find.text(SitePages.cli.heading);
+      expect(editor, findsOneWidget);
+
+      unawaited(router.navigatePath('/cli'));
+      await pumpUntilFound(tester, cli);
+      await finishTransition(tester);
+      expect(cli, findsOneWidget);
+      expect(editor, findsNothing, reason: 'the page below is hidden');
+
+      // The editor is still below, so this goes back to it.
+      unawaited(router.navigatePath('/editor'));
+      await pumpUntilFound(tester, editor);
+      await finishTransition(tester);
+      expect(editor, findsOneWidget);
+      expect(cli, findsNothing);
+    });
+
+    testWidgets('a docs page replaces the last one in place', (tester) async {
+      final [first, second, ...] = DocsIndex.pages;
+      final router = await _openPage(tester, '/docs/${first.id}');
+      expect(find.text(first.summary), findsOneWidget);
+
+      unawaited(router.navigatePath('/docs/${second.id}'));
+      await pumpUntilFound(tester, find.text(second.summary));
+      expect(find.text(first.summary), findsNothing, reason: 'never both');
+      await finishTransition(tester);
+      expect(find.text(second.summary), findsOneWidget);
     });
   });
 

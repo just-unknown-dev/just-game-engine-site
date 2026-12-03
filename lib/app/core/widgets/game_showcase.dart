@@ -10,6 +10,7 @@ import '../utils/responsive.dart';
 import 'app_button.dart';
 import 'cards.dart';
 import 'layout.dart';
+import 'motion.dart';
 import 'game_frame_stub.dart'
     if (dart.library.js_interop) 'game_frame_web.dart'
     as impl;
@@ -377,6 +378,7 @@ class _Poster extends StatelessWidget {
                   game.poster.asset,
                   fit: BoxFit.cover,
                   filterQuality: FilterQuality.medium,
+                  frameBuilder: fadeInImage,
                   errorBuilder: (_, _, _) => ColoredBox(color: p.surfaceAlt),
                 ),
               ),

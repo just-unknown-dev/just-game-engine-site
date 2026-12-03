@@ -18,6 +18,31 @@
        as lib/app/core/theme/theme_storage.dart). -->
   <script>try{if(localStorage.getItem('jge:theme')==='light'){document.documentElement.classList.add('light')}}catch(e){}</script>
 
+  <!-- Flutter's first frame waits for these (lib/main.dart, _loadFonts),
+       but Flutter asks for them only once its code has loaded. Preloaded,
+       they download alongside that code instead. Keep the list in step
+       with assets/fonts. -->
+  <link rel="preload" href="assets/AssetManifest.bin.json" as="fetch" crossorigin>
+  <link rel="preload" href="assets/FontManifest.json" as="fetch" crossorigin>
+  <link rel="preload" href="assets/fonts/MaterialIcons-Regular.otf" as="fetch" crossorigin>
+  <link rel="preload" href="assets/assets/fonts/Inter-Regular.ttf" as="fetch" crossorigin>
+  <link rel="preload" href="assets/assets/fonts/Inter-Medium.ttf" as="fetch" crossorigin>
+  <link rel="preload" href="assets/assets/fonts/Inter-SemiBold.ttf" as="fetch" crossorigin>
+  <link rel="preload" href="assets/assets/fonts/Inter-Bold.ttf" as="fetch" crossorigin>
+  <link rel="preload" href="assets/assets/fonts/SpaceGrotesk-Medium.ttf" as="fetch" crossorigin>
+  <link rel="preload" href="assets/assets/fonts/SpaceGrotesk-SemiBold.ttf" as="fetch" crossorigin>
+  <link rel="preload" href="assets/assets/fonts/SpaceGrotesk-Bold.ttf" as="fetch" crossorigin>
+  <link rel="preload" href="assets/assets/fonts/FiraCode-Regular.ttf" as="fetch" crossorigin>
+  <link rel="preload" href="assets/assets/fonts/MajorMonoDisplay-Regular.ttf" as="fetch" crossorigin>
+
+  <!-- Flutter's view fades in over the page's HTML on its first frame
+       (the script at the end of <body>), rather than replace it at once. -->
+  <style>
+flutter-view{opacity:0;transition:opacity .26s ease-out}
+html.flutter-ready flutter-view{opacity:1}
+@media (prefers-reduced-motion:reduce){flutter-view{transition:none}}
+  </style>
+
   <!-- tool/build.dart fills the three slots below for every page: the
        page's CSS, its <head> (title, description, canonical, Open Graph,
        JSON-LD) and its content, which shows until Flutter's first frame.
@@ -33,12 +58,15 @@ html,body{margin:0;background:#080B17}html.light,html.light body{background:#F7F
 <body>
   <div id="static-shell"><!--SEO_BODY--><!--/SEO_BODY--></div>
   <script>
+    // On Flutter's first frame, fade its view in (the <style> in <head>)
+    // over the page's HTML, which stays as it is underneath until the fade
+    // is done and then leaves the page.
     (function () {
       function hide() {
+        document.documentElement.classList.add('flutter-ready');
         var s = document.getElementById('static-shell');
         if (!s) return;
-        s.classList.add('is-hidden');
-        setTimeout(function () { if (s.parentNode) s.parentNode.removeChild(s); }, 220);
+        setTimeout(function () { if (s.parentNode) s.parentNode.removeChild(s); }, 320);
       }
       window.addEventListener('flutter-first-frame', hide, { once: true });
     })();

@@ -90,12 +90,15 @@ too). This site keeps only its own pages, look and words in
    agree. Its fonts are Latin subsets, about 110 KB, cached for a year.
 2. **Flutter starts behind it.** Firebase starts in the background, the
    fonts come from the site (`assets/fonts/`, the files google_fonts would
-   fetch from Google), and the first frame waits for them (up to 3 s), so
-   text doesn't change font in front of the visitor. On that frame the HTML
-   fades out.
+   fetch from Google, preloaded by `web/index.html` so they download
+   alongside Flutter's code), and the first frame waits for them (up to
+   3 s), so text doesn't change font in front of the visitor. On that frame
+   Flutter's view fades in over the HTML, which then leaves the page.
 3. **Moving around** happens in Flutter. `lib/app/core/seo/head_sync.dart`
    keeps the title, description, canonical URL and share tags right
-   (just_web_shell's `applyHead`).
+   (just_web_shell's `applyHead`). A new page's content rises in under the
+   nav bar (`lib/app/core/widgets/motion.dart`), and the mouse wheel glides
+   rather than jumps (`smooth_scroll.dart`).
 
 Unknown paths get `404.html` with a 404 status; old 1.x docs links get a
 301 (`redirects` in `firebase.json`; a test checks every alias has one).

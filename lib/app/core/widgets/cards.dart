@@ -32,6 +32,7 @@ class HoverCard extends StatefulWidget {
 
 class _HoverCardState extends State<HoverCard> {
   bool _hover = false;
+  bool _pressed = false;
 
   bool get _interactive => widget.url != null || widget.onTap != null;
 
@@ -44,7 +45,8 @@ class _HoverCardState extends State<HoverCard> {
     final card = AnimatedContainer(
       duration: const Duration(milliseconds: 180),
       curve: Curves.easeOut,
-      transform: Matrix4.translationValues(0, active ? -3 : 0, 0),
+      // Lifts on hover, and sinks back while pressed.
+      transform: Matrix4.translationValues(0, active && !_pressed ? -3 : 0, 0),
       padding: widget.padding,
       decoration: BoxDecoration(
         color: active ? p.surfaceAlt : (widget.color ?? p.surface),
@@ -74,8 +76,14 @@ class _HoverCardState extends State<HoverCard> {
         borderRadius: radius,
         onHover: (h) => setState(() => _hover = h),
         onFocusChange: (f) => setState(() => _hover = f),
+        onHighlightChanged: (down) => setState(() => _pressed = down),
         onTap: widget.onTap ?? () => openLink(context, widget.url!),
-        child: card,
+        child: AnimatedScale(
+          scale: _pressed ? 0.985 : 1,
+          duration: const Duration(milliseconds: 120),
+          curve: Curves.easeOut,
+          child: card,
+        ),
       ),
     );
   }

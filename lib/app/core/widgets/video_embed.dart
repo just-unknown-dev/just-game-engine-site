@@ -6,6 +6,7 @@ import '../services/analytics.dart';
 import '../theme/app_palette.dart';
 import '../theme/app_type.dart';
 import '../utils/open_link.dart';
+import 'motion.dart';
 import 'video_frame_stub.dart'
     if (dart.library.js_interop) 'video_frame_web.dart'
     as impl;
@@ -158,6 +159,7 @@ class _Poster extends StatelessWidget {
                   video.thumbnail.asset,
                   fit: BoxFit.cover,
                   filterQuality: FilterQuality.medium,
+                  frameBuilder: fadeInImage,
                   errorBuilder: (_, _, _) => ColoredBox(color: p.surfaceAlt),
                 ),
               ),

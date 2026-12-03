@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../theme/app_palette.dart';
 import '../theme/app_type.dart';
+import 'motion.dart';
 
 /// A screenshot from the engine or editor, with its description.
 class Shot {
@@ -81,6 +82,7 @@ class _ScreenshotFrameState extends State<ScreenshotFrame> {
                     widget.shot.asset,
                     fit: BoxFit.cover,
                     filterQuality: FilterQuality.medium,
+                    frameBuilder: fadeInImage,
                     errorBuilder: (_, _, _) => ColoredBox(color: p.surfaceAlt),
                   ),
                 ),

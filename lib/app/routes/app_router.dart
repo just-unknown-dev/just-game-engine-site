@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart';
 
 import '../core/constants/docs/docs_index.dart';
 import '../core/constants/site_pages.dart';
+import '../core/widgets/motion.dart';
 import '../modules/cli/views/cli_view.dart';
 import '../modules/docs/views/docs_view.dart';
 import '../modules/editor/views/editor_view.dart';
@@ -17,9 +18,9 @@ part 'app_router.gr.dart';
 class AppRouter extends RootStackRouter {
   @override
   RouteType get defaultRouteType => RouteType.custom(
-    transitionsBuilder: TransitionsBuilders.fadeIn,
-    duration: const Duration(milliseconds: 180),
-    reverseDuration: const Duration(milliseconds: 120),
+    transitionsBuilder: pageTransition,
+    duration: Motion.pageIn,
+    reverseDuration: Motion.pageOut,
   );
 
   @override

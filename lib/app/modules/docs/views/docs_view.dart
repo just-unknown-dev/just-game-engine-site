@@ -15,6 +15,8 @@ import '../../../core/widgets/app_nav_bar.dart';
 import '../../../core/widgets/cards.dart';
 import '../../../core/widgets/layout.dart';
 import '../../../core/widgets/markdown_view.dart';
+import '../../../core/widgets/motion.dart';
+import '../../../core/widgets/smooth_scroll.dart';
 import '../cubit/docs_cubit.dart';
 import '../cubit/docs_state.dart';
 
@@ -80,7 +82,7 @@ class _DocsViewState extends State<DocsView> {
         body: Column(
           children: [
             const AppNavBar(maxWidth: kDocsWidth),
-            const Expanded(child: _DocsLayout()),
+            const Expanded(child: PageEnter(child: _DocsLayout())),
           ],
         ),
       ),
@@ -144,7 +146,9 @@ class _DocsLayout extends StatelessWidget {
             children: [
               _MobileDocsBar(page: page),
               Expanded(
-                child: _Article(key: ValueKey(page.id), page: page),
+                child: RiseSwitcher(
+                  child: _Article(key: ValueKey(page.id), page: page),
+                ),
               ),
             ],
           );
@@ -156,10 +160,12 @@ class _DocsLayout extends StatelessWidget {
             return Stack(
               children: [
                 Positioned.fill(
-                  child: _Article(
-                    key: ValueKey(page.id),
-                    page: page,
-                    grid: grid,
+                  child: RiseSwitcher(
+                    child: _Article(
+                      key: ValueKey(page.id),
+                      page: page,
+                      grid: grid,
+                    ),
                   ),
                 ),
                 Positioned(
@@ -209,6 +215,12 @@ class _Sidebar extends StatefulWidget {
 class _SidebarState extends State<_Sidebar> {
   late final TextEditingController _search;
 
+  /// Desktop's list scrolls with the wheel; the mobile sheet brings its own.
+  SmoothScrollController? _own;
+
+  ScrollController get _scroll =>
+      widget.controller ?? (_own ??= SmoothScrollController());
+
   @override
   void initState() {
     super.initState();
@@ -220,6 +232,7 @@ class _SidebarState extends State<_Sidebar> {
   @override
   void dispose() {
     _search.dispose();
+    _own?.dispose();
     super.dispose();
   }
 
@@ -272,7 +285,7 @@ class _SidebarState extends State<_Sidebar> {
             ),
             Expanded(
               child: ListView(
-                controller: widget.controller,
+                controller: _scroll,
                 padding: widget.controller == null
                     ? const EdgeInsets.fromLTRB(0, 0, 16, 40)
                     : const EdgeInsets.fromLTRB(10, 4, 10, 32),
@@ -493,7 +506,7 @@ class _ArticleState extends State<_Article> {
   final _active = ValueNotifier<String?>(null);
 
   /// Each page scrolls on its own, from the top.
-  final _scroll = ScrollController();
+  final _scroll = SmoothScrollController();
 
   @override
   void initState() {
@@ -568,29 +581,34 @@ class _ArticleState extends State<_Article> {
       ),
     );
 
-    if (grid == null || !grid.showToc || _outline.isEmpty) return body;
+    if (grid == null || !grid.showToc || _outline.isEmpty) {
+      return KeyboardScrollable(controller: _scroll, child: body);
+    }
     // The list sits over the scroll view at the grid's right edge, only as
     // tall as its content, so the wheel still scrolls the page below it.
-    return Stack(
-      children: [
-        Positioned.fill(child: body),
-        Positioned(
-          top: 48,
-          right: grid.side,
-          width: _DocsGrid.tocWidth,
-          child: ConstrainedBox(
-            constraints: BoxConstraints(
-              maxHeight:
-                  MediaQuery.sizeOf(context).height - AppNavBar.height - 96,
-            ),
-            child: ValueListenableBuilder<String?>(
-              valueListenable: _active,
-              builder: (context, active, _) =>
-                  _Toc(outline: _outline, active: active, onTap: _jumpTo),
+    return KeyboardScrollable(
+      controller: _scroll,
+      child: Stack(
+        children: [
+          Positioned.fill(child: body),
+          Positioned(
+            top: 48,
+            right: grid.side,
+            width: _DocsGrid.tocWidth,
+            child: ConstrainedBox(
+              constraints: BoxConstraints(
+                maxHeight:
+                    MediaQuery.sizeOf(context).height - AppNavBar.height - 96,
+              ),
+              child: ValueListenableBuilder<String?>(
+                valueListenable: _active,
+                builder: (context, active, _) =>
+                    _Toc(outline: _outline, active: active, onTap: _jumpTo),
+              ),
             ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }

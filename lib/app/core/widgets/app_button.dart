@@ -12,7 +12,9 @@ enum AppButtonKind { primary, secondary }
 ///
 /// Give [url] to make it a link: a site path (`/docs/...`) navigates, any
 /// other url opens in a new tab and gets the ↗ arrow.
-class AppButton extends StatelessWidget {
+///
+/// Hover and focus ease its colours in; a press sinks it slightly.
+class AppButton extends StatefulWidget {
   const AppButton({
     super.key,
     required this.label,
@@ -55,13 +57,50 @@ class AppButton extends StatelessWidget {
   ];
 
   @override
+  State<AppButton> createState() => _AppButtonState();
+}
+
+class _AppButtonState extends State<AppButton> {
+  /// The button's hovered, focused and pressed states, which this widget's
+  /// own animated fill and border follow.
+  final _states = WidgetStatesController();
+
+  @override
+  void initState() {
+    super.initState();
+    _states.addListener(_statesChanged);
+  }
+
+  void _statesChanged() => setState(() {});
+
+  @override
+  void dispose() {
+    _states
+      ..removeListener(_statesChanged)
+      ..dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     final p = context.palette;
-    final primary = kind == AppButtonKind.primary;
-    final external = url != null && isExternal(url!);
+    final primary = widget.kind == AppButtonKind.primary;
+    final url = widget.url;
+    final compact = widget.compact;
+    final external = url != null && isExternal(url);
     final trailing =
-        trailingIcon ?? (external ? Icons.north_east_rounded : null);
+        widget.trailingIcon ?? (external ? Icons.north_east_rounded : null);
     final fg = primary ? p.onAccent : p.textPrimary;
+
+    final states = _states.value;
+    final lit =
+        states.contains(WidgetState.hovered) ||
+        states.contains(WidgetState.focused);
+    final pressed = states.contains(WidgetState.pressed);
+    final radius = BorderRadius.circular(10);
+    final fill = primary
+        ? (lit ? Color.lerp(p.accent, Colors.white, 0.14)! : p.accent)
+        : (lit ? p.surfaceAlt : p.surface.withValues(alpha: 0.4));
 
     final style = ButtonStyle(
       minimumSize: WidgetStatePropertyAll(Size(0, compact ? 40 : 48)),
@@ -69,30 +108,12 @@ class AppButton extends StatelessWidget {
         EdgeInsets.symmetric(horizontal: compact ? 16 : 22),
       ),
       shape: WidgetStatePropertyAll(
-        RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+        RoundedRectangleBorder(borderRadius: radius),
       ),
-      backgroundColor: WidgetStateProperty.resolveWith((states) {
-        final hover =
-            states.contains(WidgetState.hovered) ||
-            states.contains(WidgetState.focused);
-        if (primary) {
-          return hover ? Color.lerp(p.accent, Colors.white, 0.14) : p.accent;
-        }
-        return hover ? p.surfaceAlt : p.surface.withValues(alpha: 0.4);
-      }),
+      // The fill and border are drawn around the button, where they can ease.
+      backgroundColor: const WidgetStatePropertyAll(Colors.transparent),
       foregroundColor: WidgetStatePropertyAll(fg),
       overlayColor: const WidgetStatePropertyAll(Colors.transparent),
-      side: primary
-          ? null
-          : WidgetStateProperty.resolveWith(
-              (states) => BorderSide(
-                color:
-                    states.contains(WidgetState.hovered) ||
-                        states.contains(WidgetState.focused)
-                    ? p.accent.withValues(alpha: 0.7)
-                    : p.borderStrong,
-              ),
-            ),
       textStyle: WidgetStatePropertyAll(
         context.type.label.copyWith(fontSize: compact ? 14 : 15),
       ),
@@ -100,23 +121,46 @@ class AppButton extends StatelessWidget {
       mouseCursor: const WidgetStatePropertyAll(SystemMouseCursors.click),
     );
 
-    return TextButton(
-      style: style,
-      onPressed:
-          onPressed ?? (url == null ? null : () => openLink(context, url!)),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          if (icon != null) ...[
-            Icon(icon, size: 18, color: fg),
-            const SizedBox(width: 8),
-          ],
-          Flexible(child: Text(label, overflow: TextOverflow.ellipsis)),
-          if (trailing != null) ...[
-            const SizedBox(width: 8),
-            Icon(trailing, size: 16, color: fg),
-          ],
-        ],
+    return AnimatedScale(
+      scale: pressed ? 0.97 : 1,
+      duration: const Duration(milliseconds: 120),
+      curve: Curves.easeOut,
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 160),
+        curve: Curves.easeOut,
+        decoration: BoxDecoration(color: fill, borderRadius: radius),
+        // In front, so the border adds no size: both kinds stay as tall.
+        foregroundDecoration: primary
+            ? null
+            : BoxDecoration(
+                borderRadius: radius,
+                border: Border.all(
+                  color: lit ? p.accent.withValues(alpha: 0.7) : p.borderStrong,
+                ),
+              ),
+        child: TextButton(
+          statesController: _states,
+          style: style,
+          onPressed:
+              widget.onPressed ??
+              (url == null ? null : () => openLink(context, url)),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (widget.icon != null) ...[
+                Icon(widget.icon, size: 18, color: fg),
+                const SizedBox(width: 8),
+              ],
+              Flexible(
+                child: Text(widget.label, overflow: TextOverflow.ellipsis),
+              ),
+              if (trailing != null) ...[
+                const SizedBox(width: 8),
+                Icon(trailing, size: 16, color: fg),
+              ],
+            ],
+          ),
+        ),
       ),
     );
   }
