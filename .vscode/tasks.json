@@ -1,0 +1,28 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            // flutter run --wasm builds into build/web, where tool/build.dart
+            // builds too. When the folder holds a build with other settings,
+            // Flutter deletes that build's files after its own; it compares
+            // their paths as text (relative or absolute, d:\ or D:\), so it
+            // deletes the assets it has just copied and the page shows no
+            // images, icons or fonts. An empty folder has nothing to delete.
+            "label": "Empty build/web",
+            "type": "process",
+            "command": "rm",
+            "args": ["-rf", "build/web"],
+            "windows": {
+                "command": "powershell",
+                "args": [
+                    "-NoProfile",
+                    "-Command",
+                    "if (Test-Path build/web) { Remove-Item -Recurse -Force build/web }"
+                ]
+            },
+            "options": { "cwd": "${workspaceFolder}" },
+            "presentation": { "reveal": "silent", "close": true },
+            "problemMatcher": []
+        }
+    ]
+}

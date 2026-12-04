@@ -9,7 +9,8 @@
             "request": "launch",
             "type": "dart",
             "deviceId": "chrome",
-            "args": ["--wasm"]
+            "args": ["--wasm"],
+            "preLaunchTask": "Empty build/web"
         },
         {
             "name": "just_game_engine_site (profile mode)",
@@ -17,7 +18,8 @@
             "type": "dart",
             "flutterMode": "profile",
             "deviceId": "chrome",
-            "args": ["--wasm"]
+            "args": ["--wasm"],
+            "preLaunchTask": "Empty build/web"
         },
         {
             "name": "just_game_engine_site (release mode)",
@@ -25,7 +27,8 @@
             "type": "dart",
             "flutterMode": "release",
             "deviceId": "chrome",
-            "args": ["--wasm"]
+            "args": ["--wasm"],
+            "preLaunchTask": "Empty build/web"
         }
     ]
 }
