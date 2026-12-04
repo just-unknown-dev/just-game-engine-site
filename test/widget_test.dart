@@ -353,6 +353,75 @@ void main() {}
     });
   });
 
+  group('Selecting text', () {
+    /// Clicks the middle of [finder] with a mouse.
+    Future<void> click(WidgetTester tester, Finder finder) async {
+      final gesture = await tester.startGesture(
+        tester.getCenter(finder),
+        kind: PointerDeviceKind.mouse,
+      );
+      await gesture.up();
+      await tester.pump();
+    }
+
+    Future<void> withControl(WidgetTester tester, LogicalKeyboardKey key) async {
+      await tester.sendKeyDownEvent(LogicalKeyboardKey.controlLeft);
+      await tester.sendKeyEvent(key);
+      await tester.sendKeyUpEvent(LogicalKeyboardKey.controlLeft);
+      await tester.pump();
+    }
+
+    testWidgets('a page\'s text selects and copies', (tester) async {
+      debugDefaultTargetPlatformOverride = TargetPlatform.windows;
+      String? copied;
+      final messenger = tester.binding.defaultBinaryMessenger;
+      messenger.setMockMethodCallHandler(SystemChannels.platform, (call) async {
+        if (call.method == 'Clipboard.setData') {
+          copied = (call.arguments as Map)['text'] as String?;
+        }
+        return null;
+      });
+      try {
+        await _openPage(tester, '/editor');
+        await click(tester, find.text(SitePages.editor.heading));
+        await withControl(tester, LogicalKeyboardKey.keyA);
+        await withControl(tester, LogicalKeyboardKey.keyC);
+        expect(copied, contains(SitePages.editor.heading));
+        expect(copied, contains(SitePages.editor.lede));
+      } finally {
+        messenger.setMockMethodCallHandler(SystemChannels.platform, null);
+        debugDefaultTargetPlatformOverride = null;
+      }
+    });
+
+    testWidgets('the keys still scroll the page after a click on its text', (
+      tester,
+    ) async {
+      // The click focuses the selection area, not the page.
+      debugDefaultTargetPlatformOverride = TargetPlatform.windows;
+      try {
+        await _openPage(tester, '/editor');
+        await click(tester, find.text(SitePages.editor.heading));
+        await tester.sendKeyEvent(LogicalKeyboardKey.pageDown);
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 300));
+        expect(_pagePosition(tester).pixels, greaterThan(300));
+      } finally {
+        debugDefaultTargetPlatformOverride = null;
+      }
+    });
+
+    testWidgets('buttons in selectable text still click', (tester) async {
+      await _openPage(tester, '/');
+      await tester.tap(find.text('Get started'));
+      final installation = DocsIndex.byId('installation');
+      for (var i = 0; i < 20; i++) {
+        await tester.pump(const Duration(milliseconds: 50));
+      }
+      expect(find.text(installation.summary), findsOneWidget);
+    });
+  });
+
   group('Moving around', () {
     /// Pumps frames until [finder] finds something (navigation takes a few).
     Future<void> pumpUntilFound(WidgetTester tester, Finder finder) async {

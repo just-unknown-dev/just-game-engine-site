@@ -136,10 +136,14 @@ Future<void> showShot(BuildContext context, Shot shot) {
               ),
             ),
             const SizedBox(height: 12),
-            Text(
-              shot.caption,
-              textAlign: TextAlign.center,
-              style: context.type.bodySmall.copyWith(color: Colors.white70),
+            // Only the caption: a selection area over the picture would
+            // take the drags that pan it.
+            SelectionArea(
+              child: Text(
+                shot.caption,
+                textAlign: TextAlign.center,
+                style: context.type.bodySmall.copyWith(color: Colors.white70),
+              ),
             ),
           ],
         ),

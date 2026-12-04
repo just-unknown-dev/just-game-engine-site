@@ -12,6 +12,9 @@
     }
   },
   "hosting": {
+    "predeploy": [
+      "dart run tool/build.dart"
+    ],
     "public": "build/web",
     "cleanUrls": true,
     "trailingSlash": false,

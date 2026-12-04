@@ -7,19 +7,25 @@
         {
             "name": "just_game_engine_site",
             "request": "launch",
-            "type": "dart"
+            "type": "dart",
+            "deviceId": "chrome",
+            "args": ["--wasm"]
         },
         {
             "name": "just_game_engine_site (profile mode)",
             "request": "launch",
             "type": "dart",
-            "flutterMode": "profile"
+            "flutterMode": "profile",
+            "deviceId": "chrome",
+            "args": ["--wasm"]
         },
         {
             "name": "just_game_engine_site (release mode)",
             "request": "launch",
             "type": "dart",
-            "flutterMode": "release"
+            "flutterMode": "release",
+            "deviceId": "chrome",
+            "args": ["--wasm"]
         }
     ]
 }
