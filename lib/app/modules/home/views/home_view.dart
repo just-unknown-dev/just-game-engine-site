@@ -18,6 +18,7 @@ import '../../../core/widgets/code_block.dart';
 import '../../../core/widgets/game_showcase.dart';
 import '../../../core/widgets/layout.dart';
 import '../../../core/widgets/logo.dart';
+import '../../../core/widgets/markdown_view.dart' show InlineText;
 import '../../../core/widgets/screenshot.dart';
 import '../../../core/widgets/site_icons.dart';
 import '../../../core/widgets/video_embed.dart';
@@ -228,34 +229,36 @@ class _Games extends StatelessWidget {
 class _Showcase extends StatelessWidget {
   const _Showcase();
 
-  /// The engine README's pictures, in its order: two rows of 2D and 3D,
-  /// then the material garden.
+  /// The engine README's pictures, in its order.
   static const shots = [
     Shot(
-      'assets/screenshots/jge_2d_platformer_day.webp',
-      'A 2D bamboo forest level: tile map, parallax backdrops, a ninja '
-          'sprite and a patrolling oni.',
+      'assets/screenshots/jge_2d_platformer.webp',
+      'A pixel-art cove at sunset: tile map, parallax backdrops, crabs and '
+          'coins.',
     ),
     Shot(
-      'assets/screenshots/jge_3d_third_person.webp',
-      'A 3D third-person hero in a training arena: PBR materials, shadows, '
-          'point lights, sky and fog.',
+      'assets/screenshots/jge_city_evening.webp',
+      'A city street in the evening, with traffic, people, trees and lit '
+          'shops.',
     ),
     Shot(
-      'assets/screenshots/jge_2d_platformer_night.webp',
-      'A 2D moonlit castle with 2D lights, materials and particles.',
+      'assets/screenshots/jge_2d_racing.webp',
+      'Top-down racing on Box2D, with a lap counter and a map of the track.',
     ),
     Shot(
-      'assets/screenshots/jge_3d_arena.webp',
-      'The 3D training arena from above.',
+      'assets/screenshots/jge_3d_racing.webp',
+      'A grand prix circuit, its cars on Jolt\'s wheeled vehicles.',
+    ),
+    Shot(
+      'assets/screenshots/jge_city_rain.webp',
+      'The city in the rain at dusk: wet cobbles, lit windows and street '
+          'lamps.',
+    ),
+    Shot(
+      'assets/screenshots/jge_city_night.webp',
+      'The city at night: stars, street lamps and shop windows.',
     ),
   ];
-
-  static const garden = Shot(
-    'assets/screenshots/jge_3d_materials.webp',
-    '3D shapes with PBR materials: gold, chrome, glass, emissive, copper, '
-        'jade, ruby and a faceted gem.',
-  );
 
   @override
   Widget build(BuildContext context) {
@@ -265,11 +268,12 @@ class _Showcase extends StatelessWidget {
         children: [
           const SectionHeading(
             eyebrow: 'Showcase',
-            title: 'Levels made in the editor, run by the engine.',
+            title: 'From pixel art to a city in the rain.',
             subtitle:
-                'The showcase scenes from the project templates: saved by the '
-                'editor as JSON, then loaded and played by the engine. The '
-                'night level adds its particles in code.',
+                'Pictures from ${Versions.engine}, on Windows. Each level is a '
+                'JSON scene made in the editor and by its tools, then loaded '
+                'and run by the engine. The city is a test level of 2 × 2 km '
+                'with 10,000 entities.',
           ),
           const SizedBox(height: 40),
           CardGrid(
@@ -281,10 +285,25 @@ class _Showcase extends StatelessWidget {
                 ScreenshotFrame(shot: shot, showCaption: true),
             ],
           ),
-          const SizedBox(height: 24),
-          const ScreenshotFrame(shot: garden, showCaption: true),
+          const SizedBox(height: 20),
+          const _MapCredit(),
         ],
       ),
+    );
+  }
+}
+
+/// The city's streets come from OpenStreetMap, whose licence asks for this.
+class _MapCredit extends StatelessWidget {
+  const _MapCredit();
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.type;
+    return InlineText(
+      'The city\'s streets and building outlines are © '
+      '[OpenStreetMap](https://www.openstreetmap.org/copyright) contributors.',
+      style: t.caption,
     );
   }
 }
@@ -318,9 +337,9 @@ class _Toolkit extends StatelessWidget {
                 package: 'just_game_engine',
                 version: Versions.engine,
                 body:
-                    'An ECS world, JSON scenes, physics, cameras, timelines, '
-                    'audio and input, drawn inside an ordinary Flutter '
-                    'widget.',
+                    'An ECS world, JSON scenes, physics, cameras, AI, '
+                    'missions, saved games and multiplayer, drawn inside an '
+                    'ordinary Flutter widget.',
                 url: '/features',
                 linkLabel: 'Explore the engine',
               ),
@@ -418,7 +437,7 @@ class _ToolCard extends StatelessWidget {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// What's new in 2.1
+// What's new in 2.3
 // ─────────────────────────────────────────────────────────────────────────────
 
 class _WhatsNew extends StatelessWidget {
@@ -426,73 +445,76 @@ class _WhatsNew extends StatelessWidget {
 
   static const items = [
     (
-      Icons.account_tree_outlined,
-      'Animator layers and actions',
-      'Upper layers through bone masks, sub-state machines, conduits, state '
-          'events and behaviours, and actions (montages) on slot layers.',
-      '/docs/sprites',
-    ),
-    (
-      Icons.accessibility_new_rounded,
-      '3D skeletons',
-      'Clips retargeted or mirrored from other models, root motion, IK, '
-          'spring bones, face shapes and ragdolls.',
-      '/docs/skeletons-3d',
-    ),
-    (
-      Icons.emoji_people_rounded,
-      '2D skeletons',
-      'Characters made of parts on bones, drawn in one pass: bending meshes, '
-          'skins, hitboxes, IK and ragdolls.',
-      '/docs/skeletons-2d',
-    ),
-    (
       Icons.public_rounded,
-      'Big 3D worlds',
-      'Levels of detail, HLOD, occlusion culling and static batching, and '
-          'levels streamed around the player with a floating origin.',
-      Links.engineChangelog,
+      '3D in the browser',
+      'Graphics draw with WebGL 2 and physics run on Jolt as WebAssembly, '
+          'with nothing to switch on. Android devices without Vulkan get 3D '
+          'too, through OpenGL ES 3.',
+      '/docs/platforms',
     ),
     (
-      Icons.auto_awesome_outlined,
-      '3D particle effects',
-      'Bursts, shapes, forces and sub-emitters, with trails, lit mesh '
-          'particles, world collision and soft particles.',
-      '/docs/particles',
+      Icons.wifi_rounded,
+      'Multiplayer',
+      'The same game on several devices, one of them the host: on the same '
+          'Wi-Fi, or anywhere with a five-letter code through a small relay '
+          'you run.',
+      '/docs/multiplayer',
     ),
     (
-      Icons.format_paint_outlined,
-      'Decals',
-      'Bullet holes, scorch marks and paint, laid by game code or kept in a '
-          'scene, lit and shadowed as the surface is.',
+      Icons.save_outlined,
+      'Saved games',
+      'Slots, autosaves and checkpoints. Levels stay as the player left '
+          'them, and old saves move to your game\'s newer versions.',
+      '/docs/saves',
+    ),
+    (
+      Icons.psychology_outlined,
+      'AI characters',
+      'Behaviour trees, senses that see, hear and remember, and squads that '
+          'take turns. 200 characters think in about half a millisecond.',
+      '/docs/ai',
+    ),
+    (
+      Icons.task_alt_rounded,
+      'Missions',
+      'Objectives, time limits, ways to fail and rewards in a .mission.json '
+          'file, with a retry from the last checkpoint.',
+      '/docs/missions',
+    ),
+    (
+      Icons.map_outlined,
+      'Maps and the way there',
+      'A minimap and a big map baked from the level, markers on them and '
+          'over the game, and a path along the roads.',
+      '/docs/maps',
+    ),
+    (
+      Icons.cloud_outlined,
+      'A living outdoors',
+      'Sun, moon and stars by the hour, weather from clear to storm, and '
+          'seas, lakes and grass that move with the wind.',
       '/docs/graphics-3d',
     ),
     (
-      Icons.directions_car_outlined,
-      'Wheeled vehicles',
-      'Cars, trucks and karts on Jolt: suspension, steering, brakes, an '
-          'engine and a gearbox that shifts by itself.',
-      '/docs/physics-3d',
-    ),
-    (
-      Icons.back_hand_outlined,
-      'First-person hands',
-      'A viewmodel layer draws hands and weapons over the world through a '
-          'lens of their own, so they never sink into a wall.',
-      Links.engineChangelog,
+      Icons.lightbulb_outline_rounded,
+      'Many lights, a finished picture',
+      'Up to 256 lights in view (64 on a phone), lamps that cast shadows, '
+          'and volumes that set exposure, colours and focus.',
+      '/docs/graphics-3d',
     ),
     (
       Icons.speed_rounded,
-      'Even frame pacing',
-      'Turned on, a game whose frames miss a fast display\'s beat draws '
-          'evenly on every few refreshes: a steady 90 a second at 180 Hz.',
-      Links.engineChangelog,
+      'See where a frame goes',
+      'A profiler shows each frame piece within piece, one budget holds the '
+          'memory, and cooked textures take a quarter to an eighth of it.',
+      '/docs/debugging',
     ),
     (
-      Icons.design_services_outlined,
-      'Made in the editor',
-      'Editor 0.2 adds particle effect and decal windows with live '
-          'previews, and stamps decals onto a 3D level.',
+      Icons.smart_toy_outlined,
+      'An editor for you and your assistant',
+      'Editor 0.2.2 lets your AI assistant work on the open level, with '
+          'undo and only once you switch it on. It also edits several '
+          'entities at once.',
       '/editor',
     ),
   ];
@@ -506,12 +528,14 @@ class _WhatsNew extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const SectionHeading(
-            eyebrow: 'New in 2.1',
-            title: 'Characters that come alive, worlds that go on.',
+            eyebrow: 'New in 2.3',
+            title: '3D in the browser, and friends in the game.',
             subtitle:
-                '2.1.0 builds on 2.0, and 2.0 scenes load as they are. The '
-                'animator grows layers and actions, skeletons come to 2D and '
-                '3D, and 3D worlds get the tools to go big. The highlights:',
+                '2.3.0 brings what sits above the systems: players on other '
+                'devices, saved games, characters with a mind, missions and '
+                'maps. It works with Flutter ${Versions.flutterSeries}, and '
+                'scenes from any earlier version load as they are. The '
+                'highlights:',
           ),
           const SizedBox(height: 36),
           Container(
@@ -744,8 +768,8 @@ Future<void> main() async {
                 step(
                   'In an existing Flutter app',
                   'Add the engine, and hold Flutter to ${Versions.flutterSeries} '
-                      'in your pubspec: each engine release is made for one '
-                      'Flutter minor series.',
+                      'in your pubspec: each engine release is made for the '
+                      'Flutter versions it is tested on.',
                   const CommandLine(
                     'flutter pub add "just_game_engine:${Versions.engineConstraint}"',
                   ),

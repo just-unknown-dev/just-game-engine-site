@@ -183,7 +183,7 @@ void main() {}
         await tester.pumpWidget(_app(MarkdownView(page.body)));
         expect(tester.takeException(), isNull, reason: page.id);
         final fences = RegExp(
-          r'^```',
+          r'^\s*```',
           multiLine: true,
         ).allMatches(page.body).length;
         expect(
@@ -279,9 +279,7 @@ void main() {}
     // ahead of the view, so the badge has to reach a section not yet built.
     testWidgets('the hero badge scrolls to what is new', (tester) async {
       await _openPage(tester, '/');
-      final heading = find.text(
-        'Characters that come alive, worlds that go on.',
-      );
+      final heading = find.text('3D in the browser, and friends in the game.');
       expect(heading, findsNothing, reason: 'not built yet');
 
       await tester.tap(find.text(SitePages.home.badge!));

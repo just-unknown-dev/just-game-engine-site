@@ -50,16 +50,32 @@ const _shots = [
     '2D scene',
     Shot(
       'assets/screenshots/editor_2d_scene.webp',
-      'The editor over a 2D level: scene tree, inspector, gizmo, game camera '
-          'preview and the Assets dock.',
+      'A 2D level at night: a coin picked in the scene tree, moved with the '
+          'gizmo, inside the game camera\'s frame.',
     ),
   ),
   (
     '3D scene',
     Shot(
       'assets/screenshots/editor_3d_scene.webp',
-      'A 3D scene: orbit view, 3D gizmo, level aids, game camera preview and '
-          'materials in the Assets dock.',
+      'A 3D scene: gizmo, icons for lights, sounds and cameras, the game '
+          'camera in a corner, scene tree, inspector and Assets dock.',
+    ),
+  ),
+  (
+    'Big levels',
+    Shot(
+      'assets/screenshots/editor_3d_city.webp',
+      'A city of 10,000 entities: a street lamp and the reach of its light, '
+          'and the menu of icons and gizmos. Its streets are © '
+          'OpenStreetMap contributors.',
+    ),
+  ),
+  (
+    '2D lights',
+    Shot(
+      'assets/screenshots/editor_2d_lights.webp',
+      'A 2D cave with normal-mapped rock and its lanterns\' light.',
     ),
   ),
   (
@@ -74,23 +90,23 @@ const _shots = [
     '3D Level Designer',
     Shot(
       'assets/screenshots/editor_3d_level_designer.webp',
-      'The 3D Level Designer in four views, with the World Builder kit.',
+      'The 3D Level Designer: shapes and prefabs to place, view modes, '
+          'groups and arrays.',
     ),
   ),
   (
-    '2D materials',
-    Shot(
-      'assets/screenshots/editor_2d_material.webp',
-      'The 2D Material window: a normal-mapped wall under a light, its effect '
-          'cards and the light\'s settings.',
-    ),
-  ),
-  (
-    '3D materials',
+    'Materials',
     Shot(
       'assets/screenshots/editor_3d_material.webp',
       'The 3D Material window: a material variant on a ball, lit by the '
           'scene\'s sky.',
+    ),
+  ),
+  (
+    'Particles',
+    Shot(
+      'assets/screenshots/editor_particles.webp',
+      'The particle editor: an explosion made of six emitters.',
     ),
   ),
   (
@@ -109,17 +125,26 @@ const _shots = [
     ),
   ),
   (
-    'Play-testing',
+    'Profiler',
     Shot(
-      'assets/screenshots/editor_play_test.webp',
-      'A play-test running in the editor, with the Profiler dock.',
+      'assets/screenshots/editor_profiler.webp',
+      'The Profiler during a play-test: a frame\'s time, piece by piece.',
     ),
   ),
   (
-    'Settings',
+    'Sprite Studio',
     Shot(
-      'assets/screenshots/editor_settings.webp',
-      'Settings on the Accessibility page.',
+      'assets/screenshots/editor_sprite_studio.webp',
+      'Sprite Studio: a pixel-art character with its frames and palette '
+          '(just_sprite_editor, from the Asset Store).',
+    ),
+  ),
+  (
+    'Input actions',
+    Shot(
+      'assets/screenshots/editor_input_actions.webp',
+      'Input actions on a drawn keyboard and mouse (just_input_editor, from '
+          'the Asset Store).',
     ),
   ),
 ];
@@ -194,9 +219,9 @@ class _GalleryState extends State<_Gallery> {
             eyebrow: 'Tour',
             title: 'Everything in one window.',
             subtitle:
-                'The levels are the templates\' showcase scenes; the extra '
-                'toolbar buttons come from the Asset Store and the modules '
-                'the templates install.',
+                'Real levels, open in the editor. The extra toolbar buttons '
+                'come from the Asset Store and from the modules each game '
+                'installs.',
           ),
           const SizedBox(height: 32),
           Wrap(
@@ -276,7 +301,8 @@ class _Features extends StatelessWidget {
       'Inspector',
       'Built from each component\'s runtime definition: an editor for every '
           'field type, with colour, tag and entity pickers, and the input '
-          'actions of the project\'s .input.json files.',
+          'actions of the project\'s .input.json files. With several '
+          'entities selected, one change is made on all of them.',
     ),
     (
       Icons.sports_basketball_outlined,
@@ -289,6 +315,13 @@ class _Features extends StatelessWidget {
       'Cameras',
       'Virtual cameras previewed while you work, with their frames, zones '
           'and bounds drawn over the level.',
+    ),
+    (
+      Icons.wb_twilight_rounded,
+      'Lights and outdoors',
+      'Lights, sky, weather, water and grass from the Add menu. Drag the '
+          'hour along a day, pick the weather by its picture, and watch it '
+          'move as you work.',
     ),
     (
       Icons.palette_outlined,
@@ -309,6 +342,33 @@ class _Features extends StatelessWidget {
       'Bullet holes, scorch marks and road paint made with a live preview, '
           'then stamped onto a 3D level with K: a click for one, a drag for '
           'a row.',
+    ),
+    (
+      Icons.smart_toy_outlined,
+      'Work with your AI assistant',
+      'Claude Code, Copilot or Codex can see the open level and change it, '
+          'each change an undo step with its name. Off until you switch it '
+          'on, and only from this computer.',
+    ),
+    (
+      Icons.speed_rounded,
+      'Profiler',
+      'What a frame\'s time goes on, as a list or a flame graph, with memory, '
+          'GPU costs and recordings to compare: of a play-test, or of a game '
+          'running on a phone.',
+    ),
+    (
+      Icons.map_outlined,
+      'Maps, missions and saves',
+      'Bake Map pictures the level from above for the minimap. Mission '
+          'triggers, map markers and save ids are set in the inspector.',
+    ),
+    (
+      Icons.inventory_2_outlined,
+      'Import settings',
+      'How a texture or a sound ships: its size and packing, or one channel '
+          'and no silence. See or hear it as players will; your own file '
+          'stays as it is.',
     ),
     (
       Icons.layers_outlined,
@@ -739,6 +799,7 @@ class _PluginsAndKits extends StatelessWidget {
                   'just_input_editor',
                   'just_animator_editor',
                   'just_rig_editor',
+                  'just_ui_editor',
                 ],
               ),
               kind(
@@ -752,6 +813,11 @@ class _PluginsAndKits extends StatelessWidget {
                   'just_platformer_kit',
                   'just_third_person_kit',
                   'just_world_builder_kit',
+                  'just_first_person_kit',
+                  'just_racing_kit',
+                  'just_navigation_kit',
+                  'just_traffic_kit',
+                  'just_crowd_kit',
                   'just_lod_kit',
                   'just_streaming_kit',
                 ],

@@ -1,6 +1,6 @@
 # Introduction
 
-_Getting started_ · What Just Game Engine is, the tools that come with it, the platforms it runs on and where the 2.0 release stands.
+_Getting started_ · What Just Game Engine is, the tools that come with it, the platforms it runs on and where the release stands.
 
 Just Game Engine is a game engine for Flutter. It is 2D, with 3D graphics and 3D physics you can opt into. A game is entities, components and systems (ECS) in a `World`, and its levels are JSON scenes that the game loads at run time. The engine draws inside an ordinary Flutter widget, `GameWidget`, so a game can be a whole app or one screen of a larger one.
 
@@ -56,20 +56,20 @@ The engine is one package. These are the others you will meet:
 
 | Package | What it is | Version |
 |---|---|---|
-| `just_game_engine` | The engine: the ECS world, scenes, rendering, physics, audio, input and the rest. | `2.1.0` |
-| `just_game_engine_editor` | A level editor that runs inside your game in a desktop debug build. See [Level editor](/docs/editor). | `0.2.0`, made for engine 2.1.x |
+| `just_game_engine` | The engine: the ECS world, scenes, rendering, physics, audio, input and the rest. | `2.3.0` |
+| `just_game_engine_editor` | A level editor that runs inside your game in a desktop debug build. See [Level editor](/docs/editor). | `0.2.2`, made for engine 2.3.x |
 | `just_core_cli` | `just`, the command-line tool: it creates projects, checks their setup and upgrades them. | `0.3.x` |
 | `just_game_engine_cli` | The `just game` commands: run, build, scenes, release checks and migrations. See [The just CLI](/docs/cli). | `0.3.x` |
 | `just_game_engine_formats` | The saved file formats (scenes, timelines, animator graphs) and their migrations, in pure Dart. The engine re-exports it, and the editor and the CLI migrate files with the same code. | comes with the engine |
-| `just_game_services` | Achievements, sign-in, leaderboards, currency, inventory and ads, as opt-in engine services. See [Game services](/docs/services). | `0.1.0`, not yet on pub.dev |
+| `just_game_services` | Achievements, sign-in, leaderboards, currency, inventory and ads, as opt-in engine services. See [Game services](/docs/services). | `0.2.0` |
 
 Under the engine sit packages of the same family: `just_physics_engine` (Box2D v3 through FFI where its native library loads, a pure-Dart engine with the same API elsewhere, and Jolt Physics for 3D), `just_graphics_engine` (3D on Flutter GPU), `just_inputs`, `just_audio_engine`, `just_tiled` and a few smaller ones. You rarely import them yourself.
 
 ## Platforms
 
-- **The engine** is built for Android, iOS, Windows, macOS, Linux and the web, compiled to JavaScript or WebAssembly. It is verified on Windows, Android (Vulkan) and the web. Linux, iOS and macOS are untested: they are expected to build, but have never been run.
-- **3D graphics** draw where Flutter GPU does: not on the web, and not on Android devices without Vulkan. There the game still runs, and the 3D view shows a short note.
-- **3D physics** runs where Jolt is built, which is everywhere but the web.
+- **The engine** is built for Android, iOS, Windows, macOS, Linux and the web, compiled to JavaScript or WebAssembly. It is verified on Windows, Android (Vulkan) and the web. iOS and macOS build (a small 2-D and 3-D game is built for both on GitHub's Macs at every push), but have not been run yet. Linux is untested: it is expected to build, but has never been run.
+- **3D graphics** draw with Flutter GPU, and on the web with WebGL 2. The few Android devices with neither Vulkan nor OpenGL ES 3 and browsers without WebGL 2 can't: there the game still runs, and the 3D view shows a short note.
+- **3D physics** runs on Jolt: built into native apps, and downloaded as WebAssembly on the web.
 - **On the web**, 2D physics runs on the pure-Dart engine, audio starts at the first key or pointer press, and fragment-shader effects are skipped.
 - **The editor** edits on Windows, macOS and Linux, in a debug build. On other platforms, and in any profile or release build, the game runs on its own.
 - **The `just` tool** runs on Windows, macOS and Linux.
@@ -89,6 +89,11 @@ Under the engine sit packages of the same family: `just_physics_engine` (Box2D v
 - [3D graphics](/docs/graphics-3d): models, lights, environments and built-in shapes on Flutter GPU.
 - [2D physics](/docs/physics-2d): `RigidBody2DComponent`, `Collider2DComponent`, `CharacterBody2DComponent`, joints, queries and events.
 - [3D physics](/docs/physics-3d): the same model on Jolt Physics.
+- [AI characters](/docs/ai): behaviour trees, senses and squads.
+- [Missions](/docs/missions): objectives, checkpoints, rewards and a tracker.
+- [Maps & the way there](/docs/maps): a minimap, a big map, markers and routes.
+- [Multiplayer](/docs/multiplayer): the same game on several devices, over Wi-Fi or the internet.
+- [Saved games](/docs/saves): slots, autosaves and checkpoints.
 - [Input](/docs/input): named actions from `just_inputs`, local multiplayer, rebinding and touch controls.
 - [Level maps](/docs/level-maps): tile maps, Tiled import and export, and tile collision.
 - [Tags, targets and spawners](/docs/tags-spawners): finding entities by tag, and spawn points.
@@ -99,13 +104,13 @@ Under the engine sit packages of the same family: `just_physics_engine` (Box2D v
 
 ## Version status
 
-2.1.0 is the latest stable release, and these docs are written for it. 2.0 was the breaking release: it came out first as dev releases (2.0.0-dev.1 to dev.3), and the last 1.x release is 1.6.1.
+2.3.0 is the latest stable release, and these docs are written for it. 2.0 was the breaking release: it came out first as dev releases (2.0.0-dev.1 to dev.3), and the last 1.x release is 1.6.1.
 
-> **Note:** Each release is made for one Flutter minor series: 2.1.x is made for Flutter 3.47 (3.47.1 or newer). Depend on `just_game_engine: ^2.1.0` and pin Flutter in your app's pubspec, as "Flutter versions" in [Installation](/docs/installation) shows. Games made with `just` get both without asking.
+> **Note:** Each release is made for the Flutter versions it is tested on: 2.3.x is made for Flutter 3.47 to 3.50 (3.47.1 or newer). Depend on `just_game_engine: ^2.3.0` and pin Flutter in your app's pubspec, as "Flutter versions" in [Installation](/docs/installation) shows. Games made with `just` get both without asking.
 
 - **Coming from 1.x?** Read [Migrating from 1.x](/docs/migration). Scene files saved by earlier versions still load: they are migrated in memory as they are read.
-- **Coming from 2.0.0?** Change the constraint to `^2.1.0`. 2.1 adds to 2.0, with two changes to know: `SocketComponent` is now `Socket3DComponent` (scenes saved with the old name still load), and `Engine.initialize` no longer waits for the audio device.
-- **Coming from a 2.0 dev release?** Change the constraint to `^2.1.0`, and read the [CHANGELOG](https://github.com/just-unknown-dev/just-game-engine/blob/main/CHANGELOG.md) entries after yours.
+- **Coming from 2.0, 2.1 or 2.2?** Change the constraint to `^2.3.0` and the Flutter range to the one above. Scenes load as they are. Two changes came with 2.1: `SocketComponent` is now `Socket3DComponent` (scenes saved with the old name still load), and `Engine.initialize` no longer waits for the audio device.
+- **Coming from a 2.0 dev release?** Change the constraint to `^2.3.0`, and read the [CHANGELOG](https://pub.dev/packages/just_game_engine/changelog) entries after yours.
 - **The examples site** at [examples.engine.justunknown.com](https://examples.engine.justunknown.com) shows the engine feature by feature, written for 2.0.
 - **The editor and the CLI** are young: the editor is at 0.2, the CLI at 0.3. Use the editor release made for this engine; `just game` keeps the engine's packages on versions that work together.
 
@@ -115,7 +120,7 @@ The engine, the editor and the CLI packages are open source under the BSD 3-Clau
 
 ## Getting help
 
-- **Discord:** ask questions and share what you build at [discord.gg/VXFxVj4Y](https://discord.gg/VXFxVj4Y).
+- **Discord:** ask questions and share what you build at [discord.gg/NtexTJ9S77](https://discord.gg/NtexTJ9S77).
 - **Issues:** report bugs against the [engine](https://github.com/just-unknown-dev/just-game-engine/issues), the [editor](https://github.com/just-unknown-dev/just-game-engine-editor/issues) or the [CLI](https://github.com/just-unknown-dev/just-game-engine-cli/issues).
-- **API reference:** every public class and member is on [pub.dev](https://pub.dev/documentation/just_game_engine/2.1.0/).
+- **API reference:** every public class and member is on [pub.dev](https://pub.dev/documentation/just_game_engine/2.3.0/).
 - **The repository's own docs:** the [engine on GitHub](https://github.com/just-unknown-dev/just-game-engine) has its README, QUICKSTART, MIGRATION, ARCHITECTURE and an API map by area.

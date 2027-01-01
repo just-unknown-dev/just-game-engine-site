@@ -289,7 +289,7 @@ abstract final class SitePages {
     path: '/',
     title: 'Just Game Engine · A Flutter game engine',
     description: _description,
-    badge: 'New: Just Game Engine 2.1 is out',
+    badge: 'New: Just Game Engine 2.3 is out',
     eyebrow: name,
     heading: _heading,
     lede:
@@ -444,11 +444,11 @@ abstract final class SitePages {
     path: '/features',
     title: 'Features · $name',
     description:
-        'Every part of Just Game Engine 2.1: the ECS world, scenes, 2D and '
-        '3D rendering, sprites, skeletons, particles, 2D and 3D physics, '
-        'input, audio, localization, dialogue and the tools.',
+        'Every part of Just Game Engine 2.3: the ECS world, scenes, saved '
+        'games, 2D and 3D rendering, sprites, skeletons, physics, AI, '
+        'missions, maps, multiplayer, input, audio and the tools.',
     eyebrow: 'Features',
-    heading: 'Every part of Just Game Engine 2.1.',
+    heading: 'Every part of Just Game Engine 2.3.',
     lede:
         'Each area is a set of components and systems in one ECS world. '
         'Start with the default systems, add the rest as your game needs '
@@ -461,8 +461,8 @@ abstract final class SitePages {
     description:
         'just_game_engine_editor is a level editor that runs inside your '
         'Flutter game: scenes, levels, physics, cameras, timelines, '
-        'materials, particle effects, decals and play-testing, with none of '
-        'it in a release build.',
+        'materials, weather, particle effects, a profiler and play-testing, '
+        'with none of it in a release build.',
     badge:
         'just_game_engine_editor ${Versions.editor}  ·  '
         '${Versions.editorStage}',
@@ -477,8 +477,8 @@ abstract final class SitePages {
         'macOS and Linux  ·  Press F1 to show or hide',
     image: SiteImage(
       'assets/screenshots/editor_2d_scene.webp',
-      'The editor over a 2D level: scene tree, inspector, gizmo, game camera '
-          'preview and the Assets dock.',
+      'A 2D level at night in the editor: a coin picked in the scene tree, '
+          'moved with the gizmo, inside the game camera\'s frame.',
     ),
     actions: [
       SiteLink('Set it up', '/docs/editor', primary: true),
@@ -493,7 +493,7 @@ abstract final class SitePages {
     description:
         'just is the command-line tool for Just Game Engine: create games '
         'on a pinned Flutter, run them with the level editor, build releases '
-        'that hold no editor code, and serve the docs to AI assistants.',
+        'that hold no editor code, and bring AI assistants the docs.',
     badge:
         'just_core_cli ${Versions.coreCli}  ·  '
         'just_game_engine_cli ${Versions.gameCli}',
@@ -502,8 +502,9 @@ abstract final class SitePages {
         'just is the Just ecosystem\'s command-line tool. Its game plugin '
         'brings what the engine needs: run the game and its editor on the '
         'Flutter the project pins, build releases that provably hold no '
-        'editor, manage scenes, keep packages and saved files current, and '
-        'serve the engine\'s docs to your AI assistant.',
+        'editor, cook textures for each platform, manage scenes, keep '
+        'packages and saved files current, and give your AI assistant the '
+        'engine\'s docs and the level you have open.',
     command: 'dart pub global activate just_core_cli',
     note:
         'Prefer a binary? Download just and ju for Windows, macOS or Linux '
@@ -516,6 +517,11 @@ abstract final class SitePages {
       SiteLink('pub.dev', Links.gameCliPub),
     ],
   );
+
+  /// For the 3D templates, until they move to engine 2.3 on GitHub.
+  static const _noWebYet =
+      'Not the web yet: 3D in the browser came with engine 2.3, and this '
+      'template is still on an earlier release.';
 
   static const templates = PageCopy(
     path: '/templates',
@@ -630,7 +636,7 @@ abstract final class SitePages {
       platforms:
           'Windows is verified building and running the level. macOS, iOS and '
           'Linux are expected to work, and Android needs a phone with Vulkan. '
-          '3D needs Flutter GPU, so not the web yet.',
+          '$_noWebYet',
       shots: [
         SiteImage(
           'assets/screenshots/template_3d_platformer_bridge.webp',
@@ -687,7 +693,7 @@ abstract final class SitePages {
       tags: ['3D', 'Jolt physics', 'Combat', 'Gamepad', 'Touch'],
       platforms:
           'Windows and Android are tested: about 110 to 120 FPS on a Pixel '
-          '8. 3D needs Flutter GPU, so not the web yet.',
+          '8. $_noWebYet',
       shots: [
         SiteImage(
           'assets/screenshots/jge_3d_third_person.webp',
@@ -700,7 +706,7 @@ abstract final class SitePages {
               'glass tower and the exhibits.',
         ),
         SiteImage(
-          'assets/screenshots/editor_3d_scene.webp',
+          'assets/screenshots/template_third_person_editor.webp',
           'The arena open in the editor: scene tree, a 3D gizmo, the game '
               'camera\'s preview and the template\'s materials.',
         ),
@@ -739,8 +745,7 @@ abstract final class SitePages {
       tags: ['3D', 'Jolt physics', 'Combat', 'Gamepad', 'Touch'],
       platforms:
           'Windows is tested. Android, iOS, macOS and Linux build from the '
-          'same code but are not tried yet. 3D needs Flutter GPU, so not the '
-          'web yet.',
+          'same code but are not tried yet. $_noWebYet',
       shots: [
         SiteImage(
           'assets/screenshots/template_first_person_dummies.webp',
@@ -854,8 +859,8 @@ abstract final class SitePages {
       ],
       tags: ['3D', 'Jolt vehicles', 'Race or time trial', 'Gamepad', 'Touch'],
       platforms:
-          'Windows is tested. 3D needs Flutter GPU, so not the web yet, and '
-          'on Android a phone with Vulkan.',
+          'Windows is tested, and Android needs a phone with Vulkan. '
+          '$_noWebYet',
       shots: [
         SiteImage(
           'assets/screenshots/template_3d_racing_grid.webp',

@@ -8,7 +8,14 @@ import 'package:just_game_engine_site/app/core/constants/roadmap_data.dart';
 import 'package:just_game_engine_site/app/core/constants/site.dart';
 
 /// Site routes outside the docs that a page may link to.
-const _siteRoutes = {'/', '/features', '/editor', '/cli', '/roadmap'};
+const _siteRoutes = {
+  '/',
+  '/features',
+  '/editor',
+  '/cli',
+  '/templates',
+  '/roadmap',
+};
 
 void main() {
   final ids = DocsIndex.pages.map((p) => p.id).toList();

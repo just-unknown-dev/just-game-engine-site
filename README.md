@@ -6,11 +6,12 @@ Official website for [Just Game Engine](https://github.com/just-unknown-dev/just
 
 ## Features
 
-- **Home** (`/`): Just Game Engine 2.1, the 2.0 release trailer (`SitePages.trailer`: the thumbnail is served by the site, and YouTube's player loads only when played), games made with the engine (`SitePages.games`: Dustline, Hover Courier and Outpost, in one container that loads a game in place only when played, one at a time; a phone opens it in its own tab), showcase screenshots, the toolkit, what's new, subsystems and getting started
+- **Home** (`/`): Just Game Engine 2.3, the 2.0 release trailer (`SitePages.trailer`: the thumbnail is served by the site, and YouTube's player loads only when played), games made with the engine (`SitePages.games`: Dustline, Hover Courier and Outpost, in one container that loads a game in place only when played, one at a time; a phone opens it in its own tab), showcase screenshots, the toolkit, what's new, subsystems and getting started
 - **Features** (`/features`): every engine area, filterable by category
-- **Editor** (`/editor`): tour, features, setup and shortcuts for `just_game_engine_editor` 0.2
-- **CLI** (`/cli`): the `just` commands (0.3), how they keep a project safe, flags and exit codes
-- **Docs** (`/docs/<page>`): the engine's 32 guides for 2.1.0, with search and an "On this page" outline
+- **Editor** (`/editor`): tour, features, setup and shortcuts for `just_game_engine_editor` 0.2.2
+- **CLI** (`/cli`): the `just` commands (`just_game_engine_cli` 0.3.2), how they keep a project safe, flags and exit codes
+- **Templates** (`/templates`): the six project templates, with pictures and how to start from each
+- **Docs** (`/docs/<page>`): the engine's 37 guides for 2.3.0, with search and an "On this page" outline
 - **Docs for AI tools**: `/llms.txt`, `/llms-full.txt` and each guide as Markdown at `/docs/<page>.md`
 - **Roadmap** (`/roadmap`): shipped, in-progress and next work, built from the changelogs
 - Light and dark themes; the choice is saved per visitor
@@ -28,7 +29,7 @@ Official website for [Just Game Engine](https://github.com/just-unknown-dev/just
 
 ### Prerequisites
 
-- Flutter with Dart 3.11 or newer (the site is built with Flutter 3.47.9)
+- Flutter with Dart 3.11 or newer (the site is built with Flutter 3.50.0)
 - Firebase CLI
 
 ### Setup
@@ -129,6 +130,7 @@ lib/
     │   ├── cli/
     │   ├── docs/
     │   ├── roadmap/
+    │   ├── templates/
     │   └── not_found/
     └── routes/             # Auto Route configuration (run build_runner after edits)
 ```
@@ -144,7 +146,7 @@ lib/
   ```
   It writes `lib/app/core/constants/docs/docs_pages.g.dart`, `web/docs/<page>.md`, `web/llms.txt` and `web/llms-full.txt` (`--from <folder>` reads a checkout instead). A guide the package lists but doesn't ship keeps its copy in `web/docs/`; the site's own edits to a guide are `_siteEdits` in the tool. Search keywords are in `docs_keywords.dart`. The tests check internal links, that every page renders, and that the docs match `Versions.engine`.
 - **Features and roadmap**: `features_data.dart` and `roadmap_data.dart` in the same folder.
-- **Screenshots**: `assets/screenshots/`, as WebP: the packages' 1920×1080 PNGs resized to 1600×900, quality 82.
+- **Screenshots**: `assets/screenshots/`, as WebP: the packages' 1920×1080 pictures resized to 1600×900, quality 82.
 - **Fonts**: `assets/fonts/` holds the exact files google_fonts uses (with their OFL licences); after changing them, run `python tool/subset_fonts.py` (needs `pip install fonttools brotli`) for the static pages' subsets.
 - **Share picture**: `web/og/default.png` (1200×630), made by `python tool/og_image.py` (needs Pillow).
 - **Routes**: after changing `lib/app/routes/app_router.dart`, run `dart run build_runner build --delete-conflicting-outputs`.

@@ -35,43 +35,31 @@ const _siteEdits = <(String, String, String)>[
     'was written for 1.x.',
     'shows the engine feature by feature, written for 2.0.',
   ),
-  // 2.1.0 shipped its guides with 2.0.0's version text. These bring it to
-  // the releases that came out with it: engine 2.1.0, editor 0.2.0, CLI 0.3.
-  ('introduction', 'the rest. | `2.0.0` |', 'the rest. | `2.1.0` |'),
+  // 2.3.0 shipped its introduction with some of 2.0.0's text. These bring it
+  // to the releases that came out with it: engine 2.3.0, editor 0.2.2,
+  // CLI 0.3.
   (
     'introduction',
-    '`0.1.0`, made for engine 2.0.x',
-    '`0.2.0`, made for engine 2.1.x',
-  ),
-  ('introduction', 'upgrades them. | `0.2.x` |', 'upgrades them. | `0.3.x` |'),
-  (
-    'introduction',
-    '(/docs/cli). | `0.2.x` |',
-    '(/docs/cli). | `0.3.x` |',
+    'the platforms it runs on and where the 2.0 release stands.',
+    'the platforms it runs on and where the release stands.',
   ),
   (
     'introduction',
     '2.0.0 is the latest stable release, and these docs are written for it. '
         '2.0 is a breaking release:',
-    '2.1.0 is the latest stable release, and these docs are written for it. '
+    '2.3.0 is the latest stable release, and these docs are written for it. '
         '2.0 was the breaking release:',
   ),
   (
     'introduction',
-    '2.0.x is made for Flutter 3.47 (3.47.1 or newer). Depend on '
-        '`just_game_engine: ^2.0.0`',
-    '2.1.x is made for Flutter 3.47 (3.47.1 or newer). Depend on '
-        '`just_game_engine: ^2.1.0`',
-  ),
-  (
-    'introduction',
     '- **Coming from a 2.0 dev release?** Change the constraint to `^2.0.0`',
-    '- **Coming from 2.0.0?** Change the constraint to `^2.1.0`. 2.1 adds to '
-        '2.0, with two changes to know: `SocketComponent` is now '
-        '`Socket3DComponent` (scenes saved with the old name still load), and '
-        '`Engine.initialize` no longer waits for the audio device.\n'
+    '- **Coming from 2.0, 2.1 or 2.2?** Change the constraint to `^2.3.0` '
+        'and the Flutter range to the one above. Scenes load as they are. '
+        'Two changes came with 2.1: `SocketComponent` is now '
+        '`Socket3DComponent` (scenes saved with the old name still load), '
+        'and `Engine.initialize` no longer waits for the audio device.\n'
         '- **Coming from a 2.0 dev release?** Change the constraint to '
-        '`^2.1.0`',
+        '`^2.3.0`',
   ),
   (
     'introduction',
@@ -81,20 +69,59 @@ const _siteEdits = <(String, String, String)>[
   (
     'introduction',
     'documentation/just_game_engine/2.0.0/',
-    'documentation/just_game_engine/2.1.0/',
+    'documentation/just_game_engine/2.3.0/',
   ),
+  // GitHub's main branch is behind the release.
+  (
+    'introduction',
+    'https://github.com/just-unknown-dev/just-game-engine/blob/main/'
+        'CHANGELOG.md',
+    'https://pub.dev/packages/just_game_engine/changelog',
+  ),
+  // The invite in the guide has run out.
+  (
+    'introduction',
+    '[discord.gg/VXFxVj4Y](https://discord.gg/VXFxVj4Y)',
+    '[discord.gg/NtexTJ9S77](https://discord.gg/NtexTJ9S77)',
+  ),
+  // The guides 2.2 and 2.3 added are not in its list.
+  (
+    'introduction',
+    '- [Input](/docs/input): ',
+    '- [AI characters](/docs/ai): behaviour trees, senses and squads.\n'
+        '- [Missions](/docs/missions): objectives, checkpoints, rewards and '
+        'a tracker.\n'
+        '- [Maps & the way there](/docs/maps): a minimap, a big map, markers '
+        'and routes.\n'
+        '- [Multiplayer](/docs/multiplayer): the same game on several '
+        'devices, over Wi-Fi or the internet.\n'
+        '- [Saved games](/docs/saves): slots, autosaves and checkpoints.\n'
+        '- [Input](/docs/input): ',
+  ),
+  // 3D came to the web in 2.3.
   (
     'installation',
-    '`just_game_engine` 2.0.x and `just_graphics_engine` 0.1.x',
-    '`just_game_engine` 2.1.x and `just_graphics_engine` 0.2.x',
+    '- **3D** scenes and models load but are not drawn, and 3D physics does '
+        'not run.',
+    '- **3D** draws with WebGL 2, and 3D physics runs on Jolt as '
+        'WebAssembly. Neither needs a switch.',
   ),
-  ('installation', 'just_game_engine: ^2.0.0', 'just_game_engine: ^2.1.0'),
   (
     'editor',
-    'made for `just_game_engine` 2.0.0',
-    'made for `just_game_engine` 2.1.0',
+    'made for `just_game_engine` 2.0.0, with Flutter 3.47 (3.47.1 or newer;',
+    'made for `just_game_engine` 2.3.0, with Flutter 3.47 to 3.50 (3.47.1 or '
+        'newer;',
   ),
-  ('services', 'just_game_engine: ^2.0.0', 'just_game_engine: ^2.1.0'),
+  (
+    'editor',
+    '(debugging.md#recording-frames)',
+    '(/docs/debugging#recording-frames)',
+  ),
+  (
+    'graphics-3d',
+    'The engine is made for Flutter 3.47 (3.47.1 or newer;',
+    'The engine is made for Flutter 3.47 to 3.50 (3.47.1 or newer;',
+  ),
 ];
 
 void main(List<String> args) {

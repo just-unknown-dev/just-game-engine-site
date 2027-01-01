@@ -341,9 +341,14 @@ void main() {
     });
 
     test('firebase.json holds the rules tool/build.dart writes', () {
+      final rules =
+          jsonDecode(jsonEncode(EngineSite.hosting.firebase()))
+              as Map<String, dynamic>;
       expect(
-        jsonDecode(jsonEncode(EngineSite.hosting.firebase())),
-        firebase,
+        rules,
+        // The section's other keys (predeploy) are its own: the tool keeps
+        // them.
+        {for (final key in rules.keys) key: firebase[key]},
         reason: 'Run dart run tool/build.dart --stage static.',
       );
     });
