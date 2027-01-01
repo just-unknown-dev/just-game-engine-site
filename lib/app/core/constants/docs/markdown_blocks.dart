@@ -100,10 +100,12 @@ List<MdBlock> _parseUncached(String source) {
       final space = info.indexOf(' ');
       final language = (space == -1 ? info : info.substring(0, space)).trim();
       final title = space == -1 ? null : info.substring(space + 1).trim();
+      // Code under a list item is indented with it; drop that indent.
+      final indent = RegExp('^ {0,${line.length - line.trimLeft().length}}');
       final code = <String>[];
       i++;
       while (i < lines.length && !lines[i].trim().startsWith('```')) {
-        code.add(lines[i]);
+        code.add(lines[i].replaceFirst(indent, ''));
         i++;
       }
       i++; // closing fence
