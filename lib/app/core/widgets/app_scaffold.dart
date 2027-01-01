@@ -7,6 +7,7 @@ import 'smooth_scroll.dart';
 
 /// A page: the nav bar fixed at the top, then [children] and the footer in
 /// one scroll view, which glides with the wheel and scrolls with the keys.
+/// Its text can be selected and copied.
 class AppScaffold extends StatefulWidget {
   const AppScaffold({super.key, required this.children, this.controller});
 
@@ -70,24 +71,36 @@ class AppScaffoldState extends State<AppScaffold> {
           Expanded(
             child: KeyboardScrollable(
               controller: controller,
-              child: PageEnter(
-                child: CustomScrollView(
-                  controller: controller,
-                  // Sections build a screen before they scroll into view,
-                  // so their images are in by the time they show.
-                  scrollCacheExtent: _buildAll
-                      ? const ScrollCacheExtent.pixels(1e6)
-                      : const ScrollCacheExtent.viewport(1),
-                  slivers: [
-                    SliverList.list(children: widget.children),
-                    const SliverFillRemaining(
-                      hasScrollBody: false,
-                      child: Align(
-                        alignment: Alignment.bottomCenter,
-                        child: AppFooter(),
-                      ),
+              // Every word on the page selects and copies, as on any web
+              // page. Clicking it focuses the selection area, which sits
+              // below the page's scroll controller so the keys still scroll.
+              child: SelectionArea(
+                // The page is built when it is laid out, not before. A page
+                // opened under another one (the home page under a link
+                // followed at start-up) is never laid out until it shows,
+                // and text on it would ask the selection area for a place
+                // on screen it does not have yet.
+                child: LayoutBuilder(
+                  builder: (context, _) => PageEnter(
+                    child: CustomScrollView(
+                      controller: controller,
+                      // Sections build a screen before they scroll into
+                      // view, so their images are in by the time they show.
+                      scrollCacheExtent: _buildAll
+                          ? const ScrollCacheExtent.pixels(1e6)
+                          : const ScrollCacheExtent.viewport(1),
+                      slivers: [
+                        SliverList.list(children: widget.children),
+                        const SliverFillRemaining(
+                          hasScrollBody: false,
+                          child: Align(
+                            alignment: Alignment.bottomCenter,
+                            child: AppFooter(),
+                          ),
+                        ),
+                      ],
                     ),
-                  ],
+                  ),
                 ),
               ),
             ),

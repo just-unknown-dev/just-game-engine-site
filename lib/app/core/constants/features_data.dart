@@ -36,7 +36,7 @@ abstract final class FeatureCategory {
   static const all = [core, graphics, gameplay, audioContent, tooling];
 }
 
-/// What Just Game Engine 2.1 brings, from its README, guides and changelog.
+/// What Just Game Engine 2.3 brings, from its README, guides and changelog.
 abstract final class FeaturesData {
   static const areas = <FeatureArea>[
     // ── Core ─────────────────────────────────────────────────────
@@ -88,6 +88,22 @@ abstract final class FeaturesData {
         'Your own components through engine extensions',
       ],
     ),
+    FeatureArea(
+      id: 'saves',
+      name: 'Saved games',
+      icon: SiteIcon.save,
+      category: FeatureCategory.core,
+      summary:
+          'Slots that hold the level as the player left it, the game\'s '
+          'values and whatever your own systems add.',
+      highlights: [
+        'SaveIdComponent on what the player changes',
+        'Autosaves by the clock and at checkpoints',
+        'Levels that stay as they were left, streamed ones too',
+        'Back a few seconds without a loading screen',
+        'Steps from an older version of your game to a newer',
+      ],
+    ),
     // ── Graphics ─────────────────────────────────────────────────
     FeatureArea(
       id: 'rendering',
@@ -95,13 +111,15 @@ abstract final class FeaturesData {
       icon: SiteIcon.layers,
       category: FeatureCategory.graphics,
       summary:
-          'Self-drawing shapes, layers for draw order, batching, view '
-          'culling, render hooks and parallax.',
+          'Self-drawing shapes and text, layers for draw order, batching, '
+          'view culling, render hooks and parallax.',
       highlights: [
         'Rectangle, circle, capsule, polygon and line shapes',
         'Gradients and paint styles',
+        'Text in the level, saved with its scene',
         'LayerComponent sets the draw order',
         '2D materials, lights and soft shadows',
+        'Screen glow, film grain and chromatic aberration',
         'Parallax backgrounds',
         'Even frame pacing on fast displays',
         'Render statistics every frame',
@@ -152,6 +170,7 @@ abstract final class FeaturesData {
         'Dead and soft zones with lookahead',
         'Confiners, noise and impulse shakes',
         'Target groups, trigger areas and dolly paths',
+        'Pixel art kept crisp as the camera zooms',
       ],
     ),
     FeatureArea(
@@ -164,6 +183,7 @@ abstract final class FeaturesData {
           'deterministic tick-based effects and shader post-processing.',
       highlights: [
         'Presets: explosion, fire, smoke, rain, snow and more',
+        '2D particles a scene saves, placed in the editor',
         '3D effects with trails, mesh particles and world collision',
         'Effects that serialize for networking and rollback',
         'Full-frame and per-entity shader passes',
@@ -176,12 +196,14 @@ abstract final class FeaturesData {
       category: FeatureCategory.graphics,
       optIn: true,
       summary:
-          'glTF models, PBR materials, lights and environments on Flutter '
-          'GPU, with levels of detail and streaming for big worlds.',
+          'glTF models, PBR materials, many lights and a living outdoors, '
+          'drawn with Flutter GPU, and with WebGL 2 in the browser.',
       highlights: [
         'glTF and GLB models with skeletal animation and root motion',
         'Eleven primitive shapes with materials',
-        'Directional, point and spot lights; sky and fog',
+        'Up to 256 point and spot lights in view, 64 on a phone',
+        'Time of day, weather, water, grass and wind',
+        'Soft shadows, exposure, colours and focus by area',
         'Decals, laid by game code or kept in a scene',
         'Levels of detail, HLOD, occlusion culling and static batching',
         'Streamed levels, sub-levels and a floating origin',
@@ -250,6 +272,7 @@ abstract final class FeaturesData {
         'Box, sphere, capsule, cylinder, hull, mesh and height field',
         'Six joint types',
         'Wheeled vehicles: cars, trucks and karts',
+        'On the web too, as WebAssembly',
       ],
     ),
     FeatureArea(
@@ -296,6 +319,68 @@ abstract final class FeaturesData {
         'Spawn points and spawners',
       ],
     ),
+    FeatureArea(
+      id: 'ai',
+      name: 'AI characters',
+      icon: SiteIcon.psychology,
+      category: FeatureCategory.gameplay,
+      summary:
+          'Behaviour trees over a blackboard, with senses that see, hear '
+          'and remember, and squads that take turns.',
+      highlights: [
+        'Trees from a .bt.json file, or made in code',
+        'Sight in a cone, not through walls; hearing and memory',
+        'Squads share what they notice and take turns to attack',
+        'Your own tasks, conditions and ways of moving',
+        '200 characters think in about half a millisecond a frame',
+      ],
+    ),
+    FeatureArea(
+      id: 'missions',
+      name: 'Missions',
+      icon: SiteIcon.taskAlt,
+      category: FeatureCategory.gameplay,
+      summary:
+          'What the player has to do, written in .mission.json files: '
+          'objectives, checkpoints, ways to fail and rewards.',
+      highlights: [
+        'Objectives in order, in any order, or one of several',
+        'Optional goals and time limits',
+        'Retry from the last checkpoint, the level with it',
+        'MissionTracker shows what to do now',
+      ],
+    ),
+    FeatureArea(
+      id: 'maps',
+      name: 'Maps & the way there',
+      icon: SiteIcon.map,
+      category: FeatureCategory.gameplay,
+      summary:
+          'A minimap and a big map of the level, markers on them and over '
+          'the game, and a path to where the player is going.',
+      highlights: [
+        'Map pictures baked from the level in the editor',
+        'MiniMap and WorldMapView widgets',
+        'Markers for shops, friends and missions',
+        'Routes along the roads with the Traffic kit',
+      ],
+    ),
+    FeatureArea(
+      id: 'multiplayer',
+      name: 'Multiplayer',
+      icon: SiteIcon.wifi,
+      category: FeatureCategory.gameplay,
+      summary:
+          'The same game on several devices, one of them the host, over '
+          'Wi-Fi or the internet.',
+      highlights: [
+        'What the host spawns, moves and destroys is the same everywhere',
+        'Your own character moves at once, and is put right unseen',
+        'Same Wi-Fi: games find each other by themselves',
+        'Anywhere: a five-letter code, through a small relay you run',
+        'Try it on one computer, over a line as bad as you like',
+      ],
+    ),
     // ── Audio & content ──────────────────────────────────────────
     FeatureArea(
       id: 'audio',
@@ -323,6 +408,7 @@ abstract final class FeaturesData {
         'engine.assets loads and caches',
         'engine.cache for saved data',
         'GameAssetBundle loads a group in parallel',
+        'engine.memory: one budget for textures, models and sounds',
       ],
     ),
     FeatureArea(
@@ -374,9 +460,11 @@ abstract final class FeaturesData {
       icon: SiteIcon.speed,
       category: FeatureCategory.tooling,
       summary:
-          'Stats for the engine, world, physics and renderer, cheap enough '
-          'to read every frame.',
+          'A profiler for every frame, and stats for the engine, world, '
+          'physics and renderer, cheap enough to read all the time.',
       highlights: [
+        'engine.profiler: where a frame\'s time goes, piece within piece',
+        'Recordings to save and compare; what the GPU spends on each part',
         'engine.performanceStats and frame budget',
         'Per-system timings',
         'Physics and render counters',

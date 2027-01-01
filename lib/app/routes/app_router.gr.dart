@@ -153,3 +153,19 @@ class RoadmapRoute extends PageRouteInfo<void> {
     },
   );
 }
+
+/// generated route for
+/// [TemplatesView]
+class TemplatesRoute extends PageRouteInfo<void> {
+  const TemplatesRoute({List<PageRouteInfo>? children})
+    : super(TemplatesRoute.name, initialChildren: children);
+
+  static const String name = 'TemplatesRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const TemplatesView();
+    },
+  );
+}

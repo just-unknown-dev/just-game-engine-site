@@ -201,6 +201,66 @@ void main() {
     });
   });
 
+  group('the templates', () {
+    test('the page shows each one, linking to its repository', () {
+      final html = files['templates.html']!;
+      for (final s in SitePages.projectTemplates) {
+        expect(html, contains('href="${s.repo}"'), reason: s.id);
+        expect(html, contains('id="${s.id}"'), reason: s.id);
+        expect(html, contains('<a href="#${s.id}">'), reason: 'the picker');
+        expect(html, contains('<h2 class="s-h2">${s.name}</h2>'));
+        for (final shot in s.shots) {
+          expect(html, contains(shot.url), reason: s.id);
+        }
+        expect(html, contains('git clone ${s.repo} my_game'), reason: s.id);
+      }
+      expect(html, contains('"@type": "SoftwareSourceCode"'));
+      for (final (title, _) in SitePages.templateBasics) {
+        expect(html, contains('<h3>$title</h3>'));
+      }
+    });
+
+    // A template's pictures share one shape, so its gallery keeps its height
+    // from one to the next; near 16:9, so the picker's and the thumbnails'
+    // 16:9 crops lose next to nothing.
+    test('their pictures are assets of the app, one shape near 16:9', () {
+      final pubspec = File('pubspec.yaml').readAsStringSync();
+      for (final s in SitePages.projectTemplates) {
+        expect(s.shots, isNotEmpty, reason: s.id);
+        final poster = s.poster;
+        expect(
+          poster.width / poster.height,
+          closeTo(16 / 9, 0.1),
+          reason: poster.asset,
+        );
+        for (final shot in s.shots) {
+          final file = File(shot.asset);
+          expect(file.existsSync(), isTrue, reason: shot.asset);
+          expect(
+            pubspec,
+            contains('- ${file.parent.path.replaceAll(r'\', '/')}/'),
+            reason: shot.asset,
+          );
+          expect(
+            shot.width * poster.height,
+            shot.height * poster.width,
+            reason: shot.asset,
+          );
+        }
+      }
+    });
+
+    test('each has its own id and a repository on the org', () {
+      final ids = <String>{};
+      for (final s in SitePages.projectTemplates) {
+        expect(ids.add(s.id), isTrue, reason: s.id);
+        expect(s.repo, startsWith('${Links.org}/'), reason: s.id);
+        expect(s.highlights, isNotEmpty, reason: s.id);
+        expect(s.tags, isNotEmpty, reason: s.id);
+      }
+    });
+  });
+
   group('the games', () {
     test('their posters and icons are assets of the app', () {
       final pubspec = File('pubspec.yaml').readAsStringSync();
@@ -281,9 +341,14 @@ void main() {
     });
 
     test('firebase.json holds the rules tool/build.dart writes', () {
+      final rules =
+          jsonDecode(jsonEncode(EngineSite.hosting.firebase()))
+              as Map<String, dynamic>;
       expect(
-        jsonDecode(jsonEncode(EngineSite.hosting.firebase())),
-        firebase,
+        rules,
+        // The section's other keys (predeploy) are its own: the tool keeps
+        // them.
+        {for (final key in rules.keys) key: firebase[key]},
         reason: 'Run dart run tool/build.dart --stage static.',
       );
     });

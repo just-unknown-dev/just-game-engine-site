@@ -1,5 +1,5 @@
 """Makes web/og/default.png, the 1200x630 picture shared links show: the
-3D third-person screenshot behind the logo, the wordmark and the tagline.
+grand prix screenshot behind the logo, the wordmark and the tagline.
 
     python tool/og_image.py
 
@@ -12,7 +12,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, '..')
-SHOT = os.path.join(ROOT, 'assets', 'screenshots', 'jge_3d_third_person.webp')
+SHOT = os.path.join(ROOT, 'assets', 'screenshots', 'jge_3d_racing.webp')
 LOGO = os.path.join(ROOT, 'web', 'icons', 'Icon-512.png')
 FONTS = os.path.join(ROOT, 'assets', 'fonts')
 OUT = os.path.join(ROOT, 'web', 'og', 'default.png')
@@ -23,12 +23,12 @@ CORAL = (245, 116, 111)
 TEXT = (238, 240, 247)
 MUTED = (166, 172, 194)
 
-# The screenshot on the right, the hero in view.
+# The screenshot on the right, the car in view.
 shot = Image.open(SHOT).convert('RGB')
 scale = H / shot.height
 shot = shot.resize((round(shot.width * scale), H), Image.LANCZOS)
 canvas = Image.new('RGB', (W, H), BG)
-canvas.paste(shot, (560, 0))
+canvas.paste(shot, (190, 0))
 
 # The page colour over the left side, fading out to the right.
 fade = Image.new('L', (W, H))
@@ -54,7 +54,7 @@ for line in ('A Flutter game', 'engine that thinks', 'in systems.'):
     y += 76
 draw.text(
     (72, 510),
-    'Engine 2.0  ·  Level editor  ·  just CLI  ·  Open source',
+    'Engine 2.3  ·  Level editor  ·  just CLI  ·  Open source',
     font=body,
     fill=MUTED,
 )

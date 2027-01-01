@@ -226,10 +226,12 @@ class _Commands extends StatelessWidget {
       Icons.play_arrow_rounded,
       'Run and build',
       'Run the game with or without the editor, and build releases that are '
-          'checked for editor code.',
+          'checked for editor code. --cook packs models, textures and sounds '
+          'for the platform: a quarter to an eighth of the texture memory.',
       'just game run --editor     # desktop, debug\n'
-          'just game run              # args after -- go to flutter\n'
+          'just game run --profile    # for the editor\'s Profiler\n'
           'just game build windows    # then checks for the editor\n'
+          'just game build apk --cook # textures packed for phones\n'
           'just game check release-build --platform web',
     ),
     (
@@ -256,14 +258,16 @@ class _Commands extends StatelessWidget {
       Icons.smart_toy_outlined,
       'AI assistants',
       'An MCP server with the engine\'s guides and API at the versions your '
-          'game resolved, so an assistant stops guessing 1.x or Flame APIs. '
-          'New games come with AGENTS.md, CLAUDE.md, .mcp.json and '
-          '.vscode/mcp.json, which start it.',
+          'game resolved, and the level open in the editor once you allow it '
+          'in the editor\'s settings. New games come with AGENTS.md, '
+          'CLAUDE.md, .mcp.json and .vscode/mcp.json, which start it.',
       'just game mcp   # your assistant starts it\n'
-          '# its tools only read:\n'
+          '# these only read:\n'
           '#   search_docs  read_doc  get_api\n'
           '#   project_info  list_scenes\n'
-          '#   validate_scenes  check_game',
+          '#   validate_scenes  check_game\n'
+          '# these change the open level, if you allow it:\n'
+          '#   editor_…  (19 tools, with undo)',
     ),
   ];
 
@@ -341,7 +345,7 @@ class _HowItWorks extends StatelessWidget {
     (
       Icons.layers_outlined,
       'Versions travel in sets',
-      'The ${Versions.toolSet} game set holds the engine ${Versions.engine} '
+      'The ${Versions.gameSet} game set holds the engine ${Versions.engine} '
           'packages, the editor and the Flutter range they are tested on. '
           'just upgrade moves them, and the Flutter pin, together. Store '
           'plugins and kits name the engine and editor they fit instead.',

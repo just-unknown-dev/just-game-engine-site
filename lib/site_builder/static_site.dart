@@ -252,6 +252,27 @@ final class EngineSite {
           ),
         ],
       ),
+      _page(
+        SitePages.templates,
+        PageHtml.templates(),
+        type: 'CollectionPage',
+        nodes: [
+          JsonLd.itemList(site, [
+            for (final s in SitePages.projectTemplates) (s.name, s.repo),
+          ]),
+          for (final s in SitePages.projectTemplates)
+            {
+              '@type': 'SoftwareSourceCode',
+              '@id': '${site.absolute(SitePages.templates.path)}#${s.id}',
+              'name': 'Just Game Engine ${s.name} template',
+              'description': '${s.tagline} ${s.description}',
+              'codeRepository': s.repo,
+              'programmingLanguage': 'Dart',
+              'runtimePlatform': 'Flutter',
+              'image': site.absolute(s.poster.url),
+            },
+        ],
+      ),
       _page(SitePages.roadmap, PageHtml.roadmap()),
       for (final page in DocsIndex.pages) _doc(page),
     ],

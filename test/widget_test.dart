@@ -12,6 +12,7 @@ import 'package:just_game_engine_site/app/core/constants/site_pages.dart';
 import 'package:just_game_engine_site/app/core/theme/app_palette.dart';
 import 'package:just_game_engine_site/app/core/theme/app_theme.dart';
 import 'package:just_game_engine_site/app/core/theme/theme_cubit.dart';
+import 'package:just_game_engine_site/app/core/widgets/app_nav_bar.dart';
 import 'package:just_game_engine_site/app/core/widgets/code_block.dart';
 import 'package:just_game_engine_site/app/core/widgets/code_highlighter.dart';
 import 'package:just_game_engine_site/app/core/widgets/game_showcase.dart';
@@ -182,7 +183,7 @@ void main() {}
         await tester.pumpWidget(_app(MarkdownView(page.body)));
         expect(tester.takeException(), isNull, reason: page.id);
         final fences = RegExp(
-          r'^```',
+          r'^\s*```',
           multiLine: true,
         ).allMatches(page.body).length;
         expect(
@@ -278,9 +279,7 @@ void main() {}
     // ahead of the view, so the badge has to reach a section not yet built.
     testWidgets('the hero badge scrolls to what is new', (tester) async {
       await _openPage(tester, '/');
-      final heading = find.text(
-        'Characters that come alive, worlds that go on.',
-      );
+      final heading = find.text('3D in the browser, and friends in the game.');
       expect(heading, findsNothing, reason: 'not built yet');
 
       await tester.tap(find.text(SitePages.home.badge!));
@@ -349,6 +348,169 @@ void main() {}
         expect(_pagePosition(tester).pixels, greaterThan(300));
       } finally {
         debugDefaultTargetPlatformOverride = null;
+      }
+    });
+  });
+
+  group('Selecting text', () {
+    /// Clicks the middle of [finder] with a mouse.
+    Future<void> click(WidgetTester tester, Finder finder) async {
+      final gesture = await tester.startGesture(
+        tester.getCenter(finder),
+        kind: PointerDeviceKind.mouse,
+      );
+      await gesture.up();
+      await tester.pump();
+    }
+
+    Future<void> withControl(
+      WidgetTester tester,
+      LogicalKeyboardKey key,
+    ) async {
+      await tester.sendKeyDownEvent(LogicalKeyboardKey.controlLeft);
+      await tester.sendKeyEvent(key);
+      await tester.sendKeyUpEvent(LogicalKeyboardKey.controlLeft);
+      await tester.pump();
+    }
+
+    testWidgets('a page\'s text selects and copies', (tester) async {
+      debugDefaultTargetPlatformOverride = TargetPlatform.windows;
+      String? copied;
+      final messenger = tester.binding.defaultBinaryMessenger;
+      messenger.setMockMethodCallHandler(SystemChannels.platform, (call) async {
+        if (call.method == 'Clipboard.setData') {
+          copied = (call.arguments as Map)['text'] as String?;
+        }
+        return null;
+      });
+      try {
+        await _openPage(tester, '/editor');
+        await click(tester, find.text(SitePages.editor.heading));
+        await withControl(tester, LogicalKeyboardKey.keyA);
+        await withControl(tester, LogicalKeyboardKey.keyC);
+        expect(copied, contains(SitePages.editor.heading));
+        expect(copied, contains(SitePages.editor.lede));
+      } finally {
+        messenger.setMockMethodCallHandler(SystemChannels.platform, null);
+        debugDefaultTargetPlatformOverride = null;
+      }
+    });
+
+    testWidgets('the keys still scroll the page after a click on its text', (
+      tester,
+    ) async {
+      // The click focuses the selection area, not the page.
+      debugDefaultTargetPlatformOverride = TargetPlatform.windows;
+      try {
+        await _openPage(tester, '/editor');
+        await click(tester, find.text(SitePages.editor.heading));
+        await tester.sendKeyEvent(LogicalKeyboardKey.pageDown);
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 300));
+        expect(_pagePosition(tester).pixels, greaterThan(300));
+      } finally {
+        debugDefaultTargetPlatformOverride = null;
+      }
+    });
+
+    testWidgets('buttons in selectable text still click', (tester) async {
+      await _openPage(tester, '/');
+      await tester.tap(find.text('Get started'));
+      final installation = DocsIndex.byId('installation');
+      for (var i = 0; i < 20; i++) {
+        await tester.pump(const Duration(milliseconds: 50));
+      }
+      expect(find.text(installation.summary), findsOneWidget);
+    });
+  });
+
+  group('Templates', () {
+    testWidgets('shows each template, and a thumbnail picks its picture', (
+      tester,
+    ) async {
+      await _openPage(tester, '/templates');
+      expect(find.text(SitePages.templates.heading), findsOneWidget);
+      final [first, second, ...] = SitePages.projectTemplates;
+      // Its name is on the picker's card and over the template.
+      expect(find.text(first.name), findsNWidgets(2));
+      expect(find.text(first.tagline), findsOneWidget);
+      expect(find.text(first.shots[0].alt), findsOneWidget);
+      // Below the picker, under the first screen: built, but off it.
+      final thumb = find.bySemanticsLabel(first.shots[1].alt);
+      await tester.scrollUntilVisible(
+        thumb.hitTestable(),
+        300,
+        scrollable: _pageScrollable,
+      );
+      await tester.tap(thumb);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(find.text(first.shots[1].alt), findsOneWidget);
+      expect(find.text(first.shots[0].alt), findsNothing);
+      // The page builds its sections as they scroll into view.
+      await tester.scrollUntilVisible(
+        find.text(second.tagline),
+        400,
+        scrollable: _pageScrollable,
+      );
+      expect(find.text(second.tagline), findsOneWidget);
+    });
+
+    // The last template is screens below the picker, further than the page
+    // builds ahead of the view.
+    testWidgets('the picker has a card for each and glides to it', (
+      tester,
+    ) async {
+      await _openPage(tester, '/templates');
+      for (final s in SitePages.projectTemplates) {
+        expect(find.bySemanticsLabel('${s.name}: ${s.kind}'), findsOneWidget);
+      }
+      final last = SitePages.projectTemplates.last;
+      final tagline = find.text(last.tagline);
+      expect(tagline, findsNothing, reason: 'not built yet');
+
+      await tester.tap(find.bySemanticsLabel('${last.name}: ${last.kind}'));
+      for (var i = 0; i < 30; i++) {
+        await tester.pump(const Duration(milliseconds: 50));
+      }
+      expect(tagline, findsOneWidget);
+      final top = tester.getTopLeft(tagline).dy;
+      expect(top, inInclusiveRange(68, 450), reason: 'near the top');
+      expect(
+        find.text(SitePages.templates.heading),
+        findsNothing,
+        reason: 'once there, only sections near the view stay built',
+      );
+    });
+
+    testWidgets('the nav bar fits every desktop width', (tester) async {
+      tester.view.physicalSize = const Size(900, 700);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      final router = AppRouter();
+      await tester.pumpWidget(
+        BlocProvider(
+          create: (_) => ThemeCubit(),
+          child: MaterialApp.router(
+            theme: AppTheme.dark,
+            routerConfig: router.config(),
+          ),
+        ),
+      );
+      await router.navigatePath('/templates');
+      await tester.pump(const Duration(milliseconds: 500));
+      const roomy = AppNavBar.roomyWidth;
+      // Either side of where the GitHub button comes back. A Row that
+      // overflows reports it as an exception.
+      for (final width in [900.0, roomy - 1, roomy, 1100.0]) {
+        tester.view.physicalSize = Size(width, 700);
+        await tester.pump();
+        expect(tester.takeException(), isNull, reason: '$width');
+        expect(
+          find.byTooltip('GitHub'),
+          width >= roomy ? findsOneWidget : findsNothing,
+          reason: '$width',
+        );
       }
     });
   });

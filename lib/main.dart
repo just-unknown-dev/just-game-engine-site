@@ -17,22 +17,13 @@ import 'firebase_options.dart';
 
 final _appRouter = AppRouter();
 
-/// The longest the first frame waits for the fonts.
+/// The longest the app waits for the fonts.
 const _fontWait = Duration(seconds: 3);
 
-void main() {
-  final binding = WidgetsFlutterBinding.ensureInitialized();
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
   usePathUrlStrategy();
-
-  // Each page's HTML shows its content until Flutter draws its first frame
-  // (web/index.html), so hold that frame until the fonts are in, rather than
-  // swap from fallback text in front of the visitor.
-  binding.deferFirstFrame();
-  unawaited(
-    _loadFonts()
-        .timeout(_fontWait, onTimeout: () {})
-        .whenComplete(binding.allowFirstFrame),
-  );
+  final fonts = _loadFonts().timeout(_fontWait, onTimeout: () {});
 
   // Firebase starts in the background: nothing on screen waits for it.
   final firebase = Firebase.initializeApp(
@@ -50,6 +41,13 @@ void main() {
     () => syncHead(_appRouter.urlState.path),
   );
 
+  // Each page's HTML shows its content until Flutter draws its first frame
+  // (web/index.html), so build nothing until the fonts are in, rather than
+  // swap from fallback text in front of the visitor. Holding only the frame
+  // (deferFirstFrame) is not enough: text measured before its font arrives
+  // keeps that height (RenderParagraph's intrinsics), and cards cut off
+  // their last line.
+  await fonts;
   runApp(BlocProvider(create: (_) => ThemeCubit(), child: const MyApp()));
 }
 

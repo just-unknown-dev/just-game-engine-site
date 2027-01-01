@@ -41,15 +41,27 @@ abstract final class RoadmapData {
   static const items = <RoadmapItem>[
     // ── Next ─────────────────────────────────────────────────────
     RoadmapItem(
-      title: '3D renderer: incremental updates',
+      title: 'Players find each other',
       when: 'Next',
       status: RoadmapStatus.next,
-      icon: SiteIcon.viewInAr,
+      icon: SiteIcon.wifi,
       description:
-          'Today the 3D scene renderer re-adds every model instance when '
-          'it rebuilds: fine at scene load, not for spawning many entities '
-          'each frame. Local-space timeline tracks are also still to come.',
-      tags: ['3D', 'Timelines'],
+          '2.3 brings multiplayer over Wi-Fi and the internet, where players '
+          'join with a code. JustCloudMatch, in the next just_game_services '
+          '(0.3.0), finds somebody who plays about as well, or a friend, and '
+          'puts both in one game.',
+      tags: ['Multiplayer', 'Services'],
+      url: '/docs/multiplayer',
+    ),
+    RoadmapItem(
+      title: 'Local-space timeline tracks',
+      when: 'Next',
+      status: RoadmapStatus.next,
+      icon: SiteIcon.viewTimeline,
+      description:
+          'Tracks that move a thing in its own space, so one timeline can '
+          'play wherever that thing stands, are still to come.',
+      tags: ['Timelines'],
     ),
     RoadmapItem(
       title: 'Live sound controls',
@@ -75,6 +87,64 @@ abstract final class RoadmapData {
       tags: ['Physics'],
     ),
     // ── Shipped ──────────────────────────────────────────────────
+    RoadmapItem(
+      title: 'Just Game Engine 2.3',
+      when: 'Dec 31, 2026',
+      status: RoadmapStatus.shipped,
+      icon: SiteIcon.rocketLaunch,
+      description:
+          '3D in the browser, with WebGL 2 and Jolt as WebAssembly, and on '
+          'Android devices without Vulkan. Multiplayer over Wi-Fi or a '
+          'relay, saved games, AI characters, missions and maps. Time of '
+          'day, weather, water and grass; up to 256 lights with shadows; '
+          'post-process volumes. A frame profiler, one memory budget, and '
+          'textures cooked for each platform. Works with Flutter 3.47 to '
+          '3.50, and older scenes load as they are.',
+      tags: ['Engine', 'Release'],
+      url: Links.engineChangelog,
+    ),
+    RoadmapItem(
+      title: 'Level editor 0.2.2',
+      when: 'Dec 31, 2026',
+      status: RoadmapStatus.shipped,
+      icon: SiteIcon.designServices,
+      description:
+          'For engine 2.3: your AI assistant can work on the open level, off '
+          'until you switch it on. A Profiler with flame graphs, memory, GPU '
+          'costs and recordings to compare; several entities edited '
+          'together; lights, weather and time of day in the Add menu; new '
+          'icons and gizmos; import settings for textures and sounds; and '
+          'levels of 10,000 entities that stay workable.',
+      tags: ['Editor', 'Release'],
+      url: '/editor',
+    ),
+    RoadmapItem(
+      title: 'just CLI 0.3.2',
+      when: 'Dec 31, 2026',
+      status: RoadmapStatus.shipped,
+      icon: SiteIcon.terminal,
+      description:
+          'just_game_engine_cli 0.3.2 starts new games on engine 2.3.0 and '
+          'Flutter 3.50.4 (game set ${Versions.gameSet}), cooks a game\'s '
+          'models and textures for a platform (just game cook, and --cook on '
+          'a build), and lets an AI assistant work on the level open in the '
+          'editor through just game mcp.',
+      tags: ['CLI', 'Release'],
+      url: '/cli',
+    ),
+    RoadmapItem(
+      title: 'Just Game Engine 2.2',
+      when: 'Dec 11, 2026',
+      status: RoadmapStatus.shipped,
+      icon: SiteIcon.autoAwesome,
+      description:
+          'The 2D look on every renderer: screen glow, chromatic aberration '
+          'and film grain that draw on the web too, text and particles a '
+          'scene saves, and pixel art kept crisp. 2.1.1, the same day, holds '
+          'fixes.',
+      tags: ['Engine', 'Release'],
+      url: Links.engineChangelog,
+    ),
     RoadmapItem(
       title: 'Just Game Engine 2.1',
       when: 'Nov 29, 2026',
@@ -111,7 +181,7 @@ abstract final class RoadmapData {
       status: RoadmapStatus.shipped,
       icon: SiteIcon.terminal,
       description:
-          'The ${Versions.toolSet} tool and game sets bring engine 2.1.0 and '
+          'The 2026.11.2 tool and game sets bring engine 2.1.0 and '
           'editor 0.2.0. Store plugins leave the game set, since each now '
           'names the engine and editor it fits; game check and migrate read '
           'animator graph format 3; new projects\' VS Code settings use the '

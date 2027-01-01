@@ -36,10 +36,15 @@ class AppNavBar extends StatelessWidget {
 
   static const height = 68.0;
 
+  /// Below this width the links sit closer and the GitHub button goes (it
+  /// is in the footer), so every link still fits beside the brand.
+  static const roomyWidth = 1040.0;
+
   static const items = [
     NavItem('Features', '/features', icon: Icons.widgets_outlined),
     NavItem('Editor', '/editor', icon: Icons.design_services_outlined),
     NavItem('CLI', '/cli', icon: Icons.terminal_rounded),
+    NavItem('Templates', '/templates', icon: Icons.copy_all_rounded),
     NavItem(
       'Docs',
       '/docs/introduction',
@@ -54,6 +59,7 @@ class AppNavBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final p = context.palette;
     final compact = context.isMobileOrSmaller;
+    final roomy = context.screenWidth >= roomyWidth;
     final path = context.router.currentPath;
 
     return Container(
@@ -74,13 +80,18 @@ class AppNavBar extends StatelessWidget {
               const Spacer(),
               if (!compact) ...[
                 for (final item in items)
-                  _NavLink(item: item, active: item.isActive(path)),
+                  _NavLink(
+                    item: item,
+                    active: item.isActive(path),
+                    tight: !roomy,
+                  ),
                 const SizedBox(width: 12),
-                _IconAction(
-                  icon: Icons.code_rounded,
-                  tooltip: 'GitHub',
-                  onTap: () => openLink(context, Links.engineRepo),
-                ),
+                if (roomy)
+                  _IconAction(
+                    icon: Icons.code_rounded,
+                    tooltip: 'GitHub',
+                    onTap: () => openLink(context, Links.engineRepo),
+                  ),
               ],
               const _ThemeToggle(),
               if (compact)
@@ -132,10 +143,17 @@ class _Brand extends StatelessWidget {
 }
 
 class _NavLink extends StatefulWidget {
-  const _NavLink({required this.item, required this.active});
+  const _NavLink({
+    required this.item,
+    required this.active,
+    this.tight = false,
+  });
 
   final NavItem item;
   final bool active;
+
+  /// Less space either side, for a narrow desktop window.
+  final bool tight;
 
   @override
   State<_NavLink> createState() => _NavLinkState();
@@ -158,7 +176,10 @@ class _NavLinkState extends State<_NavLink> {
         borderRadius: BorderRadius.circular(8),
         hoverColor: Colors.transparent,
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 8),
+          padding: EdgeInsets.symmetric(
+            horizontal: widget.tight ? 9 : 13,
+            vertical: 8,
+          ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
