@@ -11,6 +11,7 @@ import '../modules/features/views/features_view.dart';
 import '../modules/home/views/home_view.dart';
 import '../modules/not_found/views/not_found_view.dart';
 import '../modules/roadmap/views/roadmap_view.dart';
+import '../modules/templates/views/templates_view.dart';
 
 part 'app_router.gr.dart';
 
@@ -45,6 +46,11 @@ class AppRouter extends RootStackRouter {
       page: CliRoute.page,
       path: '/cli',
       title: (_, _) => SitePages.cli.title,
+    ),
+    AutoRoute(
+      page: TemplatesRoute.page,
+      path: '/templates',
+      title: (_, _) => SitePages.templates.title,
     ),
     RedirectRoute(path: '/docs', redirectTo: '/docs/introduction'),
     AutoRoute(

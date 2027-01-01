@@ -71,6 +71,32 @@ h3{font-size:19px;font-weight:600;line-height:1.3;letter-spacing:-.2px}
 .s-game-text{padding:0 8px}
 .s-game-text .s-eyebrow{margin:0 0 8px}
 .s-controls b{color:var(--text-primary);font-weight:600;margin-right:6px}
+.s-card.s-template{padding:16px}
+@media(min-width:900px){.s-card.s-template{padding:28px}}
+.s-template-top{display:grid;gap:32px}
+.s-template-more{border-top:1px solid var(--border);margin-top:32px;padding-top:32px}
+@media(min-width:900px){.s-template-top{grid-template-columns:7fr 5fr;gap:40px}.s-template-more>ul{columns:2;column-gap:40px}}
+.s-template-more>ul li{break-inside:avoid}
+.s-template-more>h3+ul+h3{margin-top:24px}
+.s-section.s-section-first{padding-top:16px}
+.s-picker{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:700px){.s-picker{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
+@media(min-width:1100px){.s-picker{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.s-picker a{display:block;padding:8px 8px 12px;border:1px solid var(--border);border-radius:14px;background:var(--surface);color:inherit;text-decoration:none}
+.s-picker a:hover{border-color:var(--accent)}
+.s-picker img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:9px}
+.s-picker b{display:block;margin:10px 4px 2px;font-size:15px;color:var(--text-primary)}
+.s-picker span{display:block;margin:0 4px;font-size:12.5px;line-height:1.4;color:var(--text-secondary)}
+.s-thumbs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:12px;margin-top:12px}
+.s-thumbs img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:7px;opacity:.6;outline:1.5px solid transparent;outline-offset:2px}
+.s-thumbs img:first-child{opacity:1;outline-color:var(--accent)}
+.s-template .s-h2{margin:0}
+.s-template .s-lede{margin:12px 0 0;font-size:17px}
+.s-template .s-tags{padding:0;margin-top:18px}
+.s-template .s-actions{margin-top:24px}
+.s-template h3{font-size:18px}
+.s-template .s-code{margin:14px 0 0}
+.s-template .s-note{margin-top:12px;font-size:13px}
 .s-section{padding:48px 0}
 @media(min-width:900px){.s-section{padding:72px 0}}
 .s-section+.s-section{padding-top:0}

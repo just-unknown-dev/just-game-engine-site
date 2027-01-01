@@ -263,6 +263,92 @@ abstract final class PageHtml {
 
   static String cli() => hero(SitePages.cli);
 
+  /// Each template: its pictures, what it is and shows, how to start from
+  /// it; then what they all share.
+  static String templates() {
+    final b = StringBuffer()
+      ..write(hero(SitePages.templates))
+      // As the app's picker: a card for each, linking to it below.
+      ..write(
+        '<section class="s-section s-section-first"><div class="s-wrap">'
+        '<nav class="s-picker" aria-label="Templates">',
+      );
+    for (final s in SitePages.projectTemplates) {
+      final poster = s.poster;
+      b.write(
+        '<a href="#${escapeHtml(s.id)}"><img src="${escapeHtml(poster.url)}" '
+        'alt="" width="${poster.width}" height="${poster.height}" '
+        'loading="lazy"><b>${escapeHtml(s.name)}</b>'
+        // A line for each part of the kind, as the app's card.
+        '${s.kind.split('·').map((part) => '<span>${escapeHtml(part.trim())}</span>').join()}'
+        '</a>',
+      );
+    }
+    b.write('</nav></div></section>');
+    for (final s in SitePages.projectTemplates) {
+      final repo = escapeHtml(s.repo);
+      final attrs = linkAttributes(s.repo);
+      final poster = s.poster;
+      b
+        ..write('<section class="s-section" id="${escapeHtml(s.id)}">')
+        ..write('<div class="s-wrap"><article class="s-card s-template">')
+        ..write('<div class="s-template-top"><div>')
+        ..write(
+          '<figure class="s-shot"><img src="${escapeHtml(poster.url)}" '
+          'alt="${escapeHtml(poster.alt)}" width="${poster.width}" '
+          'height="${poster.height}" loading="lazy"></figure>',
+        )
+        ..write('<div class="s-thumbs">');
+      // As the app's picker: every picture, the poster first and lit.
+      for (final shot in s.shots) {
+        b.write(
+          '<img src="${escapeHtml(shot.url)}" alt="${escapeHtml(shot.alt)}" '
+          'width="${shot.width}" height="${shot.height}" loading="lazy">',
+        );
+      }
+      b
+        ..write('</div>')
+        ..write('<p class="s-note">${escapeHtml(poster.alt)}</p>')
+        ..write('</div><div>')
+        ..write('<p class="s-eyebrow">${escapeHtml(s.kind)}</p>')
+        ..write('<h2 class="s-h2">${escapeHtml(s.name)}</h2>')
+        ..write('<p class="s-lede">${escapeHtml(s.tagline)}</p>')
+        ..write('<p>${escapeHtml(s.description)}</p>')
+        ..write(
+          '<ul class="s-tags">'
+          '${s.tags.map((t) => '<li>${escapeHtml(t)}</li>').join()}</ul>',
+        )
+        ..write(
+          '<div class="s-actions"><a class="s-btn primary" href="$repo"'
+          '$attrs>Get it on GitHub</a></div>',
+        )
+        ..write('</div></div><div class="s-template-more">')
+        ..write('<h3>What it shows</h3><ul>');
+      for (final h in s.highlights) {
+        b.write('<li>${escapeHtml(h)}</li>');
+      }
+      b
+        ..write('</ul><h3>Start from it</h3>')
+        ..write(
+          '<figure class="s-code"><figcaption>terminal</figcaption>'
+          '<pre><code class="language-bash">${escapeHtml(s.getStarted)}'
+          '</code></pre></figure>',
+        )
+        ..write('<p class="s-note">${escapeHtml(s.platforms)}</p>')
+        ..write('</div></article></div></section>');
+    }
+    final grid = StringBuffer('<div class="s-grid">');
+    for (final (title, body) in SitePages.templateBasics) {
+      grid.write(
+        '<article class="s-card"><h3>${escapeHtml(title)}</h3>'
+        '<p>${escapeHtml(body)}</p></article>',
+      );
+    }
+    grid.write('</div>');
+    b.write(section(SitePages.templatesShared, '$grid'));
+    return b.toString();
+  }
+
   static String roadmap() {
     final b = StringBuffer()
       ..write(hero(SitePages.roadmap))

@@ -48,6 +48,14 @@ abstract final class Links {
   static const gameCliRepo = '$org/just-game-engine-cli';
   static const coreCliRepo = '$org/just-core-cli';
 
+  /// The project templates (the Templates page).
+  static const platformer2dTemplateRepo = '$org/just-2d-platformer-template';
+  static const platformer3dTemplateRepo = '$org/just-3d-platformer-template';
+  static const thirdPersonTemplateRepo = '$org/just-third-person-template';
+  static const firstPersonTemplateRepo = '$org/just-first-person-template';
+  static const racing2dTemplateRepo = '$org/just-2d-racing-template';
+  static const racing3dTemplateRepo = '$org/just-3d-racing-template';
+
   static const engineChangelog = '$engineRepo/blob/main/CHANGELOG.md';
   static const engineMigration = '$engineRepo/blob/main/MIGRATION.md';
   static const engineIssues = '$engineRepo/issues';
